@@ -38,17 +38,28 @@
         <p class="note-interests"><a href="#track-days">Building a track editor</a><br /><a href="#vibecheck">Checking AI-written code</a><br /><a href="#quiver">Testing APIs locally</a></p>
         <span class="note-signature" aria-hidden="true">M. Baker</span>
       </aside>
+      <div class="hero-perspective">
+        <p class="eyebrow">AI-assisted engineering · platform thinking · automation</p>
+        <h2>The bottleneck is <em>never the code.</em></h2>
+        <p class="perspective-copy">I improve engineering organizations—the pipelines, platforms, and processes between the code. Ten years across QA, product, delivery, and engineering, now amplified by AI.</p>
+        <div class="perspective-links"><a class="text-link" href="#problems">See what I solve <span aria-hidden="true">↓</span></a><a class="text-link" href="mailto:michaelbakerus@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-ticker">
+          <p aria-hidden="true"><span class="ticker-prompt">$</span> <span id="typed">fixing the pipeline nobody owns</span><span class="ticker-cursor">▋</span></p>
+          <span class="sr-only">Fixing pipelines, coordinating migrations, and automating recurring work.</span>
+          <button id="toggle-ticker" type="button" aria-pressed="false" hidden>Pause animation</button>
+        </div>
+      </div>
     </section>
 
     <section class="section professional" id="problems" aria-labelledby="work-title">
       <div class="section-heading"><div><p class="eyebrow">01 / Professional work</p><h2 id="work-title">What I work on.</h2></div><a class="text-link" href="resume.html">Experience &amp; background <span aria-hidden="true">↗</span></a></div>
       <p class="section-lede work-intro">Ten years in fintech have taken me across QA, product, and delivery. Much of my work now sits between teams: the shared systems they depend on and the changes that need someone to see them through.</p>
       <dl class="work-list">
-        <div><dt>Build pipelines &amp; quality</dt><dd>I built a shared GitLab CI library used by roughly 200 repositories. It brings security scanning, quality gates, and release promotion into the default pipeline, with changes distributed through versioned components.</dd></div>
-        <div><dt>Migrations &amp; delivery</dt><dd>I’ve worked on moves from on-premise GitLab and Nexus to cloud GitLab and Artifactory. That means testing the cutover, sequencing repositories, preserving existing workflows, and coordinating the teams affected.</dd></div>
+        <div><dt>Build pipelines &amp; quality</dt><dd>I built a shared GitLab CI library used by roughly 200 repositories. It brings security scanning, quality gates, and release promotion into the default pipeline, with changes distributed through versioned components. I investigate unreliable builds and make failures observable, so teams get fast feedback they can act on.</dd></div>
+        <div><dt>Migrations &amp; delivery</dt><dd>I’ve worked on moves from on-premise GitLab and Nexus to cloud GitLab and Artifactory. That means testing the cutover, sequencing repositories, preserving existing workflows, and coordinating the teams affected. The wider work includes Kubernetes migrations and security-scanning rollouts across teams.</dd></div>
         <div><dt>Internal tools &amp; automation</dt><dd>I build tools for recurring operational work, from investigating customer issues to making production problems visible. I also trace where delivery waits between teams and work through the handoffs.</dd></div>
       </dl>
-      <div class="focus-note" id="focus"><h3>Where I’m focusing now</h3><p>AI-assisted development, shared engineering platforms, and automation that earns back the time spent building it. At work, I help teams adopt AI tools through documentation, internal tooling, and hands-on pairing. In my own projects, I’m working on repeatable ways to build, review, and verify changes with AI.</p></div>
+      <div class="focus-note" id="focus"><h3>Where I’m focusing now</h3><p>AI-assisted development, shared engineering platforms, and automation that earns back the time spent building it. At work, I help teams adopt AI tools through documentation, internal tooling, and hands-on pairing. In my own projects, I’m working on repeatable ways to build, review, and verify changes with AI. I want shared platforms to offer sensible defaults and fewer manual steps, and I judge automation by the recurring work it removes.</p></div>
     </section>
 
     <section class="projects section" id="experiments" aria-labelledby="projects-title">
@@ -89,8 +100,8 @@
           <div class="project-copy">
             <div class="project-meta"><span class="project-index">03</span><span>API client &amp; test runner</span></div>
             <h3>Quiver</h3>
-            <p>API collections that live in your repository as YAML. Edit requests in a local web UI, review changes in Git, and run the same collection in CI.</p>
-            <p class="project-detail">The CLI and web UI share one execution engine. Its companion, <a href="https://github.com/michael-baker-us/bullseye">Bullseye</a>, turns an OpenAPI spec into a repeatable mock server for testing against.</p>
+            <p>API collections that live in your repository as YAML. Edit requests in a local web UI, review changes in Git, and run the same collection in CI. Import an OpenAPI spec or export a collection as a k6 load test.</p>
+            <p class="project-detail">The CLI and web UI share one execution engine. Its companion, <a href="https://github.com/michael-baker-us/bullseye">Bullseye</a>, turns that spec into a mock server with seeded data, latency and error simulation, and optional request validation.</p>
             <div class="project-links"><a href="https://github.com/michael-baker-us/quiver">Explore the project <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/bullseye">Bullseye source</a></div>
           </div>
           <figure class="project-figure">
@@ -104,8 +115,8 @@
           <div class="project-copy">
             <div class="project-meta"><span class="project-index">04</span><span>Browser game</span></div>
             <h3>Motherload</h3>
-            <p>A tribute to the mining game: dig deeper, sell your haul, upgrade the pod, and get home before the fuel runs out. Built without a game engine, sprite assets, or audio files.</p>
-            <p class="project-detail">The simulation runs independently of the browser. Saves keep the world’s seed and the tiles you’ve changed, then reconstruct the terrain when you return.</p>
+            <p>A tribute to the mining game: dig deeper, sell your haul, upgrade the pod, and get home before the fuel runs out. Built in TypeScript on Canvas 2D, with custom physics, camera, lighting, procedural art, and synthesized sound.</p>
+            <p class="project-detail">Built without a game engine, sprite assets, or audio files. The simulation runs independently of the browser. Saves keep the world’s seed and the tiles you’ve changed, then reconstruct the terrain when you return.</p>
             <div class="project-links"><a href="https://michael-baker-us.github.io/motherload/">Play in browser <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/motherload">Source code</a></div>
           </div>
           <figure class="project-figure">
@@ -121,7 +132,8 @@
         <div class="tool-list">
           <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/ci-pipeline-visualizer">CI Pipeline Visualizer <span aria-hidden="true">↗</span></a></h3><p>GitHub Actions and GitLab CI YAML become one interactive graph, with artifact flow and critical-path timing.</p><span class="tool-status">Developer tool</span></article>
           <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/software-city">Software City <span aria-hidden="true">↗</span></a></h3><p>Explore a codebase as a 3D city: files are buildings, directories are districts, and imports are roads. An early architecture experiment.</p><span class="tool-status">Pre-alpha</span></article>
-          <article class="tool-row"><h3><a href="https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express">Git Galaxy <span aria-hidden="true">↗</span></a></h3><p>Fly through a repository’s history as a galaxy of commits, or watch it grow from its first commit onward.</p><span class="tool-status">Visualization</span></article>
+          <article class="tool-row"><h3><a href="https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express">Git Galaxy <span aria-hidden="true">↗</span></a></h3><p>A Three.js universe where commits become stars, folders become planets, and files become satellites. Fly through it or watch the history unfold.</p><span class="tool-status">Visualization</span></article>
+          <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/git-branch-cleaner">git-branch-cleaner <span aria-hidden="true">↗</span></a></h3><p>A CLI for auditing merged, gone, stale, and abandoned local branches. It previews changes, creates recovery tags before deletion, and protects current, protected, and remote branches.</p><span class="tool-status">CLI / Git</span></article>
         </div>
       </div>
     </section>
@@ -139,9 +151,10 @@
         <div><dt>Write down what matters</dt><dd>A fix should leave a record of what happened, why it happened, and how to recognize it next time. Documentation is part of the work.</dd></div>
       </dl>
     </section>
-    <section class="contact section" id="working" aria-labelledby="contact-title"><p class="eyebrow">05 / Say hello</p><div class="contact-line"><h2 id="contact-title">Always up for a<br /><em>good conversation.</em></h2><div><a class="contact-email" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-email" id="copy-email" type="button" data-email="michaelbakerus@gmail.com" hidden>Copy email</button><span class="copy-status" id="copy-status" role="status"></span><p>Engineering, games, or something you’re building.</p><div class="social-links"><a href="https://github.com/michael-baker-us">GitHub</a><a href="https://www.linkedin.com/in/-michael-baker/">LinkedIn</a><a href="resume.html">Resume</a></div></div></div></section>
+    <section class="contact section" id="working" aria-labelledby="contact-title"><p class="eyebrow">05 / Say hello</p><div class="contact-line"><h2 id="contact-title">Always up for a<br /><em>good conversation.</em></h2><div><a class="contact-email" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-email" id="copy-email" type="button" data-email="michaelbakerus@gmail.com" hidden>Copy email</button><span class="copy-status" id="copy-status" role="status"></span><p>Build pipelines, platform changes, team workflows—or something you’re building.</p><div class="social-links"><a href="https://github.com/michael-baker-us">GitHub</a><a href="https://www.linkedin.com/in/-michael-baker/">LinkedIn</a><a href="resume.html">Resume</a></div></div></div></section>
   </main>
   <footer class="footer"><span>© <span id="year">2026</span> Michael Baker</span><span>Made in Massachusetts.</span><a href="#main">Back to top ↑</a></footer>
+  <p class="site-note">Plain HTML, CSS &amp; JavaScript. No framework, build step, or tracking. Built with AI assistance and human review.</p>
   <script src="main.js"></script>
 </body>
 </html>

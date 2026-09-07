@@ -27,7 +27,7 @@ implemented game/editor system, so it gets the featured slot.
 
 Status has substantial work but no origin remote configured locally. Consensus
 (`decider`) identifies itself as milestone M0. Neither is prioritized over the four
-featured projects. The remaining games and small utilities are omitted to keep the
+featured projects. git-branch-cleaner was restored to the smaller project list during the original-content audit. The remaining games and small utilities are omitted to keep the
 homepage selective. No unreleased roadmap features or private work are presented as
 public demos.
 

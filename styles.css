@@ -36,6 +36,20 @@ h1 em, .contact h2 em { color: var(--accent); }
 .hero-sub { max-width: 470px; margin: 28px 0 28px; font-size: 17px; color: var(--muted); line-height: 1.75; }
 .text-link { display: inline-flex; gap: 24px; align-items: center; font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
 .text-link span { color: var(--accent); }
+.hero-perspective { grid-column: 1 / -1; border-left: 2px solid var(--accent); padding-left: 26px; margin-top: -40px; max-width: 790px; }
+.hero-perspective .eyebrow { font-size: 9px; margin-bottom: 15px; }
+.hero-perspective h2 { font-size: clamp(26px, 3vw, 35px); line-height: 1.2; }
+.hero-perspective h2 em { color: var(--accent); }
+.perspective-copy { font-size: 14px; color: var(--muted); max-width: 660px; margin-top: 16px; }
+.perspective-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 20px; }
+.hero-ticker { display: flex; align-items: flex-start; gap: 16px; margin-top: 26px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.hero-ticker p { flex: 1; min-height: 3.3em; line-height: 1.65; }
+.ticker-prompt, .ticker-cursor { color: var(--accent); }
+.ticker-prompt { margin-right: 6px; }
+.hero-ticker button { flex-shrink: 0; font: inherit; font-size: 10px; color: var(--muted); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 3px; cursor: pointer; }
+.hero-ticker button:hover { color: var(--accent); }
+.hero-ticker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .desk-note { background: #e9e6d9; padding: 28px 29px 22px; transform: rotate(2deg); border: 1px solid #d8d4c5; box-shadow: 4px 6px 0 #282a2508; }
 .note-top { display: flex; justify-content: space-between; }
 .note-top > span:last-child { color: var(--accent); font-size: 26px; line-height: 1; }
@@ -98,6 +112,7 @@ h1 em, .contact h2 em { color: var(--accent); }
 .social-links { display: flex; gap: 25px; margin-top: 24px; font-size: 12px; }
 .footer { display: flex; justify-content: space-between; gap: 15px; padding: 24px 0 30px; border-top: 1px solid var(--line); font-size: 10px; color: var(--muted); }
 .footer a { text-decoration: none; }
+.site-note { width: min(1120px, calc(100% - 96px)); margin: -12px auto 28px; color: var(--muted); font-size: 10px; line-height: 1.7; }
 .skip-link { position: absolute; top: -100px; left: 16px; background: var(--ink); color: var(--paper); padding: 10px 16px; z-index: 10; }
 .skip-link:focus { top: 12px; }
 /* Professional context uses open text rows, matching the project captions. */
@@ -143,7 +158,7 @@ h1 em, .contact h2 em { color: var(--accent); }
 
 @media (min-width: 1450px) { .hero { padding-block: 110px; } }
 @media (max-width: 900px) {
-  .nav, main, .footer { width: calc(100% - 56px); }
+  .nav, main, .footer, .site-note { width: calc(100% - 56px); }
   .hero { grid-template-columns: 1fr 250px; gap: 40px; padding-block: 65px; }
   h1 { font-size: 65px; }
   .desk-note { padding: 23px; }
@@ -155,7 +170,7 @@ h1 em, .contact h2 em { color: var(--accent); }
   .contact-email { font-size: 14px; }
 }
 @media (max-width: 620px) {
-  .nav, main, .footer { width: calc(100% - 40px); }
+  .nav, main, .footer, .site-note { width: calc(100% - 40px); }
   .nav { min-height: 82px; gap: 15px; }
   .nav-logo { font-size: 34px; }
   .nav-links { gap: 10px; font-size: 11px; }
@@ -164,6 +179,9 @@ h1 em, .contact h2 em { color: var(--accent); }
   .hero { grid-template-columns: 1fr; padding-block: 49px 54px; gap: 38px; }
   h1 { font-size: clamp(52px, 12vw, 70px); }
   .hero-sub { font-size: 16px; margin-top: 24px; }
+  .hero-perspective { margin-top: 0; padding-left: 18px; }
+  .hero-ticker { flex-direction: column; gap: 8px; }
+  .hero-ticker p { min-height: 4.95em; }
   .desk-note { transform: none; width: 100%; padding: 24px; }
   .note-title { font-size: 32px; }
   .note-title br { display: none; }

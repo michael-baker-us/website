@@ -9,7 +9,7 @@ Plain HTML + CSS + vanilla JS. No framework, no build step, no dependencies.
 - `index.html` — all content lives here
 - `styles.css` — shared layout, responsive styles, and palette variables in `:root`
 - `resume.html` — professional experience and PDF download
-- `main.js` — footer year, active-section navigation, and copy-email with accessible feedback; content and anchor navigation work without JavaScript
+- `main.js` — footer year, active-section navigation, a pausable typing tagline, and copy-email with accessible feedback; content and anchor navigation work without JavaScript
 - `favicon.svg` — site monogram
 
 Project images in `assets/projects/` are screenshots copied from the featured repositories; see [project sources](docs/project-sources.md) for provenance and selection notes. System fonts keep the site self-contained. Layouts adapt to mobile, keyboard focus is visible, and smooth scrolling respects reduced-motion preferences.
