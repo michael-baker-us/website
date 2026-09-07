@@ -1,14 +1,18 @@
 # michael.baker — personal site
 
-Personal site / engineering identity page. Dark, terminal-inflected, single page.
+Personal portfolio with an editorial layout, warm paper palette, and project screenshots. Includes a homepage and resume.
 
 ## Stack
 
 Plain HTML + CSS + vanilla JS. No framework, no build step, no dependencies.
 
 - `index.html` — all content lives here
-- `styles.css` — theme is driven by CSS variables in `:root` (change `--accent` to re-skin the whole site)
-- `main.js` — hero typing effect, scroll-reveal, footer year
+- `styles.css` — shared layout, responsive styles, and palette variables in `:root`
+- `resume.html` — professional experience and PDF download
+- `main.js` — footer year, active-section navigation, and copy-email with accessible feedback; content and anchor navigation work without JavaScript
+- `favicon.svg` — site monogram
+
+Project images in `assets/projects/` are screenshots copied from the featured repositories; see [project sources](docs/project-sources.md) for provenance and selection notes. System fonts keep the site self-contained. Layouts adapt to mobile, keyboard focus is visible, and smooth scrolling respects reduced-motion preferences.
 
 ## Run locally
 

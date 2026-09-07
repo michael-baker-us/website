@@ -3,324 +3,145 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Michael Baker — I make engineering organizations faster</title>
-  <meta name="description" content="Michael Baker improves engineering organizations through AI-assisted engineering, platform thinking, and automation." />
+  <title>Michael Baker — Delivery manager &amp; software builder</title>
+  <meta name="description" content="I'm Michael Baker, a delivery manager in fintech. I work on engineering platforms and build games and developer tools in my spare time." />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▲</text></svg>" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
-<body>
-
-  <div class="glow glow-hero" aria-hidden="true"></div>
-  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
-
-  <header class="nav" id="nav">
-    <a class="nav-logo" href="#top">michael<span class="logo-dot">.</span>baker</a>
-    <nav class="nav-links">
-      <a href="#problems">Problems</a>
-      <a href="#focus">Focus</a>
-      <a href="#experiments">Experiments</a>
-      <a href="resume.html">Resume</a>
-      <a href="#working" class="nav-cta">Work with me</a>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="nav-logo" href="index.html" aria-label="Michael Baker, home">mb<span>.</span></a>
+    <span class="nav-note">Michael Baker / Boston, MA</span>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#problems">Work</a>
+      <a href="#experiments">Projects</a>
+      <a href="#about">About</a>
+      <a href="#working">Contact</a>
+      <a href="resume.html">Resume <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-
-  <main id="top">
-
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <p class="eyebrow reveal">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        AI-assisted engineering · platform thinking · automation
-      </p>
-
-      <h1 class="hero-title reveal">
-        The bottleneck is<br />
-        <span class="gradient-text">never the code.</span>
-      </h1>
-
-      <p class="hero-sub reveal">
-        I improve engineering organizations — the pipelines, platforms,
-        and processes between the code. Ten years across QA, product,
-        delivery, and engineering, now amplified by AI.
-      </p>
-
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#problems">See what I solve</a>
-        <a class="btn btn-ghost" href="mailto:michaelbakerus@gmail.com">Get in touch</a>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-intro">
+        <p class="eyebrow">Delivery manager. Software builder.</p>
+        <h1 id="intro-title">Hi, I’m Michael.<br />I like figuring<br />things <em>out.</em></h1>
+        <p class="hero-sub">At work, that means improving the pipelines, tools, and coordination that help engineering teams ship software. After hours, it’s usually a game, a developer tool, or a problem I haven’t solved before.</p>
+        <a class="text-link" href="#experiments">A few things I’ve built <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="hero-ticker reveal" aria-hidden="true">
-        <span class="mono">$</span> <span id="typed"></span><span class="cursor">▋</span>
-      </div>
+      <aside class="desk-note" aria-labelledby="note-title">
+        <div class="note-top"><span class="eyebrow" id="note-title">On my desk</span><span aria-hidden="true">↙</span></div>
+        <p class="note-title">Learning<br />by building.</p>
+        <p>I started in QA. Ten years later, I’m still following the interesting bugs.</p>
+        <div class="note-rule"></div>
+        <p class="note-label">Currently interested in</p>
+        <p class="note-interests"><a href="#track-days">Building a track editor</a><br /><a href="#vibecheck">Checking AI-written code</a><br /><a href="#quiver">Testing APIs locally</a></p>
+        <span class="note-signature" aria-hidden="true">M. Baker</span>
+      </aside>
     </section>
 
-    <!-- ================= THESIS ================= -->
-    <section class="thesis">
-      <p class="thesis-text reveal">
-        Most engineering problems are <em>organizational problems</em> wearing
-        a technical costume. A flaky pipeline is an ownership problem. A stalled
-        migration is a coordination problem. Slow delivery is a systems problem.
-        <em>I've sat in every seat in the room</em> — QA, product, delivery,
-        engineering — so I recognize the costume.
-      </p>
+    <section class="section professional" id="problems" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / Professional work</p><h2 id="work-title">What I work on.</h2></div><a class="text-link" href="resume.html">Experience &amp; background <span aria-hidden="true">↗</span></a></div>
+      <p class="section-lede work-intro">Ten years in fintech have taken me across QA, product, and delivery. Much of my work now sits between teams: the shared systems they depend on and the changes that need someone to see them through.</p>
+      <dl class="work-list">
+        <div><dt>Build pipelines &amp; quality</dt><dd>I built a shared GitLab CI library used by roughly 200 repositories. It brings security scanning, quality gates, and release promotion into the default pipeline, with changes distributed through versioned components.</dd></div>
+        <div><dt>Migrations &amp; delivery</dt><dd>I’ve worked on moves from on-premise GitLab and Nexus to cloud GitLab and Artifactory. That means testing the cutover, sequencing repositories, preserving existing workflows, and coordinating the teams affected.</dd></div>
+        <div><dt>Internal tools &amp; automation</dt><dd>I build tools for recurring operational work, from investigating customer issues to making production problems visible. I also trace where delivery waits between teams and work through the handoffs.</dd></div>
+      </dl>
+      <div class="focus-note" id="focus"><h3>Where I’m focusing now</h3><p>AI-assisted development, shared engineering platforms, and automation that earns back the time spent building it. At work, I help teams adopt AI tools through documentation, internal tooling, and hands-on pairing. In my own projects, I’m working on repeatable ways to build, review, and verify changes with AI.</p></div>
     </section>
 
-    <!-- ================= PROBLEMS I SOLVE ================= -->
-    <section class="section" id="problems">
-      <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span> Problems I solve</p>
-      <h2 class="section-title reveal">The work between the work.</h2>
-      <p class="section-lede reveal">
-        Every engineering org accumulates problems that don't belong to any
-        one team — so they belong to no one. That's where I operate.
-      </p>
-
-      <div class="cards">
-        <article class="card reveal">
-          <div class="card-num mono">01</div>
-          <h3>The build everyone tolerates</h3>
-          <p>
-            Flaky CI, thirty-minute pipelines, deploys that need a rain dance.
-            I find the root cause, fix it, and leave the pipeline observable
-            so it stays fixed.
-          </p>
-          <p class="card-outcome"><span class="mono">→</span> Engineers stop babysitting builds</p>
+    <section class="projects section" id="experiments" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / Outside of work</p><h2 id="projects-title">Built out of curiosity.</h2></div><a class="text-link" href="https://github.com/michael-baker-us">My GitHub <span aria-hidden="true">↗</span></a></div>
+      <p class="section-lede">Most of my professional work lives behind a company firewall. These public projects are where I explore ideas and practice unfamiliar parts of engineering: games, developer tools, and experiments shared while I’m still learning.</p>
+      <div class="featured-projects">
+        <article class="project" id="track-days">
+          <div class="project-copy">
+            <div class="project-meta"><span class="project-index">01</span><span>Game &amp; track editor</span></div>
+            <h3>Track Days</h3>
+            <p>Draw a circuit, add hills and banked corners, then drive it. A 3D arcade racer with shareable tracks, lap records, and a ghost of your best run.</p>
+            <p class="project-detail">The part I’m proud of: player-made circuits use the same track builder as the shipped ones. The editor checks that the road joins back up before you can build it.</p>
+            <div class="project-links"><a href="https://michael-baker-us.github.io/track-days/">Play in browser <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/track-days">Source code</a></div>
+          </div>
+          <figure class="project-figure">
+            <a class="project-image" href="assets/projects/track-days.webp" aria-label="View full Track Days screenshot">
+              <span class="project-image-window"><img src="assets/projects/track-days.webp" alt="Track Days editor showing a custom circuit with adjustable corners, elevation, and a test-drive button." width="1600" height="900" loading="lazy" /></span>
+            </a>
+            <figcaption><span>The circuit editor</span><a href="assets/projects/track-days.webp" aria-label="View full Track Days screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
         </article>
-
-        <article class="card reveal">
-          <div class="card-num mono">02</div>
-          <h3>The migration nobody wants to lead</h3>
-          <p>
-            Kubernetes moves, artifact repositories, security scanning
-            rollouts — changes that touch every team. I plan the sequencing,
-            absorb the coordination cost, and land them without drama.
-          </p>
-          <p class="card-outcome"><span class="mono">→</span> Platform change without the org-wide fire</p>
+        <article class="project" id="vibecheck">
+          <div class="project-copy">
+            <div class="project-meta"><span class="project-index">02</span><span>VS Code extension</span></div>
+            <h3>VibeCheck</h3>
+            <p>A second set of checks for AI-assisted coding. It spots risky changes, tracks verification results, and brings explicit code reviews into VS Code.</p>
+            <p class="project-detail">A passing test run has a shelf life. VibeCheck hashes the files behind each check and marks the result stale when those inputs change.</p>
+            <div class="project-links"><a href="https://github.com/michael-baker-us/vibecheck">Explore the extension <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <figure class="project-figure">
+            <a class="project-image project-image-panel" href="assets/projects/vibecheck.png" aria-label="View full VibeCheck screenshot">
+              <span class="project-image-window"><img src="assets/projects/vibecheck.png" alt="VibeCheck’s VS Code panel flagging stale coverage and open findings alongside verification results." width="1120" height="2342" loading="lazy" /></span>
+            </a>
+            <figcaption><span>Status panel · detail</span><a href="assets/projects/vibecheck.png" aria-label="View full VibeCheck screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
         </article>
-
-        <article class="card reveal">
-          <div class="card-num mono">03</div>
-          <h3>The toil that never makes the roadmap</h3>
-          <p>
-            The manual release checklist, the deploy status nobody can find,
-            the report someone assembles by hand every Friday. I build the
-            internal tools that quietly delete this work.
-          </p>
-          <p class="card-outcome"><span class="mono">→</span> Hours a week returned to every team</p>
+        <article class="project" id="quiver">
+          <div class="project-copy">
+            <div class="project-meta"><span class="project-index">03</span><span>API client &amp; test runner</span></div>
+            <h3>Quiver</h3>
+            <p>API collections that live in your repository as YAML. Edit requests in a local web UI, review changes in Git, and run the same collection in CI.</p>
+            <p class="project-detail">The CLI and web UI share one execution engine. Its companion, <a href="https://github.com/michael-baker-us/bullseye">Bullseye</a>, turns an OpenAPI spec into a repeatable mock server for testing against.</p>
+            <div class="project-links"><a href="https://github.com/michael-baker-us/quiver">Explore the project <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/bullseye">Bullseye source</a></div>
+          </div>
+          <figure class="project-figure">
+            <a class="project-image" href="assets/projects/quiver.png" aria-label="View full Quiver screenshot">
+              <span class="project-image-window"><img src="assets/projects/quiver.png" alt="Quiver’s API client with YAML-backed requests, response assertions, and captured variables." width="2880" height="1800" loading="lazy" /></span>
+            </a>
+            <figcaption><span>Requests &amp; assertions</span><a href="assets/projects/quiver.png" aria-label="View full Quiver screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
         </article>
-
-        <article class="card reveal">
-          <div class="card-num mono">04</div>
-          <h3>AI adoption that's all demo, no delivery</h3>
-          <p>
-            Every org is "using AI" and few are faster for it. I've made AI
-            coding tools a genuine force multiplier in my own work — and I
-            help teams turn novelty into workflow.
-          </p>
-          <p class="card-outcome"><span class="mono">→</span> AI leverage that shows up in lead time</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-num mono">05</div>
-          <h3>Delivery that stalls between teams</h3>
-          <p>
-            The feature is "done" on three boards and shipped on none. I trace
-            delivery end to end, find where work actually waits, and fix the
-            handoff instead of adding another status meeting.
-          </p>
-          <p class="card-outcome"><span class="mono">→</span> Throughput, not theater</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-num mono">06</div>
-          <h3>Quality bolted on at the end</h3>
-          <p>
-            I started my career in QA, so I design quality into the pipeline —
-            fast feedback, meaningful gates, scanning that engineers trust
-            instead of ignore.
-          </p>
-          <p class="card-outcome"><span class="mono">→</span> Confidence built in, not inspected in</p>
+        <article class="project" id="motherload">
+          <div class="project-copy">
+            <div class="project-meta"><span class="project-index">04</span><span>Browser game</span></div>
+            <h3>Motherload</h3>
+            <p>A tribute to the mining game: dig deeper, sell your haul, upgrade the pod, and get home before the fuel runs out. Built without a game engine, sprite assets, or audio files.</p>
+            <p class="project-detail">The simulation runs independently of the browser. Saves keep the world’s seed and the tiles you’ve changed, then reconstruct the terrain when you return.</p>
+            <div class="project-links"><a href="https://michael-baker-us.github.io/motherload/">Play in browser <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/motherload">Source code</a></div>
+          </div>
+          <figure class="project-figure">
+            <a class="project-image" href="assets/projects/motherload.webp" aria-label="View full Motherload screenshot">
+              <span class="project-image-window"><img src="assets/projects/motherload.webp" alt="Motherload’s mining pod at the surface, beside the fuel depot, mineral trader, and upgrade shop." width="1440" height="810" loading="lazy" /></span>
+            </a>
+            <figcaption><span>Back at the surface</span><a href="assets/projects/motherload.webp" aria-label="View full Motherload screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
         </article>
       </div>
-    </section>
-
-    <!-- ================= CURRENT FOCUS ================= -->
-    <section class="section" id="focus">
-      <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span> Current focus</p>
-      <h2 class="section-title reveal">AI is the new leverage.<br />I'm going deep.</h2>
-
-      <div class="focus-grid">
-        <div class="focus-narrative reveal">
-          <p>
-            The engineers who matter most in the next decade won't be the ones
-            who type fastest. They'll be the ones who combine <em>systems
-            judgment</em> — knowing what to build, why it's broken, who it
-            affects — with the leverage of AI tooling.
-          </p>
-          <p>
-            That's the bet I'm making with my own career. I build real software
-            with AI as a collaborator, and I study where these tools genuinely
-            accelerate engineering organizations versus where they just
-            generate motion.
-          </p>
-        </div>
-        <ul class="focus-list">
-          <li class="focus-item reveal">
-            <span class="focus-marker mono" aria-hidden="true">◆</span>
-            <div>
-              <h3>AI-assisted development as a discipline</h3>
-              <p>Not prompting tricks — repeatable workflows for building, reviewing, and shipping with AI in the loop.</p>
-            </div>
-          </li>
-          <li class="focus-item reveal">
-            <span class="focus-marker mono" aria-hidden="true">◆</span>
-            <div>
-              <h3>Platforms that make the right thing easy</h3>
-              <p>Golden paths, paved roads, sensible defaults — so teams ship without asking permission.</p>
-            </div>
-          </li>
-          <li class="focus-item reveal">
-            <span class="focus-marker mono" aria-hidden="true">◆</span>
-            <div>
-              <h3>Automation with a payback period</h3>
-              <p>Automating the work that actually recurs, measured by hours returned — not automation for its own sake.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================= ENGINEERING EXPERIMENTS ================= -->
-    <section class="section" id="experiments">
-      <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span> Engineering experiments</p>
-      <h2 class="section-title reveal">The lab.</h2>
-      <p class="section-lede reveal">
-        Most of my track record lives behind a company firewall — the CI
-        platform ~200 repos run on, the migrations, the internal tools. You
-        can't star any of it on GitHub. The lab is the opposite: small public
-        builds slightly beyond my reach, each chosen for what it teaches me.
-        Shared early, judged on learning — not polish.
-      </p>
-
-      <div class="experiments">
-        <article class="experiment reveal">
-          <div class="experiment-head">
-            <h3>motherload</h3>
-            <span class="status status-shipped">shipped</span>
-          </div>
-          <p>A browser clone of the classic mining game — fly a pod underground, drill for minerals, and get back up before the fuel runs out. Built from scratch in TypeScript on Canvas 2D: no engine, no sprites, no audio files. The game loop, tile physics, camera, lighting, procedural art and synthesized sound are all hand-rolled.</p>
-          <p class="experiment-teaches mono">teaches: game loops · tile physics · camera systems · procedural art · Web Audio · performance</p>
-        </article>
-
-        <article class="experiment reveal">
-          <div class="experiment-head">
-            <h3>git-galaxy</h3>
-            <span class="status status-shipped">shipped</span>
-          </div>
-          <p>Turns any git repo's history into an animated 3D galaxy — commits become stars, folders become planets, files become satellites — explorable in the browser, with a flyable spaceship for good measure.</p>
-          <p class="experiment-teaches mono">teaches: Three.js · procedural layout · git plumbing · shader uniforms · monorepo architecture</p>
-        </article>
-
-        <article class="experiment reveal">
-          <div class="experiment-head">
-            <h3>quiver</h3>
-            <span class="status status-active">building</span>
-          </div>
-          <p>A Git-friendly API client and collection runner — a Postman replacement you can code-review. Plain YAML collections, a CLI that drops into CI, OpenAPI import, k6 export, and a local web UI.</p>
-          <p class="experiment-teaches mono">teaches: CLI design · HTTP internals · OpenAPI · CI integrations · monorepo architecture</p>
-        </article>
-
-        <article class="experiment reveal">
-          <div class="experiment-head">
-            <h3>bullseye</h3>
-            <span class="status status-active">building</span>
-          </div>
-          <p>Point it at an OpenAPI 3.x spec and get a running local mock API — deterministic synthesized data from a seeded PRNG, latency and error simulation, and optional request validation. The companion to quiver: one spec becomes both the request collection and the server it runs against.</p>
-          <p class="experiment-teaches mono">teaches: OpenAPI internals · schema-driven data synthesis · HTTP servers · deterministic testing · contract testing</p>
-        </article>
-
-        <article class="experiment reveal">
-          <div class="experiment-head">
-            <h3>git-branch-cleaner</h3>
-            <span class="status status-shipped">shipped</span>
-          </div>
-          <p>A CLI (<span class="mono">gbc</span>) that audits a repo's local branches — merged, gone, stale, abandoned — and cleans them up safely. Read-only by default, archives every branch as a recovery tag before deleting, and never touches protected or remote branches.</p>
-          <p class="experiment-teaches mono">teaches: CLI design · git plumbing · safe-by-default UX · TypeScript packaging · testing</p>
-        </article>
-
-      </div>
-
-      <p class="experiments-bench mono reveal">
-        on the bench: deployment planner · config diff viewer · release notes generator · log explorer · docker image explorer · env var manager
-      </p>
-    </section>
-
-    <!-- ================= WORKING WITH ME ================= -->
-    <section class="section" id="working">
-      <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span> Working with me</p>
-      <h2 class="section-title reveal">Operating principles.</h2>
-
-      <ol class="principles">
-        <li class="principle reveal">
-          <span class="principle-num mono">/01</span>
-          <div>
-            <h3>Systems before symptoms</h3>
-            <p>The third time the same thing breaks, the problem isn't the thing — it's the system around it. I fix the system.</p>
-          </div>
-        </li>
-        <li class="principle reveal">
-          <span class="principle-num mono">/02</span>
-          <div>
-            <h3>AI is leverage, not a shortcut</h3>
-            <p>I use AI to move faster on work I understand deeply — never to ship things I couldn't defend in review.</p>
-          </div>
-        </li>
-        <li class="principle reveal">
-          <span class="principle-num mono">/03</span>
-          <div>
-            <h3>Ship the boring fix</h3>
-            <p>The clever solution impresses; the boring one survives. I optimize for the engineer who inherits my work.</p>
-          </div>
-        </li>
-        <li class="principle reveal">
-          <span class="principle-num mono">/04</span>
-          <div>
-            <h3>Leave a paper trail</h3>
-            <p>Every fix comes with the write-up: what broke, why, and how to see it coming next time. Docs are part of done.</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="cta-panel reveal">
-        <h2 class="cta-title">Working on hard <span class="gradient-text">organizational engineering</span> problems?</h2>
-        <p class="cta-sub">I'd like to hear about them.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com</a>
-          <button class="btn btn-ghost btn-copy mono" id="copy-email" data-email="michaelbakerus@gmail.com" type="button">
-            <span class="copy-label">copy</span>
-          </button>
-        </div>
-        <div class="cta-links mono">
-          <a href="https://github.com/michael-baker-us" rel="noopener">github</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://www.linkedin.com/in/-michael-baker/" rel="noopener">linkedin</a>
-          <span aria-hidden="true">·</span>
-          <a href="resume.html">resume</a>
+      <div class="other-projects">
+        <h3 class="eyebrow">A few more experiments</h3>
+        <div class="tool-list">
+          <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/ci-pipeline-visualizer">CI Pipeline Visualizer <span aria-hidden="true">↗</span></a></h3><p>GitHub Actions and GitLab CI YAML become one interactive graph, with artifact flow and critical-path timing.</p><span class="tool-status">Developer tool</span></article>
+          <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/software-city">Software City <span aria-hidden="true">↗</span></a></h3><p>Explore a codebase as a 3D city: files are buildings, directories are districts, and imports are roads. An early architecture experiment.</p><span class="tool-status">Pre-alpha</span></article>
+          <article class="tool-row"><h3><a href="https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express">Git Galaxy <span aria-hidden="true">↗</span></a></h3><p>Fly through a repository’s history as a galaxy of commits, or watch it grow from its first commit onward.</p><span class="tool-status">Visualization</span></article>
         </div>
       </div>
     </section>
 
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="about-heading"><p class="eyebrow">03 / Background</p><h2 id="about-title">A winding path<br />into engineering.</h2><a class="text-link" href="resume.html">The full resume <span aria-hidden="true">↗</span></a></div>
+      <div class="about-copy"><p class="about-lede">I’ve been a QA analyst, a QA manager, a technical product manager, and now an engineering delivery manager in fintech.</p><p>I joined Acadia in 2016 and continued through its acquisition by LSEG. Working across those roles taught me to look at a technical problem from several angles: how it fails, what the user needs, and what it takes to get a change into production.</p><p>I like work that takes both technical investigation and an understanding of how people use the system. My QA background still shapes how I approach it: reproduce the problem, understand the cause, and check the fix.</p><p>Outside work, I’m becoming a better software engineer by building things that stretch me. This site is a place to keep track of that.</p><div class="career-path" aria-label="Career progression"><span>QA</span><span aria-hidden="true">→</span><span>Product</span><span aria-hidden="true">→</span><span>Delivery</span></div></div>
+    </section>
+    <section class="section working-style" id="principles" aria-labelledby="principles-title">
+      <div class="section-heading"><div><p class="eyebrow">04 / Working together</p><h2 id="principles-title">How I work.</h2></div></div>
+      <dl class="principles-list">
+        <div><dt>Understand the cause</dt><dd>When the same problem returns, I look at the system around it: ownership, feedback, and the assumptions that made the failure possible.</dd></div>
+        <div><dt>Be able to explain the change</dt><dd>I use AI throughout development. I still need to understand the result, verify its behavior, and be able to defend the decisions in review.</dd></div>
+        <div><dt>Think about the next maintainer</dt><dd>I favor straightforward solutions, sensible defaults, and useful tests. The engineer who inherits the work should be able to follow it.</dd></div>
+        <div><dt>Write down what matters</dt><dd>A fix should leave a record of what happened, why it happened, and how to recognize it next time. Documentation is part of the work.</dd></div>
+      </dl>
+    </section>
+    <section class="contact section" id="working" aria-labelledby="contact-title"><p class="eyebrow">05 / Say hello</p><div class="contact-line"><h2 id="contact-title">Always up for a<br /><em>good conversation.</em></h2><div><a class="contact-email" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-email" id="copy-email" type="button" data-email="michaelbakerus@gmail.com" hidden>Copy email</button><span class="copy-status" id="copy-status" role="status"></span><p>Engineering, games, or something you’re building.</p><div class="social-links"><a href="https://github.com/michael-baker-us">GitHub</a><a href="https://www.linkedin.com/in/-michael-baker/">LinkedIn</a><a href="resume.html">Resume</a></div></div></div></section>
   </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> Michael Baker</span>
-    <span class="footer-meta mono">
-      <span class="meta-swap">
-        <span class="meta-a">plain HTML/CSS/JS — no framework, no build step, no tracking</span>
-        <span class="meta-b" aria-hidden="true">designed on purpose · built with AI · reviewed by a human</span>
-      </span>
-    </span>
-  </footer>
-
+  <footer class="footer"><span>© <span id="year">2026</span> Michael Baker</span><span>Made in Massachusetts.</span><a href="#main">Back to top ↑</a></footer>
   <script src="main.js"></script>
 </body>
 </html>
