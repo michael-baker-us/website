@@ -30,6 +30,7 @@ const nightToggle = document.querySelector('#night');
 const lighting = document.querySelector('#lighting');
 const season = document.querySelector('#season');
 let chosenLight = '';
+let temporaryDay = '';
 let chosenSeason = '';
 const follow = document.querySelector('#follow');
 const root = document.documentElement;
@@ -41,13 +42,26 @@ const skies = {
   night:   { sky: '#101e40', horizon: '#463e72', cloud: '#565f92', shade: '#43497c', water: '#1e427a', glow: '#ffdc82' }
 };
 
+// Use a midday boundary so both sides of midnight share a Boston night.
+function nightKey(now) {
+  return 'day@' + new Date(now - 17 * 3600000).toISOString().slice(0, 10);
+}
+
 function updateBoston() {
   const now = new Date();
   const month = Number(bostonMonth.format(now));
   const liveSeason = ['winter', 'spring', 'summer', 'autumn'][Math.floor(month % 12 / 3)];
   const liveLight = bostonLight(now);
+  if (temporaryDay && (liveLight !== 'night' || temporaryDay !== nightKey(now))) {
+    try {
+      if (localStorage.getItem('boston-light') === temporaryDay) localStorage.setItem('boston-light', '');
+    } catch {}
+    temporaryDay = chosenLight = '';
+    if (lighting) lighting.value = '';
+  }
   if (clock) clock.textContent = bostonTime.format(now);
   if (lighting) {
+    lighting.querySelector('[value="day"]').textContent = temporaryDay ? 'Day until sunrise' : 'Day';
     for (const [select, live] of [[lighting, liveLight], [season, liveSeason]]) {
       const label = select.querySelector('[value="' + live + '"]').textContent;
       select.options[0].textContent = 'Auto · ' + label;
@@ -77,7 +91,7 @@ function saveScene() {
   chosenSeason = season.value;
   updateBoston();
   try {
-    localStorage.setItem('boston-light', lighting.value);
+    localStorage.setItem('boston-light', temporaryDay || lighting.value);
     localStorage.setItem('boston-season', season.value);
   } catch {}
 }
@@ -86,7 +100,9 @@ function loadScene() {
   try {
     const previous = localStorage.getItem('boston-night');
     const saved = localStorage.getItem('boston-light');
-    if (saved !== null) chosenLight = Object.hasOwn(skies, saved) ? saved : '';
+    temporaryDay = saved?.startsWith('day@') ? saved : '';
+    if (temporaryDay) chosenLight = 'day';
+    else if (saved !== null) chosenLight = Object.hasOwn(skies, saved) ? saved : '';
     else if (previous !== null) chosenLight = previous === 'true' ? 'night' : 'day';
     chosenSeason = localStorage.getItem('boston-season') || '';
   } catch {}
@@ -99,17 +115,23 @@ function loadScene() {
 }
 
 if (lighting) {
-  lighting.addEventListener('change', saveScene);
+  lighting.addEventListener('change', () => {
+    temporaryDay = '';
+    saveScene();
+  });
   season.addEventListener('change', saveScene);
   follow.addEventListener('click', () => {
+    temporaryDay = '';
     lighting.value = season.value = '';
     saveScene();
     document.querySelector('#appearance').hidePopover();
   });
   nightToggle.addEventListener('click', () => {
     const target = root.dataset.light === 'night' ? 'day' : 'night';
-    const autoMode = bostonLight(new Date()) === 'night' ? 'night' : 'day';
+    const now = new Date();
+    const autoMode = bostonLight(now) === 'night' ? 'night' : 'day';
     lighting.value = target === autoMode ? '' : target;
+    temporaryDay = lighting.value === 'day' ? nightKey(now) : '';
     saveScene();
   });
   nightToggle.hidden = false;
