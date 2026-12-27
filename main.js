@@ -118,7 +118,7 @@ const home = contents ? 'index.html' : '';
 const resume = contents ? '' : 'resume.html';
 const entries = [
   ...Array.from(primary.querySelectorAll('a'), link =>
-    [link.textContent, link.getAttribute('href'), 'Site']),
+    [link.textContent.trim(), link.getAttribute('href'), 'Site']),
   ['Postie', home+'#postie', 'Project', 'API HTTP client YAML'],
   ['Gridlock', home+'#gridlock', 'Project', 'traffic game godot'],
   ['Download resume', 'Michael-Baker-Resume.pdf', 'PDF'],

@@ -35,7 +35,22 @@ header { position: sticky; top: 0; z-index: 4; background: var(--paper); border-
 .bar { height: var(--header); justify-content: space-between; font-size: 15px; font-weight: 550; }
 .brand { font-weight: 850; font-size: 36px; line-height: 1; letter-spacing: -.05em; }
 .brand span, h1 span, h2 span, .location svg, .link { color: var(--blue); }
-#primary { gap: clamp(16px, 2.4vw, 38px); }
+#primary { flex: 1; gap: clamp(16px, 2.4vw, 38px); }
+#primary a:first-child { margin-left: auto; }
+#primary .resume-link {
+  margin-left: auto;
+  padding: 0 15px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+#primary .resume-link:hover, #primary .resume-link[aria-current] {
+  background: var(--sky);
+  border-color: transparent;
+  color: var(--blue);
+}
+#primary .resume-link[aria-current]::after { display: none; }
+@media (min-width: 821px) { .utilities { margin-left: 16px; } }
 #primary a { position: relative; }
 #primary a[aria-current]::after {
   content: '';
@@ -105,7 +120,9 @@ summary::after, .list a::after { content: '+'; margin-left: auto; color: var(--b
 .split p { margin: 12px 0 22px; font-size: 17px; }
 .split div > p:first-child { margin-top: 0; }
 .split p:last-child { margin-bottom: 0; }
-#about { border-top: 1px solid var(--line); }
+/* Give About and Contact separate scroll destinations even on tall screens. */
+#about { border-top: 1px solid var(--line); min-height: 54svh; align-content: center; }
+main:has(#about) + #contact { min-height: 50svh; display: grid; align-content: center; }
 footer { background: var(--sky); }
 footer .links { margin-top: 20px; gap: 8px 20px; }
 #copy { min-height: 44px; text-decoration: underline; }
@@ -185,6 +202,8 @@ footer .links { margin-top: 20px; gap: 8px 20px; }
     overflow: auto;
     max-height: calc(100dvh - var(--header));
   }
+  #primary a:first-child, #primary .resume-link { margin-left: 0; }
+  #primary .resume-link { margin-top: 10px; justify-content: center; }
   #primary a { min-height: 48px; padding: 0 16px; border-radius: 8px; font-size: 16px; }
   #primary a[aria-current] { background: var(--sky); }
   #primary a[aria-current]::after { inset: auto 16px auto auto; width: 8px; height: 8px; }
@@ -192,8 +211,9 @@ footer .links { margin-top: 20px; gap: 8px 20px; }
   /* Keep all destinations in the document flow without JavaScript. */
   header:has(#menu[hidden]) { position: static; }
   .bar:has(#menu[hidden]) { flex-wrap: wrap; height: auto; padding-top: 12px; }
-  #menu[hidden] + #primary { position: static; width: 100%; grid-template-columns: repeat(3, 1fr); padding: 0 0 8px; box-shadow: none; border: 0; }
+  #menu[hidden] + #primary { position: static; flex: 0 0 100%; grid-template-columns: repeat(3, 1fr); padding: 0 0 8px; box-shadow: none; border: 0; }
   #menu[hidden] + #primary a { justify-content: center; font-size: 14px; padding: 0; }
+  #menu[hidden] + #primary .resume-link { margin-top: 0; }
   #menu[hidden] + #primary a::after { display: none; }
 }
 
