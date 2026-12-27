@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found — Michael Baker</title>
+  <!-- GitHub Pages serves this document at the original missing URL, at any depth. -->
+  <base href="/website/">
+  <script>
+    const base = document.querySelector('base');
+    if (location.protocol === 'file:') base.href = './';
+    else if (!location.pathname.startsWith('/website/')) base.href = '/';
+  </script>
+  <link rel="stylesheet" href="styles.css?v=river">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=river">
+  <script defer src="boston.js?v=river"></script>
+  <style>
+    body {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: linear-gradient(var(--zenith, var(--sky)),var(--horizon));
+    }
+    .bar { height: var(--header); }
+    main { text-align: center; margin: auto; padding-block: 24px 64px; }
+    .mono { font-size: 14px; }
+    h1 { font-size: clamp(34px, 6vw, 80px); margin: 12px 0 16px; }
+    main p { font-size: clamp(16px, 1.5vw, 20px); text-wrap: balance; }
+    .btn { margin: 24px auto 0; width: fit-content; }
+    .river { display: block; width: min(100%, 720px, 96svh); margin: 12px auto 0; }
+    .shore { fill: #6598b8; }
+    .water { fill: #65bbdf; }
+    .night .shore { fill: #455481; }
+    .night .water { fill: #305891; }
+  </style>
+</head>
+<body>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="mb. Michael Baker, home">mb<span>.</span></a>
+  </div>
+  <main class="wrap">
+    <div class="mono">404 / Page not found</div>
+    <h1>Lost on the Charles<span>.</span></h1>
+    <p>Looks like this page drifted off course.</p>
+    <a class="btn primary" href="index.html"><span aria-hidden="true">←</span> Sail back home</a>
+    <svg class="river" role="img" aria-label="A lost sailboat on the Charles River with Boston in the distance" viewBox="0 0 240 88" shape-rendering="crispEdges">
+      <!-- Clouds, gulls and the distant shore -->
+      <path fill="#fff" opacity=".72" d="M23 24h7v-3h3v-4h10v3h5v3h9v3H23zM176 15h6v-3h5V9h9v4h6v3h-26z"/>
+      <path fill="none" stroke="currentColor" d="M62 31h2v1h1v1h1v-1h1v-1h2m1-6h2v1h1v1h1v-1h1v-1h2m-1 8h2v1h1v1h1v-1h1v-1h2"/>
+      <path class="shore" d="M14 60v-7h10v-5h7v6h12v-3h7v4h10v-3h7v4h13v-2h11v6zm131 0v-8h9v-9h7v-4h8v10h7V30h2v-3h4V17h1v10h4v3h2v19h8V36h2v-2h3v-2h4v1h3v1h3v17h5v-6h5v15z"/>
+      <path fill="#294575" d="M17 60v-4h27v1h17v-2h9v2h13v3zm138 0v-5h9v-8h9v6h9v-6h10v-6h9v8h8v4h15v7zM176 31h13v2h-13z"/>
+      <path fill="#ffda8e" d="M158 47h1v2h-1zm3-5h2v1h-2zm17-7h2v1h-2zm6 2h2v1h-2zm-6 3h2v1h-2zm10 10h2v2h-2zm6-6h2v1h-2zm4 2h1v1h-1zm-31 4h2v2h-2zm44 5h2v1h-2z"/>
+      <!-- River and broken reflections -->
+      <path class="water" d="M9 59h221v4h6v3h-16v3h-12v3h-37v3h-20v4H95v-3H67v-2H46v-3H23v-4H4v-3h5zM65 79h15v2H65zm58 4h18v2h-18zm57-7h16v2h-16z"/>
+      <path fill="none" stroke="#28517c" opacity=".6" d="M17 62h19m3 1h8m-15 3h24m9 3h19m6 3h35m9-1h17m15-9h24m6 2h14m-37 2h25m-55 2h13"/>
+      <path fill="none" stroke="#d5f7ff" d="M8 65h15m29-4h20m-28 7h19m32-4h11m-25 9h16m12 2h22m12-12h22m8 7h14m2-6h6m3 4h13m-91 13h7"/>
+      <!-- The missing boat -->
+      <path fill="#172d4b" d="M117 22h2v41h-2zM94 62h50v2h-3v2h-3v2h-3v1h-32v-1h-4v-2h-3v-2h-2z"/>
+      <path fill="#ff7146" d="M119 23h11v2h-3v2h3v1h-11zM115 31v29H94v-3h3v-4h3v-4h3v-4h3v-4h3v-4h3v-4h2v-2z"/>
+      <path fill="#fffefa" d="M121 30h2v4h2v3h2v4h2v3h2v3h2v3h3v4h2v3h2v3h-19zM100 63h36v1h-36z"/>
+      <path fill="#ffd17b" d="M112 42h3v18h-12v-4h2v-4h2v-3h2v-3h3z"/>
+      <path fill="none" stroke="#fffefa" stroke-width="2" d="M87 70h25m4 1h32"/>
+      <!-- A pixel speech bubble -->
+      <path fill="#1c3557" d="M134 3h19v2h2v2h2v15h-2v2h-2v2h-12v3h-3v2h-4v-6h-2v-2h-2V6h2V5h2z"/>
+      <path fill="#fffefa" d="M135 5h17v2h3v14h-2v2h-13v2h-2v2h-2v-4h-2v-2h-2V8h2V7h1z"/>
+      <path fill="#1458d9" d="M140 8h7v2h2v4h-2v2h-2v1h-3v-3h3v-3h-4v2h-3v-3h2zm2 11h3v2h-3z"/>
+    </svg>
+  </main>
+</body>
+</html>

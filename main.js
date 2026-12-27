@@ -78,6 +78,7 @@ new ResizeObserver(spaceFinalLinks).observe(document.body);
 addEventListener('resize', spaceFinalLinks);
 
 function markSection() {
+  document.documentElement.classList.toggle('at-top', scrollY < 1);
   const offset = primary.closest('header').offsetHeight + 20 +
     (contents && compact.matches ? contents.offsetHeight + 6 : 0);
   const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
@@ -110,7 +111,18 @@ function markSection() {
 addEventListener('scroll', markSection, {passive: true});
 addEventListener('resize', markSection);
 addEventListener('hashchange', markSection);
-addEventListener('pageshow', () => { setMenu(false); markSection(); });
+// WebKit can defer fragment scrolling until after the first frame. Position a
+// fresh link before capture, leaving reloads and history restoration alone.
+if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+}
+addEventListener('pagereveal', markSection);
+addEventListener('pageshow', () => {
+  setMenu(false);
+  markSection();
+  requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+});
+addEventListener('pagehide', () => document.documentElement.classList.remove('ready'));
 document.addEventListener('toggle', markSection, true);
 markSection();
 

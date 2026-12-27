@@ -1,5 +1,22 @@
-function sail(rect, night, x, y, h) {
+// The foreground boat and the boat moored by the lighthouse share their sails.
+const sails = [
+  { name: 'Gold', day: '#ffd192', night: '#899fd7' },
+  { name: 'Coral', day: '#ff674e', night: '#ff896f' },
+  { name: 'Mint', day: '#30d8a6', night: '#68efca' },
+  { name: 'Violet', day: '#9464f6', night: '#c5a1ff' }
+];
+let sailIndex = 0;
+function loadSail() {
+  try {
+    const saved = Number(localStorage.getItem('boston-sail'));
+    if (sails[saved]) sailIndex = saved;
+  } catch {}
+}
+loadSail();
+
+function sail(rect, night, x, y, h, custom = false) {
   const color = (day, dusk) => night ? dusk : day;
+  const fabric = sails[custom ? sailIndex : 0];
   const white = color('#fffefa', '#95aee4');
   const dark = color('#294575', '#101c3c');
   rect(x-9,y+3,22,1,white);
@@ -9,7 +26,7 @@ function sail(rect, night, x, y, h) {
   for(let i=0; i<h-4; i++) {
     const w=Math.floor(i*.4);
     rect(x+1,y-h+2+i,w,1,color('#fffefa','#bdceee'));
-    rect(x-w,y-h+2+i,w,1,color('#ffd192','#899fd7'));
+    rect(x-w,y-h+2+i,w,1,color(fabric.day,fabric.night));
   }
   rect(x+1,y-h,4,2,'#ff7049');
 }
@@ -72,9 +89,10 @@ function drawHarbor(night, stationary) {
   for (const x of [68,76,84]) rect(x,30,2,9,ink);
   rect(67,32,21,2,night ? '#ab7367' : '#b86f48');
   rect(67,34,21,1,ink);
-  sail(rect, night, 12+Math.round(44*progress),36,23);
+  sail(rect, night, 12+Math.round(44*progress),36,23,true);
 }
 
+let drawSteam = () => {};
 function drawStudio(skyline, night) {
   if (!studio) return;
   const context = studio.getContext('2d');
@@ -194,6 +212,23 @@ function drawStudio(skyline, night) {
   rect(58,71,28,1,rim);
   rect(57,74,30,16,'#263657');
   rect(61,76,22,2,'#344670');
+
+  // Restore just the wall behind the mug between frames.
+  const wall = context.getImageData(13,46,14,18);
+  drawSteam = t => {
+    context.putImageData(wall,13,46);
+    for (let strand=0; strand<2; strand++) {
+      for (let i=0; i<13; i++) {
+        const rise = (i + t*5 + strand*6) % 15;
+        if (rise > 12) continue;
+        const x = 17 + strand*5 + 1.4*Math.sin(rise*.5 - t*1.5 + strand);
+        context.globalAlpha = (night ? .52 : .94)*(1-rise/13);
+        rect(x,62-rise,1,1,'#fff9ed');
+      }
+    }
+    context.globalAlpha = 1;
+  };
+  drawSteam(0);
 }
 
 // Touch screens get one pass when each project first comes into view.

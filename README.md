@@ -8,13 +8,14 @@ Boston skyline portfolio featuring Postie and Gridlock. Plain HTML, CSS and Java
 - `boston.js` uses Boston’s estimated solar elevation for lighting and local calendar months for seasons. The sun or moon button previews other combinations and restores automatic mode.
 - `skyline.js` renders Boston and handles scrolling, animation and reduced motion.
 - `scenes.js` draws the sailboat, harbor, desk and scroll-driven crane. Project and career icons live in `assets/pixels/`.
+- `404.html` is the custom GitHub Pages error page. Its base path follows the project URL at `/website/`.
 - `concept/index.html` redirects the former preview URL to the homepage.
 
 See the [design notes](docs/portfolio-concept.md) and [project sources](docs/project-sources.md).
 
 ## Run locally
 
-Open `index.html` in a browser. That's it. (Or `python3 -m http.server` if you want a real origin.)
+Open `index.html` directly or run `python3 -m http.server` and visit `http://localhost:8000/` to test page transitions. Preview the custom error page at `/404.html`.
 
 ## Deploy
 

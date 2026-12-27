@@ -6,12 +6,33 @@ const mobile = matchMedia('(max-width: 760px)');
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = document.querySelector('#motion');
+const sailButton = document.querySelector('#sail');
+let burstStart = -Infinity;
 let paused = false;
 try { paused = localStorage.getItem('boston-paused') === 'true'; } catch {}
 let render = () => {};
 let visible = false;
+let studioVisible = false;
 let timer;
 let time = 0;
+
+// Preserve the phase of clouds, birds and seasonal particles through navigation.
+function resumeScene() {
+  try { time = Number(sessionStorage.getItem('boston-time')) || 0; } catch {}
+}
+resumeScene();
+addEventListener('pagehide', () => {
+  try { sessionStorage.setItem('boston-time', String(time)); } catch {}
+});
+addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  resumeScene();
+  loadSail();
+  try { paused = localStorage.getItem('boston-paused') === 'true'; } catch {}
+  burstStart = -Infinity;
+  syncMotion();
+  drawBoston();
+});
 
 function syncMotion() {
   clearInterval(timer);
@@ -19,10 +40,11 @@ function syncMotion() {
   motion.title = paused ? 'Play animations' : 'Pause animations';
   motion.setAttribute('aria-label', motion.title);
   document.documentElement.classList.toggle('paused', paused);
-  if (visible && !document.hidden && !still.matches && !paused) {
+  if ((visible || studioVisible) && !document.hidden && !still.matches && !paused) {
     timer = setInterval(() => {
       time += .125;
-      render();
+      if (visible) render();
+      if (studioVisible) drawSteam(time);
     }, 125);
   }
 }
@@ -286,10 +308,26 @@ function drawBoston() {
     x: 264+random(220), y: random(150), speed: 3+random(6)
   }));
   const gulls = [[0,57],[8,50],[15,55]];
+  const boatHeight = narrow ? 19 : 28;
+  sailButton.hidden = false;
+  sailButton.style.width = (26 / width * 100) + '%';
+  sailButton.style.height = ((boatHeight + 7) / height * 100) + '%';
+  sailButton.style.top = ((height - 10 - boatHeight/2) / height * 100) + '%';
   render = () => {
     const t = still.matches ? 0 : time;
     ctx.clearRect(0,0,480,190);
     ctx.drawImage(sky,480-width,190-height);
+    // An occasional meteor passes behind the clouds and the city.
+    const meteor = (t+23) % 31;
+    if (night && meteor < 1.5) {
+      const x = 458 - meteor*54;
+      const y = (narrow ? 31 : 6) + meteor*26;
+      for (let i=0; i<11; i++) {
+        ctx.globalAlpha = (1-i/11)*Math.sin(meteor*Math.PI/1.5);
+        rect(x+2*i,y-i,2,1,'#fff9de');
+      }
+      ctx.globalAlpha = 1;
+    }
     drawClouds(t);
     if (!night) {
       for (const [offset, altitude] of gulls) {
@@ -325,9 +363,45 @@ function drawBoston() {
         rect(px+Math.round(flutter),py+1,2,1,trees[4]);
       }
     }
+    if (season === 'summer' && (night || phase === 'sunset' || phase === 'golden')) {
+      for (let i=0; i<26; i++) {
+        const glow = Math.sin(t*(1+i%4*.23)+i*3.7);
+        if (glow <= 0) continue;
+        const x = i*73%480 + Math.sin(t+i)*2;
+        const y = 152 - i%6 + Math.cos(t*.7+i)*2;
+        ctx.globalAlpha = glow;
+        rect(x-1,y-1,3,3,'#ffe15259');
+        rect(x,y,1,1,'#ffff97');
+      }
+      ctx.globalAlpha = 1;
+    }
     const progress = still.matches ? 0 : Math.max(0, Math.min(1, scrollY / canvas.clientHeight));
     const x = narrow ? 270+progress*88 : 218+progress*132;
-    sail(rect, night, Math.round(x), Math.round(179+Math.sin(t*1.4)), narrow ? 19 : 28);
+    sail(rect, night, Math.round(x), Math.round(179+Math.sin(t*1.4)), boatHeight, true);
+    sailButton.style.left = ((x + width - 480) / width * 100) + '%';
+
+    const age = t - burstStart;
+    if (age < 1.5 && !still.matches && !paused) {
+      const launch = Math.min(1, age/.5);
+      // Burst in open sky, clear of the skyline and the introduction.
+      const bx = x + ((narrow ? 271 : 277)-x)*launch;
+      const by = 175 - boatHeight + (45 - (175 - boatHeight))*launch;
+      if (launch < 1) {
+        rect(bx,by,2,5,light);
+        rect(bx,by+6,1,2,'#ff7543');
+      } else {
+        const elapsed = age - .5;
+        const radius = 25 * Math.sqrt(elapsed);
+        ctx.globalAlpha = 1 - elapsed*elapsed;
+        for (let i=0; i<16; i++) {
+          const angle = Math.PI*i/8;
+          const r = i%2 ? radius : radius*.7;
+          rect(bx+Math.cos(angle)*r,by+Math.sin(angle)*r+13*elapsed*elapsed,
+            2,2,i%2 ? sails[sailIndex].day : '#fff5a0');
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
   };
   render();
   drawStudio(canvas, night);
@@ -335,7 +409,17 @@ function drawBoston() {
   drawHarbor(night, still.matches || paused);
 }
 
+sailButton.addEventListener('click', () => {
+  sailIndex = (sailIndex + 1) % sails.length;
+  try { localStorage.setItem('boston-sail', String(sailIndex)); } catch {}
+  document.querySelector('#sail-status').textContent = sails[sailIndex].name + ' sail selected.';
+  if (!paused && !still.matches) burstStart = time;
+  render();
+  drawHarbor(root.classList.contains('night'), still.matches || paused);
+});
+
 motion.addEventListener('click', () => {
+  burstStart = -Infinity;
   paused = !paused;
   syncMotion();
   drawCrane(paused);
@@ -343,14 +427,20 @@ motion.addEventListener('click', () => {
   try { localStorage.setItem('boston-paused', String(paused)); } catch {}
 });
 still.addEventListener('change', () => {
+  burstStart = -Infinity;
   syncMotion();
   drawBoston();
 });
 document.addEventListener('visibilitychange', syncMotion);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
+const sceneObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target === canvas) visible = entry.isIntersecting;
+    if (entry.target === studio) studioVisible = entry.isIntersecting;
+  }
   syncMotion();
-}).observe(canvas);
+});
+sceneObserver.observe(canvas);
+if (studio) sceneObserver.observe(studio);
 syncMotion();
 drawBoston();
 new ResizeObserver(drawBoston).observe(canvas);
@@ -361,5 +451,7 @@ function updateScrollScenes() {
   drawCrane(false);
   if (scrollY + innerHeight >= footer.offsetTop) drawHarbor(root.classList.contains('night'), false);
 }
+updateScrollScenes();
+addEventListener('pagereveal', updateScrollScenes);
 addEventListener('scroll', updateScrollScenes, { passive: true });
 addEventListener('resize', updateScrollScenes);

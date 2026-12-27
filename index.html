@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael Baker — Engineering delivery &amp; software</title>
   <meta name="description" content="Michael Baker, engineering delivery manager in Boston. Explore Postie, a local HTTP client, and Gridlock, a traffic game with 100 destinations.">
-  <link rel="stylesheet" href="styles.css?v=skyline">
-  <link rel="icon" href="favicon.svg">
-  <script defer src="boston.js"></script>
-  <script defer src="scenes.js?v=seasons"></script>
-  <script defer src="skyline.js?v=seasons"></script>
-  <script defer src="main.js?v=seasons"></script>
+  <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="styles.css?v=transitions">
+  <link rel="icon" href="favicon.svg?v=river">
+  <script defer src="boston.js?v=river"></script>
+  <script defer src="scenes.js?v=river"></script>
+  <script defer src="skyline.js?v=transitions"></script>
+  <script defer blocking="render" src="main.js?v=transitions"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -86,6 +87,8 @@
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <canvas id="boston" aria-hidden="true"></canvas>
+      <button id="sail" hidden title="Change sail color" aria-label="Change sail color"></button>
+      <span class="sr-only" role="status" id="sail-status"></span>
       <button id="motion" hidden aria-label="Pause animations" title="Pause animations">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M3 2h4v12H3zm6 0h4v12H9z"/><path d="M3 1v14l11-7z"/>

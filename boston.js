@@ -28,6 +28,8 @@ const bostonTime = new Intl.DateTimeFormat('en-US', {
 const clock = document.querySelector('#clock');
 const lighting = document.querySelector('#lighting');
 const season = document.querySelector('#season');
+let chosenLight = '';
+let chosenSeason = '';
 const follow = document.querySelector('#follow');
 const root = document.documentElement;
 const skies = {
@@ -44,25 +46,30 @@ function updateBoston() {
   const liveSeason = ['winter', 'spring', 'summer', 'autumn'][Math.floor(month % 12 / 3)];
   const liveLight = bostonLight(now);
   if (clock) clock.textContent = bostonTime.format(now);
-  for (const [select, live] of [[lighting, liveLight], [season, liveSeason]]) {
-    const label = select.querySelector('[value="' + live + '"]').textContent;
-    select.options[0].textContent = 'Auto · ' + label;
+  if (lighting) {
+    for (const [select, live] of [[lighting, liveLight], [season, liveSeason]]) {
+      const label = select.querySelector('[value="' + live + '"]').textContent;
+      select.options[0].textContent = 'Auto · ' + label;
+    }
+    follow.disabled = !chosenLight && !chosenSeason;
+    follow.textContent = follow.disabled ? 'Following Boston time and season' : 'Follow Boston time and season';
   }
-  follow.disabled = !lighting.value && !season.value;
-  follow.textContent = follow.disabled ? 'Following Boston time and season' : 'Follow Boston time and season';
 
-  const light = lighting.value || liveLight;
-  const currentSeason = season.value || liveSeason;
+  const light = chosenLight || liveLight;
+  const currentSeason = chosenSeason || liveSeason;
   if (light === root.dataset.light && currentSeason === root.dataset.season) return;
   root.dataset.light = light;
   root.dataset.season = currentSeason;
   root.classList.toggle('night', light === 'night');
+  document.querySelector('link[rel="icon"]').href = light === 'night' ? 'favicon-night.svg' : 'favicon.svg?v=river';
   root.style.setProperty('--zenith', skies[light].sky);
   root.style.setProperty('--horizon', skies[light].horizon);
   window.drawBoston?.();
 }
 
 function saveScene() {
+  chosenLight = lighting.value;
+  chosenSeason = season.value;
   updateBoston();
   try {
     localStorage.setItem('boston-light', lighting.value);
@@ -74,21 +81,28 @@ function loadScene() {
   try {
     const previous = localStorage.getItem('boston-night');
     const saved = localStorage.getItem('boston-light');
-    if (saved !== null) lighting.value = saved;
-    else if (previous !== null) lighting.value = previous === 'true' ? 'night' : 'day';
-    season.value = localStorage.getItem('boston-season') || '';
+    if (saved !== null) chosenLight = Object.hasOwn(skies, saved) ? saved : '';
+    else if (previous !== null) chosenLight = previous === 'true' ? 'night' : 'day';
+    chosenSeason = localStorage.getItem('boston-season') || '';
   } catch {}
+  if (lighting) {
+    lighting.value = chosenLight;
+    season.value = chosenSeason;
+    chosenSeason = season.value;
+  }
   updateBoston();
 }
 
-lighting.addEventListener('change', saveScene);
-season.addEventListener('change', saveScene);
-follow.addEventListener('click', () => {
-  lighting.value = season.value = '';
-  saveScene();
-  document.querySelector('#appearance').hidePopover();
-});
-document.querySelector('#night').hidden = false;
+if (lighting) {
+  lighting.addEventListener('change', saveScene);
+  season.addEventListener('change', saveScene);
+  follow.addEventListener('click', () => {
+    lighting.value = season.value = '';
+    saveScene();
+    document.querySelector('#appearance').hidePopover();
+  });
+  document.querySelector('#night').hidden = false;
+}
 loadScene();
 addEventListener('pageshow', event => {
   if (event.persisted) loadScene();
