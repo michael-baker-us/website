@@ -14,10 +14,10 @@ not verbatim wording preservation.
 | AI adoption through actual workflows | Where I’m focusing now |
 | Repeatable AI development, platform defaults, automation payback | Where I’m focusing now |
 | Private professional work versus public learning projects | Projects introduction |
-| Motherload: custom game systems, procedural graphics and sound, TypeScript/Canvas | Featured project |
+| Motherload physics, procedural graphics and sound, TypeScript/Canvas | Smaller project list |
 | Git Galaxy: commits/stars, folders/planets, files/satellites, 3D exploration | Smaller project list |
-| Quiver: YAML, CLI/CI/UI, OpenAPI import, k6 export | Featured project |
-| Bullseye: shared spec, seeded data, latency/errors, request validation | Quiver companion description and source link |
+| Quiver YAML collections, CI, OpenAPI import, k6 export | Smaller project list |
+| Bullseye mock server | Quiver companion description and source link |
 | git-branch-cleaner: branch classification, recovery tags, protected/remote safety | Smaller project list |
 | Root causes, defensible AI use, maintainability, documentation | All four How I work entries |
 | Professional contact, email/copy, GitHub, LinkedIn, resume | Contact and navigation |

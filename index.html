@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Michael Baker — Delivery manager &amp; software builder</title>
-  <meta name="description" content="I'm Michael Baker, a delivery manager in fintech. I work on engineering platforms and build games and developer tools in my spare time." />
+  <meta name="description" content="I'm Michael Baker, a delivery manager in fintech. Explore Postie, my local HTTP client, and Gridlock, my traffic game with 100 destinations." />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
@@ -26,16 +26,19 @@
       <div class="hero-intro">
         <p class="eyebrow">Delivery manager. Software builder.</p>
         <h1 id="intro-title">Hi, I’m Michael.<br />I like figuring<br />things <em>out.</em></h1>
-        <p class="hero-sub">At work, that means improving the pipelines, tools, and coordination that help engineering teams ship software. After hours, it’s usually a game, a developer tool, or a problem I haven’t solved before.</p>
-        <a class="text-link" href="#experiments">A few things I’ve built <span aria-hidden="true">↓</span></a>
+        <p class="hero-sub">At work, that means improving the pipelines, tools, and coordination that help engineering teams ship software. After hours, I’m building Postie, a local HTTP client, and Gridlock, a game about keeping traffic moving.</p>
+        <a class="text-link" href="#experiments">Explore my projects <span aria-hidden="true">↓</span></a>
       </div>
       <aside class="desk-note" aria-labelledby="note-title">
         <div class="note-top"><span class="eyebrow" id="note-title">On my desk</span><span aria-hidden="true">↙</span></div>
-        <p class="note-title">Learning<br />by building.</p>
-        <p>I started in QA. Ten years later, I’m still following the interesting bugs.</p>
-        <div class="note-rule"></div>
-        <p class="note-label">Currently interested in</p>
-        <p class="note-interests"><a href="#track-days">Building a track editor</a><br /><a href="#vibecheck">Checking AI-written code</a><br /><a href="#quiver">Testing APIs locally</a></p>
+        <a class="note-project" href="#postie">
+          <span>Postie</span>
+          Test APIs without an account.
+        </a>
+        <a class="note-project" href="#gridlock">
+          <span>Gridlock</span>
+          Control traffic in 100 destinations.
+        </a>
         <span class="note-signature" aria-hidden="true">M. Baker</span>
       </aside>
       <div class="hero-perspective">
@@ -63,73 +66,55 @@
     </section>
 
     <section class="projects section" id="experiments" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow">02 / Outside of work</p><h2 id="projects-title">Built out of curiosity.</h2></div><a class="text-link" href="https://github.com/michael-baker-us">My GitHub <span aria-hidden="true">↗</span></a></div>
-      <p class="section-lede">Most of my professional work lives behind a company firewall. These public projects are where I explore ideas and practice unfamiliar parts of engineering: games, developer tools, and experiments shared while I’m still learning.</p>
+      <div class="section-heading"><div><p class="eyebrow">02 / Featured projects</p><h2 id="projects-title">Built out of curiosity.</h2></div><a class="text-link" href="https://github.com/michael-baker-us">My GitHub <span aria-hidden="true">↗</span></a></div>
+      <p class="section-lede">Most of my work in fintech lives behind a company firewall. These two projects are open source, and you can try both in your browser.</p>
       <div class="featured-projects">
-        <article class="project" id="track-days">
+        <article class="project" id="postie">
           <div class="project-copy">
-            <div class="project-meta"><span class="project-index">01</span><span>Game &amp; track editor</span></div>
-            <h3>Track Days</h3>
-            <p>Draw a circuit, add hills and banked corners, then drive it. A 3D arcade racer with shareable tracks, lap records, and a ghost of your best run.</p>
-            <p class="project-detail">The part I’m proud of: player-made circuits use the same track builder as the shipped ones. The editor checks that the road joins back up before you can build it.</p>
-            <div class="project-links"><a href="https://michael-baker-us.github.io/track-days/">Play in browser <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/track-days">Source code</a></div>
+            <div class="project-meta"><span class="project-index">01</span><span>HTTP client &amp; CLI</span></div>
+            <h3>Postie</h3>
+            <p>Postie runs locally, with no sign-up or cloud sync. Try the simulated storefront in the browser demo. Fetch a list of products, save a product ID from the response, then use it in your next request.</p>
+            <p class="project-detail">Postie saves each request in its own YAML file. That lets me review API tests alongside the code they cover in Git and run the same collection in CI.</p>
+            <div class="project-links"><a href="https://michael-baker-us.github.io/postie/">Try the demo <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/postie">Source code</a></div>
           </div>
           <figure class="project-figure">
-            <a class="project-image" href="assets/projects/track-days.webp" aria-label="View full Track Days screenshot">
-              <span class="project-image-window"><img src="assets/projects/track-days.webp" alt="Track Days editor showing a custom circuit with adjustable corners, elevation, and a test-drive button." width="1600" height="900" loading="lazy" /></span>
+            <a class="project-image" href="assets/projects/postie.png" aria-label="View full Postie screenshot">
+              <img src="assets/projects/postie.png" alt="Postie showing a product request, its query parameters, and the JSON response side by side." width="2175" height="1115" loading="lazy" />
             </a>
-            <figcaption><span>The circuit editor</span><a href="assets/projects/track-days.webp" aria-label="View full Track Days screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
+            <figcaption><span>The request editor</span><a href="assets/projects/postie.png" aria-label="View full Postie screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
           </figure>
         </article>
-        <article class="project" id="vibecheck">
+        <article class="project" id="gridlock">
           <div class="project-copy">
-            <div class="project-meta"><span class="project-index">02</span><span>VS Code extension</span></div>
-            <h3>VibeCheck</h3>
-            <p>A second set of checks for AI-assisted coding. It spots risky changes, tracks verification results, and brings explicit code reviews into VS Code.</p>
-            <p class="project-detail">A passing test run has a shelf life. VibeCheck hashes the files behind each check and marks the result stale when those inputs change.</p>
-            <div class="project-links"><a href="https://github.com/michael-baker-us/vibecheck">Explore the extension <span aria-hidden="true">↗</span></a></div>
+            <div class="project-meta"><span class="project-index">02</span><span>Traffic game · Godot</span></div>
+            <h3>Gridlock</h3>
+            <p>One swipe changes every traffic light in town. Hold the green to clear a busy street, then switch before the cross streets back up. On a keyboard, use the arrow keys.</p>
+            <p class="project-detail">I built 100 destinations around that one decision. In Chicago, a drawbridge can cut off your route. In Tokyo, pedestrians take over the whole intersection. Either way, the cars keep coming.</p>
+            <div class="project-links"><a href="https://michael-baker-us.github.io/gridlock/">Play in browser <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/gridlock">Source code</a></div>
           </div>
           <figure class="project-figure">
-            <a class="project-image project-image-panel" href="assets/projects/vibecheck.png" aria-label="View full VibeCheck screenshot">
-              <span class="project-image-window"><img src="assets/projects/vibecheck.png" alt="VibeCheck’s VS Code panel flagging stale coverage and open findings alongside verification results." width="1120" height="2342" loading="lazy" /></span>
-            </a>
-            <figcaption><span>Status panel · detail</span><a href="assets/projects/vibecheck.png" aria-label="View full VibeCheck screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
-          </figure>
-        </article>
-        <article class="project" id="quiver">
-          <div class="project-copy">
-            <div class="project-meta"><span class="project-index">03</span><span>API client &amp; test runner</span></div>
-            <h3>Quiver</h3>
-            <p>API collections that live in your repository as YAML. Edit requests in a local web UI, review changes in Git, and run the same collection in CI. Import an OpenAPI spec or export a collection as a k6 load test.</p>
-            <p class="project-detail">The CLI and web UI share one execution engine. Its companion, <a href="https://github.com/michael-baker-us/bullseye">Bullseye</a>, turns that spec into a mock server with seeded data, latency and error simulation, and optional request validation.</p>
-            <div class="project-links"><a href="https://github.com/michael-baker-us/quiver">Explore the project <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/bullseye">Bullseye source</a></div>
-          </div>
-          <figure class="project-figure">
-            <a class="project-image" href="assets/projects/quiver.png" aria-label="View full Quiver screenshot">
-              <span class="project-image-window"><img src="assets/projects/quiver.png" alt="Quiver’s API client with YAML-backed requests, response assertions, and captured variables." width="2880" height="1800" loading="lazy" /></span>
-            </a>
-            <figcaption><span>Requests &amp; assertions</span><a href="assets/projects/quiver.png" aria-label="View full Quiver screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
-          </figure>
-        </article>
-        <article class="project" id="motherload">
-          <div class="project-copy">
-            <div class="project-meta"><span class="project-index">04</span><span>Browser game</span></div>
-            <h3>Motherload</h3>
-            <p>A tribute to the mining game: dig deeper, sell your haul, upgrade the pod, and get home before the fuel runs out. Built in TypeScript on Canvas 2D, with custom physics, camera, lighting, procedural art, and synthesized sound.</p>
-            <p class="project-detail">Built without a game engine, sprite assets, or audio files. The simulation runs independently of the browser. Saves keep the world’s seed and the tiles you’ve changed, then reconstruct the terrain when you return.</p>
-            <div class="project-links"><a href="https://michael-baker-us.github.io/motherload/">Play in browser <span aria-hidden="true">↗</span></a><a href="https://github.com/michael-baker-us/motherload">Source code</a></div>
-          </div>
-          <figure class="project-figure">
-            <a class="project-image" href="assets/projects/motherload.webp" aria-label="View full Motherload screenshot">
-              <span class="project-image-window"><img src="assets/projects/motherload.webp" alt="Motherload’s mining pod at the surface, beside the fuel depot, mineral trader, and upgrade shop." width="1440" height="810" loading="lazy" /></span>
-            </a>
-            <figcaption><span>Back at the surface</span><a href="assets/projects/motherload.webp" aria-label="View full Motherload screenshot">View full size <span aria-hidden="true">↗</span></a></figcaption>
+            <div class="project-image project-gallery">
+              <a href="assets/projects/gridlock-barcelona.png" aria-label="View full Gridlock screenshot of Barcelona">
+                <img src="assets/projects/gridlock-barcelona.png" alt="Traffic passing the Sagrada Família in Barcelona." width="390" height="844" loading="lazy" />
+              </a>
+              <a href="assets/projects/gridlock-tokyo.png" aria-label="View full Gridlock screenshot of Tokyo">
+                <img src="assets/projects/gridlock-tokyo.png" alt="A scramble crossing below Tokyo Tower at night." width="390" height="844" loading="lazy" />
+              </a>
+              <a href="assets/projects/gridlock-fuji.png" aria-label="View full Gridlock screenshot of Mount Fuji">
+                <img src="assets/projects/gridlock-fuji.png" alt="Roads and a railway crossing near Mount Fuji." width="390" height="844" loading="lazy" />
+              </a>
+            </div>
+            <figcaption><span>Barcelona · Tokyo · Mt. Fuji</span><span>Select to enlarge</span></figcaption>
           </figure>
         </article>
       </div>
       <div class="other-projects">
-        <h3 class="eyebrow">A few more experiments</h3>
+        <h3 class="eyebrow">More projects</h3>
         <div class="tool-list">
+          <article class="tool-row" id="track-days"><h3><a href="https://michael-baker-us.github.io/track-days/">Track Days <span aria-hidden="true">↗</span></a></h3><p>Design a circuit with hills and banked turns, then race the ghost of your best lap. <a href="https://github.com/michael-baker-us/track-days">Source code</a></p><span class="tool-status">3D racer</span></article>
+          <article class="tool-row" id="vibecheck"><h3><a href="https://github.com/michael-baker-us/vibecheck">VibeCheck <span aria-hidden="true">↗</span></a></h3><p>Review AI-assisted changes in VS Code and see when a file edit makes a previous check stale.</p><span class="tool-status">Extension</span></article>
+          <article class="tool-row" id="quiver"><h3><a href="https://github.com/michael-baker-us/quiver">Quiver <span aria-hidden="true">↗</span></a></h3><p>Import an OpenAPI spec, run YAML collections locally or in CI, and export k6 load tests. <a href="https://github.com/michael-baker-us/bullseye">Bullseye</a> turns the same spec into a mock server.</p><span class="tool-status">API client</span></article>
+          <article class="tool-row" id="motherload"><h3><a href="https://michael-baker-us.github.io/motherload/">Motherload <span aria-hidden="true">↗</span></a></h3><p>A tribute to the mining game, built in TypeScript and Canvas 2D with custom physics, procedural art, and synthesized sound. <a href="https://github.com/michael-baker-us/motherload">Source code</a></p><span class="tool-status">Browser game</span></article>
           <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/ci-pipeline-visualizer">CI Pipeline Visualizer <span aria-hidden="true">↗</span></a></h3><p>GitHub Actions and GitLab CI YAML become one interactive graph, with artifact flow and critical-path timing.</p><span class="tool-status">Developer tool</span></article>
           <article class="tool-row"><h3><a href="https://github.com/michael-baker-us/software-city">Software City <span aria-hidden="true">↗</span></a></h3><p>Explore a codebase as a 3D city: files are buildings, directories are districts, and imports are roads. An early architecture experiment.</p><span class="tool-status">Pre-alpha</span></article>
           <article class="tool-row"><h3><a href="https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express">Git Galaxy <span aria-hidden="true">↗</span></a></h3><p>A Three.js universe where commits become stars, folders become planets, and files become satellites. Fly through it or watch the history unfold.</p><span class="tool-status">Visualization</span></article>

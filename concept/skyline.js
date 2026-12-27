@@ -1,0 +1,252 @@
+// Draw the Charles River on a low-resolution pixel grid. The mobile view
+// frames the Back Bay portion of the scene below the introduction.
+const canvas = document.querySelector('#boston');
+const ctx = canvas.getContext('2d');
+const mobile = matchMedia('(max-width: 760px)');
+
+// Only the foreground boat moves. Reuse the river pixels as it sails.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let moveBoat;
+function drawBoston() {
+  const narrow = mobile.matches;
+  const night = document.documentElement.classList.contains('night');
+  const color = (day, dusk) => night ? dusk : day;
+  const width = narrow ? 246 : 480;
+  const height = narrow
+    ? Math.round(183 * canvas.clientHeight / parseFloat(getComputedStyle(document.querySelector('.intro')).paddingBottom))
+    : 190;
+  canvas.width = width;
+  canvas.height = height;
+  ctx.translate(width - 480, height - 190);
+
+  // Repeatable details keep the same buildings in both lighting conditions.
+  let seed = 129;
+  function random(max) {
+    seed = seed * 16807 % 2147483647;
+    return Math.floor(seed / 2147483647 * max);
+  }
+  function rect(x, y, w, h, fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(Math.round(x), Math.round(y), w, h);
+  }
+  function line(x, y, endX, endY, ink) {
+    const length = Math.max(Math.abs(x-endX), Math.abs(y-endY));
+    for (let i = 0; i <= length; i++) {
+      rect(x + i*(endX-x)/length, y + i*(endY-y)/length, 1, 1, ink);
+    }
+  }
+  function disc(x, y, r, ink, ratio = 1) {
+    for (let i = -r; i <= r; i++) {
+      const span = Math.round(ratio * Math.sqrt(r*r - i*i));
+      rect(x-span, y+i, span*2+1, 1, ink);
+    }
+  }
+
+  const white = color('#fffefa', '#95aee4');
+  const dark = color('#294575', '#101c3c');
+  const light = '#ffdc82';
+  const pixelRatio = canvas.clientHeight * width / (canvas.clientWidth * height);
+  const sunX = 308;
+  const sunY = narrow ? 58 : 46;
+  disc(sunX, sunY, 20, color('#fff1bb','#ffffff13'),pixelRatio);
+  disc(sunX, sunY, 17, color('#ffcf64','#fff7d3'),pixelRatio);
+  if (night) {
+    disc(sunX+6, sunY-6, 3, '#f5e4b8');
+    disc(sunX-7, sunY+7, 2, '#f5e4b8');
+    for(let i = 0; i < 85; i++) {
+      const x = random(206)+270, y = random(105);
+      if (Math.hypot(sunX-x, sunY-y) < 24 || (narrow && y < 34)) continue;
+      rect(x,y,1,1,white);
+      if (i%9 === 0) {
+        rect(x-1,y,3,1,white);
+        rect(x,y-1,1,3,white);
+      }
+    }
+  }
+  seed = 88;
+  function cloud(x, y, size) {
+    const shade = color('#c1dfef', '#43497c');
+    const fill = color('#ffffff', '#565f92');
+    rect(x,y,size,2,shade);
+    rect(x+5,y+2,size-13,1,shade);
+    rect(x+2,y-2,size-5,2,fill);
+    for (let i = 6; i < size-9; i+=5) {
+      const h = 3 + random(5) + Math.floor(Math.sin(i/size*Math.PI)*size*.13);
+      rect(x+i,y-h,8,h-1,fill);
+      rect(x+i+2,y-h-2,4,2,fill);
+    }
+    rect(x+size+3,y,6,1,fill);
+    rect(x-6,y+3,10,1,fill);
+  }
+  cloud(273, sunY+14, 37);
+  cloud(402, narrow ? 61 : 30, 55);
+  cloud(445, 86, 43);
+  cloud(245, 96, 32);
+  if (!narrow) {
+    cloud(-30, 41, 49);
+    cloud(211, 23, 33);
+    cloud(-6, 146, 47);
+  }
+  for (const [x,y] of [[341,57],[349,50],[356,55],[270,78],[278,74]]) {
+    line(x-2,y-1,x,y+1,dark);
+    line(x,y+1,x+2,y-1,dark);
+  }
+
+  // The distant shore and layers of apartment blocks.
+  const waterline = 160;
+  for (let x = 0; x < 480;) {
+    const h = 4 + random(x < 237 ? 9 : 24);
+    const w = 6+random(10);
+    rect(x,waterline-h,w,h,color('#adcddf','#333e6b'));
+    rect(x+2,waterline-h-2,3,3,color('#adcddf','#333e6b'));
+    x+=w;
+  }
+  const palettes = [
+    ['#98c2dc','#6d97be','#5582aa','#d1e8f0'],
+    ['#f6c698','#ce856f','#855068','#fff0bf'],
+    ['#f6e6c6','#cfac96','#91647a','#fff8df'],
+    ['#7ba6c9','#4b729e','#335785','#b4d8e8'],
+    ['#b48377','#895464','#5a4562','#fac199']
+  ];
+  function building(x,y,w,type,step=4) {
+    const [face,side,glass,trim] = night
+      ? ['#344575','#222e58','#172649','#6575a2']
+      : palettes[type];
+    const edge = Math.floor(w*.65);
+    rect(x,y,w,waterline-y,side);
+    rect(x,y,edge,waterline-y,face);
+    rect(x,y,w,1,trim);
+    rect(x+2,y-2,Math.floor(w/3),2,side);
+    if (w>15) rect(x+w-5,y-4,2,4,glass);
+    for (let j=y+3; j<154; j+=step) {
+      for (let i=2; i<w-1; i+=3) {
+        const n=random(10);
+        rect(x+i,j,2,step-2,night && n<4 ? light : n===5 ? trim : glass);
+      }
+    }
+  }
+  for (let x=237; x<480; x+=11) building(x,106+random(30),14+random(10),0);
+  building(271,97,19,2);
+  building(288,86,30,3,3);
+  building(323,89,18,0);
+  building(378,75,19,2);
+  building(391,88,22,0);
+  building(448,75,25,3);
+
+  // Prudential tower, observation deck and mast.
+  const steel = color('#42658a','#45517a');
+  const limestone = color('#ffe3b7','#6677a3');
+  rect(364,25,1,26,steel);
+  rect(363,34,3,15,steel);
+  rect(364,24,1,2,'#ff6343');
+  rect(356,43,1,6,steel);
+  rect(371,41,1,8,steel);
+  rect(354,47,19,5,steel);
+  rect(350,51,27,95,limestone);
+  rect(368,51,9,95,color('#a37870','#384872'));
+  rect(351,53,25,5,dark);
+  rect(352,55,14,1,white);
+  for (let i=352; i<377; i+=3) {
+    rect(i,60,2,73,steel);
+    for(let j=61; j<133; j+=3) {
+      const n=random(9);
+      rect(i,j,2,1,night && n<4 ? light : n<5 ? dark : color('#8aabbd','#45598a'));
+    }
+  }
+
+  // Slanted glass planes of the Hancock tower.
+  for(let i=0; i<37; i++) {
+    const roof = 59 + Math.round(Math.abs(i-12)*.36);
+    const tint = i<12 ? color('#3873a5','#19244c') : color('#76b9df','#2c4273');
+    rect(409+i,roof,1,85,tint);
+    for(let j=roof+2; j<141; j++) {
+      const glow = (i+j)%44<9;
+      if (j%4===0 || i%4===0) {
+        rect(409+i,j,1,1,night ? '#192949' : i<12 ? '#34638c' : '#5995be');
+      } else if (night ? random(70)===1 : glow) {
+        rect(409+i,j,1,1,night ? light : '#ffffff44');
+      }
+    }
+    rect(409+i,roof,1,1,white);
+  }
+
+  building(248,125,22,3);
+  building(265,119,17,1);
+  building(278,110,23,0);
+  building(303,107,18,2);
+  building(316,117,20,4);
+  building(365,110,23,3);
+  building(384,123,24,1);
+  building(401,99,16,2);
+  building(422,119,24,3);
+  building(441,104,24,1);
+  building(460,96,23,2);
+
+  // Steeple and the row of brick houses by the Esplanade.
+  building(332,105,13,2);
+  rect(331,103,15,3,dark);
+  for(let i=0; i<7; i++) rect(332+i,100-i*4,13-i*2,4,color('#387573','#243153'));
+  rect(338,71,1,6,dark);
+  disc(338,112,4,dark);
+  disc(338,112,3,light);
+  rect(338,110,1,3,dark);
+  rect(338,112,2,1,dark);
+  for(let x=223; x<480; x+=14) {
+    const y = (x<265 ? 142 : 132)+random(8);
+    building(x,y,15,random(2) ? 4 : 1,5);
+    rect(x-1,y,16,2,dark);
+  }
+  for(let x=0; x<485; x+=3) {
+    const r = random(x<230 ? 3 : 6)+3;
+    disc(x,157-r/2,r,color('#237074','#122340'));
+    disc(x-1,155-r/2,r-2,color('#499b7b','#1e3855'));
+    rect(x-2,155-r,3,1,color('#97c775','#335177'));
+  }
+  rect(0,158,480,2,dark);
+  for(let x=0; x<480; x+=8) rect(x,158,4,1,night ? light : '#f5ce9f');
+
+  // River with broken reflections sampled from the city above.
+  rect(0,160,480,30,color('#69bfdf','#1e427a'));
+  const shore = ctx.getImageData(0,height-60,width,30).data;
+  for(let i=0; i<880; i++) {
+    const x=random(width), y=random(30);
+    const index=((29-y)*width+x)*4;
+    const [r,g,b]=shore.subarray(index,index+3);
+    rect(x+480-width,160+y,random(9)+1,1,'rgba('+r+','+g+','+b+','+(.54-y/72)+')');
+  }
+  for(let i=0; i<240; i++) {
+    const x=random(480), y=random(29);
+    rect(x,161+y,1+random(8),1,random(2) ? '#ffffff66' : '#0c55ab44');
+  }
+  for(let i=0; i<32; i++) rect(sunX+random(30)-16,160+random(30),2+random(7),1,light);
+  function sail(x,y,h) {
+    rect(x-9,y+3,22,1,white);
+    rect(x-8,y,18,2,dark);
+    rect(x-6,y+2,13,1,dark);
+    rect(x,y-h,1,h,dark);
+    for(let i=0; i<h-4; i++) {
+      const w=Math.floor(i*.4);
+      rect(x+1,y-h+2+i,w,1,color('#fffefa','#bdceee'));
+      rect(x-w,y-h+2+i,w,1,color('#ffd192','#899fd7'));
+    }
+    rect(x+1,y-h,4,2,'#ff7049');
+  }
+  sail(81,171,17);
+
+  sail(393,173,22);
+  const river = ctx.getImageData(0, height-40, width, 40);
+  let lastX;
+  moveBoat = () => {
+    const progress = still.matches ? 0 : Math.max(0, Math.min(1, scrollY / canvas.clientHeight));
+    const x = Math.round(narrow ? 270+progress*88 : 218+progress*132);
+    if (x === lastX) return;
+    lastX = x;
+    ctx.putImageData(river, 0, height-40);
+    sail(x,179,narrow ? 19 : 28);
+  };
+  moveBoat();
+}
+drawBoston();
+new ResizeObserver(drawBoston).observe(canvas);
+addEventListener('scroll', () => moveBoat(), { passive: true });
+still.addEventListener('change', () => moveBoat());
