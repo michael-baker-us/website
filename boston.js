@@ -26,6 +26,7 @@ const bostonTime = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York'
 });
 const clock = document.querySelector('#clock');
+const nightToggle = document.querySelector('#night');
 const lighting = document.querySelector('#lighting');
 const season = document.querySelector('#season');
 let chosenLight = '';
@@ -61,6 +62,10 @@ function updateBoston() {
   root.dataset.light = light;
   root.dataset.season = currentSeason;
   root.classList.toggle('night', light === 'night');
+  if (nightToggle) {
+    nightToggle.setAttribute('aria-pressed', light === 'night');
+    nightToggle.title = light === 'night' ? 'Switch to light mode' : 'Switch to dark mode';
+  }
   document.querySelector('link[rel="icon"]').href = light === 'night' ? 'favicon-night.svg?v=mb' : 'favicon.svg?v=mb';
   root.style.setProperty('--zenith', skies[light].sky);
   root.style.setProperty('--horizon', skies[light].horizon);
@@ -101,7 +106,14 @@ if (lighting) {
     saveScene();
     document.querySelector('#appearance').hidePopover();
   });
-  document.querySelector('#night').hidden = false;
+  nightToggle.addEventListener('click', () => {
+    const target = root.dataset.light === 'night' ? 'day' : 'night';
+    const autoMode = bostonLight(new Date()) === 'night' ? 'night' : 'day';
+    lighting.value = target === autoMode ? '' : target;
+    saveScene();
+  });
+  nightToggle.hidden = false;
+  document.querySelector('#settings').hidden = false;
 }
 loadScene();
 addEventListener('pageshow', event => {

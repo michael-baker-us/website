@@ -45,7 +45,7 @@ header { position: sticky; top: 0; z-index: 4; background: var(--paper); border-
   font-weight: 600;
 }
 #primary .resume-link:hover, #primary .resume-link[aria-current],
-.utilities button:is(#jump, #night):hover {
+.utilities button:is(#jump, #night, #settings):hover {
   background: var(--sky);
   border-color: transparent;
   color: var(--blue);
@@ -68,7 +68,7 @@ main > section, footer, .anchor { scroll-margin-top: -11px; }
 
 nav a, .links a, .link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
 .utilities { gap: 12px; }
-:is(#night, #jump):not([hidden]) {
+:is(#night, #jump, #settings):not([hidden]) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -446,3 +446,7 @@ input::placeholder { color: var(--muted); }
 
 /* The destination paints its own skyline. Never slide or mask a page snapshot. */
 :root { view-transition-name: none; }
+@media (max-width: 360px) {
+  #menu:not([hidden]) { padding: 0; width: 44px; justify-content: center; }
+  #menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
