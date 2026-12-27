@@ -55,9 +55,7 @@
         <p class="eyebrow">Michael Baker · Resume</p>
         <h1>Experience<span>.</span></h1>
         <p class="section-lede">
-          Ten years in fintech, from QA to engineering delivery. My work spans
-          developer tooling, CI/CD, infrastructure migrations, and the coordination
-          needed to ship changes across teams.
+          Over ten years in fintech, I’ve worked across quality assurance, technical product management, and engineering delivery. I support multiple engineering teams within one LSEG division, building shared infrastructure that helps them maintain their applications at scale. When teams are at capacity, I handle migrations and security fixes so engineers can focus on delivering features with their product partners.
         </p>
       </div>
       <div class="resume-contact">
@@ -86,15 +84,17 @@
         <li class="role">
           <div class="role-when">2024 – Present</div>
           <div>
-            <h3>Engineering Delivery Manager <span class="role-scope">Platform &amp; developer experience</span></h3>
+            <h3>Engineering Delivery Manager <span class="role-scope">Platform engineering &amp; application support</span></h3>
             <ul class="role-points">
-              <li>Built the GitLab CI component library that ~200 repositories run on — Java/Maven microservices, React apps, .NET services, Python projects. Org-wide pipeline changes ship as a version bump, not 200 hand edits.</li>
-              <li>Landed org-wide capabilities through that platform: Trivy and Semgrep security scanning, SonarQube quality gates, Artifactory release promotion — and AI-assisted merge-request reviews in every team's default pipeline.</li>
-              <li>Scanners only matter if the findings get fixed. When feature-focused teams had no slack for vulnerability work, I remediated the SAST and dependency findings myself — in codebases I don't own.</li>
-              <li>Moved us from on-prem GitLab and Nexus onto an entirely new cloud GitLab instance and JFrog Artifactory, and almost nobody noticed — which was the point, not luck. Extensive testing on temporary repos de-risked the cutover; repos moved in after-hours batches; backwards compatibility kept workflows and internal tooling like our deploy tool Shipit working while scanning, promotion lifecycles, and corporate requirements landed under the covers.</li>
-              <li>Migrated our main app stack — Java/Maven microservices on MongoDB — off OpenJDK/docker.io base images onto Docker Hardened Images, ending the treadmill of patching CVEs in Linux userland packages nothing actually used.</li>
-              <li>Run AI enablement across engineering: docs, internal tooling, and hands-on pairing that turn Copilot and Claude Code from licenses people have into leverage people use.</li>
-              <li>The standing offer across the org: if your build is broken, bring it to me — including projects I've never opened. I used to coordinate the people who fix things; generalist context plus AI tooling made me the person who fixes them.</li>
+              <li>Own the application our support teams use to investigate customer issues across the services our teams maintain. Develop additional tools to diagnose service failures.</li>
+              <li>Built and maintain a versioned GitLab CI library used across roughly 200 repositories across multiple technology stacks. Integrated Trivy and Semgrep scans, SonarQube quality gates, AI-assisted code reviews, and Artifactory release promotion.</li>
+              <li>Generate a software bill of materials (SBOM) during every Docker image build and collect the results in a central inventory. Use the inventory to assess exposure to newly published CVEs without rerunning every application pipeline.</li>
+              <li>Resolve vulnerabilities identified through dependency scans and static analysis. Expand unit test coverage across the application portfolio.</li>
+              <li>Modernize legacy applications by upgrading frameworks and dependencies to supported versions. Migrated Java services to Docker Hardened Images.</li>
+              <li>Develop component libraries and integrate LSEG’s shared UI components into our division’s applications. Create a common layer of layouts and workflows that teams can reuse across products.</li>
+              <li>Migrated repositories and artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. Tested the cutover in temporary repositories and staged the migration in batches to preserve existing deployment workflows.</li>
+              <li>Manage developer onboarding and technical documentation. Provide hypercare during migrations and resolve escalated build, environment, and deployment issues across teams.</li>
+              <li>Guide teams adopting GitHub Copilot and Claude Code through hands-on pairing, internal tooling, and documented review practices.</li>
             </ul>
           </div>
         </li>
@@ -102,12 +102,12 @@
         <li class="role">
           <div class="role-when">2021 – 2024</div>
           <div>
-            <h3>Technical Product Manager <span class="role-scope">TPM, then TPM II</span></h3>
+            <h3>Technical Product Manager <span class="role-scope">Product delivery &amp; service operations</span></h3>
             <ul class="role-points">
-              <li>Scaled an offshore team from external consultants to full-time engineers producing ~30% of all development — the hard part wasn't hiring, it was building workflows where a distributed team ships at the same quality bar.</li>
-              <li>Helped lead the post-acquisition move onto LSEG's corporate infrastructure — end-user computing, Jira, and the rest of the systems a company runs on — off Acadia's on-prem estate, without stalling delivery.</li>
-              <li>Built proactive production alerting on Prometheus and Elasticsearch/Kibana that the support team still runs on, and Merlin — a front-end support tool for investigating customer issues.</li>
-              <li>Owned roadmap, requirements, and stakeholder alignment for high-impact product initiatives across engineering, design, and business teams.</li>
+              <li>Advanced to Technical Product Manager II. Managed the product roadmap and coordinated requirements across engineering, design, and business teams.</li>
+              <li>Grew an offshore team from external consultants into a full-time engineering team accounting for approximately 30% of development capacity.</li>
+              <li>Helped lead the integration of Acadia’s end-user computing, Jira, and other internal systems into LSEG’s infrastructure after the acquisition.</li>
+              <li>Built production alerts using Prometheus, Elasticsearch, and Kibana, and developed Merlin, a web application for investigating customer issues.</li>
             </ul>
           </div>
         </li>
@@ -117,7 +117,7 @@
           <div>
             <h3>QA Manager</h3>
             <ul class="role-points">
-              <li>Led the shift from manual regression testing to automated testing in the pipeline — my first developer-productivity project, before I knew that's what it was called.</li>
+              <li>Led the transition from manual regression testing to automated tests in the delivery pipeline.</li>
             </ul>
           </div>
         </li>
@@ -127,19 +127,19 @@
           <div>
             <h3>QA Analyst → Senior QA Analyst</h3>
             <ul class="role-points">
-              <li>Started by breaking software for a living: reproducing impossible bugs and tracing failures across services — the exact skills I now aim at pipelines instead of products.</li>
+              <li>Designed test strategies for critical releases, reproduced defects across services, and mentored junior analysts.</li>
             </ul>
           </div>
         </li>
       </ol>
 
       <div class="resume-meta-block">
-        <h3 class="eyebrow">Tools I reach for</h3>
+        <h3 class="eyebrow">Technologies</h3>
         <p>
           Claude Code · GitHub Copilot · GitLab CI · GitHub Actions · Jenkins ·
           Artifactory · SonarQube · Docker · Kubernetes · AWS · MongoDB · Terraform ·
           Ansible · Trivy · Semgrep · Prometheus · Elasticsearch/Kibana ·
-          TypeScript · Python · Bash · SQL
+          React · TypeScript · JavaScript · Python · Bash · SQL
         </p>
       </div>
       <div class="resume-meta-block">
