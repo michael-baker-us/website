@@ -5,29 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael Baker — Engineering delivery &amp; software</title>
   <meta name="description" content="Michael Baker, engineering delivery manager in Boston. Explore Postie, a local HTTP client, and Gridlock, a traffic game with 100 destinations.">
-  <link rel="stylesheet" href="styles.css?v=boston">
+  <link rel="stylesheet" href="styles.css?v=nav">
   <link rel="icon" href="favicon.svg">
-  <script defer src="skyline.js"></script>
-  <script defer src="main.js?v=boston"></script>
+  <script defer src="skyline.js?v=nav"></script>
+  <script defer src="main.js?v=nav"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Michael Baker, home">mb<span>.</span></a>
-      <nav aria-label="Primary">
-        <a href="#experiments">Projects</a>
-        <a href="#problems">Work</a>
+      <a class="brand" href="#top" aria-label="mb. Michael Baker, home">mb<span>.</span></a>
+      <button id="menu" aria-expanded="false" aria-controls="primary" hidden>
+        Menu
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h14M3 14h14"/><path d="M4 4l12 12M4 16 16 4"/>
+        </svg>
+      </button>
+      <nav id="primary" aria-label="Primary">
+        <a href="#top" aria-current="page">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#working">Contact</a>
+        <a href="resume.html">Resume</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div class="utilities">
-        <a class="resume" href="resume.html">Resume <span aria-hidden="true">↗</span></a>
-        <button id="jump" aria-label="Search projects and pages" aria-haspopup="dialog" title="Jump to a project or page" hidden>
+        <button id="jump" aria-haspopup="dialog" title="Search site" hidden>
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
           </svg>
-          <kbd>⌘ K</kbd>
+          <span class="sr-only">Search site</span> <kbd>⌘ K</kbd>
         </button>
         <button id="night" aria-label="Night mode" aria-pressed="false" title="Switch to night" hidden>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -40,11 +47,12 @@
   </header>
   <dialog aria-label="Quick navigation">
     <div class="search-row">
-      <input type="search" id="search" placeholder="Jump to a project or page…" aria-label="Find projects and pages" autofocus>
+      <input type="search" id="search" placeholder="Search pages, projects, and roles" aria-label="Search site" autocomplete="off" autofocus>
       <form method="dialog"><button aria-label="Close search">×</button></form>
     </div>
     <div id="results"></div>
-    <p id="empty" role="status" hidden>No matches. Try a project name or section.</p>
+    <div class="search-help" aria-hidden="true"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div>
+    <p id="matches" class="sr-only" role="status"></p>
   </dialog>
   <main id="main">
     <section class="hero" aria-labelledby="name">
@@ -57,13 +65,14 @@
         <h1 id="name">Michael Baker<span>.</span></h1>
         <p>I’m an engineering delivery manager at LSEG.<br> After hours, I build games and tools.</p>
         <div class="actions">
-          <a class="btn primary" href="#experiments">Explore projects <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="#working">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="wrap block" id="experiments" aria-labelledby="featured">
+    <section class="wrap block" id="projects" aria-labelledby="featured">
+      <span class="anchor" id="experiments" aria-hidden="true"></span>
       <div class="heading">
         <h2 id="featured">Featured projects<span>.</span></h2>
         <a class="link" href="https://github.com/michael-baker-us">GitHub <span aria-hidden="true">↗</span></a>
@@ -102,17 +111,18 @@
         <summary>More projects <small class="mono">02</small></summary>
         <div class="list">
           <a id="motherload" href="https://michael-baker-us.github.io/motherload/"><b>Motherload</b>Mine for ore and get back before you run out of fuel.</a>
-          <a href="https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express"><b>Git Galaxy</b>Fly through a repository’s history.</a>
+          <a id="git-galaxy" href="https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express"><b>Git Galaxy</b>Fly through a repository’s history.</a>
         </div>
       </details>
     </section>
 
-    <section class="wrap block split" id="problems">
+    <section class="wrap block split" id="work">
+      <span class="anchor" id="problems" aria-hidden="true"></span>
       <div>
         <h2>My role at LSEG<span>.</span></h2>
         <p>Engineering Delivery Manager<br>London Stock Exchange Group</p>
         <p>I support multiple engineering teams within one LSEG division. I build shared infrastructure to keep applications current and secure. When teams are at capacity, I take on migrations, upgrades, and security fixes so engineers can focus on feature development with their product partners.</p>
-        <a href="resume.html" class="link">Full resume ↗</a>
+        <a href="resume.html" class="link">View resume →</a>
       </div>
       <div>
         <h3>Support applications &amp; monitoring</h3>
@@ -135,7 +145,8 @@
       </div>
     </section>
   </main>
-  <footer id="working">
+  <footer id="contact">
+      <span class="anchor" id="working" aria-hidden="true"></span>
     <div class="wrap block">
       <h2>Get in touch<span>.</span></h2>
       <div class="links">

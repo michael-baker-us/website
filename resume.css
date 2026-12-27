@@ -1,82 +1,84 @@
-:root { --rail: clamp(160px, 18vw, 256px); --mono: ui-monospace, Menlo, Consolas, monospace; }
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 24px 0;
-  background: transparent;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
+.intro { min-height: 0; padding-block: clamp(40px, 4vw, 68px) clamp(130px, 10vw, 165px); }
+.intro p { max-width: min(44vw, 48ch); text-wrap: balance; }
+h1 { font-size: clamp(54px, 6vw, 90px); margin-block: 12px 16px; }
+.resume-actions { margin-top: 24px; flex-wrap: wrap; }
+.resume-actions a { white-space: nowrap; }
+.employer { max-width: 35ch; align-self: start; }
+.employer strong { color: var(--ink); }
+.contents { margin-top: 18px; }
+.contents summary { font-size: 16px; padding-block: 12px; }
+.contents summary::after { font-size: 20px; }
+.contents nav { display: grid; border-left: 2px solid var(--line); }
+.contents a { color: var(--muted); padding-left: 16px; font-size: 15px; }
+.contents a[aria-current] { border-left: 3px solid var(--blue); margin-left: -2px; font-weight: 600; }
+.contents a:hover { color: var(--blue); }
+.contents a:focus-visible { outline-offset: -2px; }
+@media (max-width: 760px) {
+  .contents { border-block: 1px solid var(--line); }
+  .contents nav { margin-bottom: 12px; }
 }
-.resume { color: var(--blue); font-weight: 600; }
-
-.resume-header, .resume-cta, .resume-actions, .cta-actions, .resume-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.resume-header, .resume-cta {
-  justify-content: space-between;
-  gap: 26px;
-  padding-block: clamp(36px, 5vw, 70px);
-  border-bottom: 1px solid var(--ink);
-}
-.resume-header > div:first-child { flex: 1 1 420px; }
-.eyebrow {
-  font: 500 11px/1.5 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--muted);
-  margin: 0;
-}
-h1 { font-size: clamp(48px, 6vw, 82px); margin: 14px 0 18px; }
-h1 span, h2 span { color: var(--blue); }
-.section-lede { max-width: 60ch; margin: 0; color: var(--muted); text-wrap: pretty; }
-.resume-links { margin-top: 12px; font-size: 14px; color: var(--muted); }
-.resume-links a { text-decoration: underline; text-underline-offset: 4px; padding-block: 6px; }
-
-.resume-org, .role, .resume-meta-block {
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  align-items: baseline;
-  padding-block: 34px;
-  border-bottom: 1px solid var(--line);
-}
-.resume-org h2 { font-size: clamp(27px, 2.7vw, 38px); line-height: 1.15; text-wrap: balance; }
-.resume-org-meta { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .roles { padding: 0; margin: 0; list-style: none; }
-.role-when { font: 500 13px/1.5 var(--mono); color: var(--blue); }
-.role h3 { font-size: clamp(21px, 2vw, 26px); line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
-.role-scope { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 5px; }
-.role-points, .resume-meta-block p { max-width: 82ch; font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
-.role-points { margin: 20px 0 0; padding-left: 18px; list-style: disc; }
-.role-points li { padding-left: 4px; }
-.role-points li + li { margin-top: 14px; }
-.role-points li::marker { color: var(--blue); }
-.resume-cta { border-bottom: 0; }
-@media (max-width: 820px) {
-  .resume-header { flex-direction: column; align-items: start; }
-  .resume-header > div:first-child { flex: auto; }
+.role { position: relative; padding-left: 34px; }
+.role:not(:last-child) { padding-bottom: 48px; }
+.role:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: -10px;
+  left: 6px;
+  border-left: 2px solid var(--line);
 }
-@media (max-width: 680px) {
-  .resume-org, .role, .resume-meta-block { grid-template-columns: minmax(0,1fr); gap: 9px; padding-block: 26px; }
-  .resume-header, .resume-cta { gap: 20px; }
-  .resume-links { margin-top: 6px; }
-  .role-points { margin-top: 14px; }
-  .footer > span:nth-child(2) { display: none; }
+.role::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 3px solid var(--blue);
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.role:first-child::after { background: var(--blue); }
+.role .mono { color: var(--blue); margin-bottom: 10px; }
+.role h3 { font-size: clamp(24px, 2.25vw, 32px); }
+.role h4, dt { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
+.role h4 { margin-top: 22px; }
+.role p { margin: 10px 0 0; }
+.role h4 + p { margin-top: 4px; }
+.split + .split { border-top: 1px solid var(--line); }
+dl { margin: 0; }
+dl div + div { margin-top: 18px; }
+dd { margin: 4px 0 0; color: var(--muted); font-size: 17px; }
+@media screen and (min-width: 761px) and (min-height: 730px) {
+  .employer { position: sticky; top: calc(var(--header) + 40px); }
+}
+@media (max-width: 760px) {
+  .intro { padding-block: 34px clamp(195px, 45vw, 290px); }
+  .intro p { max-width: 440px; }
+  h1 { font-size: clamp(44px, 12vw, 70px); }
+  .employer { max-width: none; }
+  .employer p { margin-bottom: 10px; }
+  .role { padding-left: 26px; }
+  .role:not(:last-child) { padding-bottom: 36px; }
+  dd { font-size: 16px; }
 }
 @media (max-width: 365px) {
-  .resume-actions { gap: 8px; }
+  .resume-actions a { padding-inline: 9px; }
+  .resume-actions a:last-child span { display: none; }
 }
 @media print {
-  :root, :root.night { --muted: #333; --ink: black; --paper: white; --blue: black; --rail: 130px; }
-  header, .footer, .resume-contact, .resume-cta, .skip { display: none; }
-  main.wrap { width: 100%; }
-  .resume-header, .role, .resume-org, .resume-meta-block { padding-block: 14px; }
-  .role-points, .resume-meta-block p { font-size: 11pt; }
-  .role h3, .resume-org { break-after: avoid; }
-  .role-points li, .resume-meta-block { break-inside: avoid; }
+  :root, :root.night { --muted: #333; --ink: black; --paper: white; --blue: black; }
+  header, footer, .actions, .contents, .links, .skip, canvas, .location svg { display: none; }
+  .wrap { width: 100%; }
+  .hero { background: none; }
+  .intro, .block { padding-block: 12px; }
+  .intro p, .employer, .split p { max-width: none; width: auto; font-size: 11pt; }
+  .split { display: block; }
+  h1, h2, .role h3 { font-size: 18pt; margin: 6px 0; }
+  .role { padding: 0; margin-top: 16px; }
+  .role:not(:last-child) { padding-bottom: 0; }
+  .role::after, .role:not(:last-child)::before { display: none; }
+  h2, h3, h4, .mono { break-after: avoid; }
+  p, dl div { break-inside: avoid; }
 }

@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Resume — Michael Baker</title>
   <meta name="description" content="Michael Baker — platform engineering, developer experience, and AI-assisted engineering. Ten years improving how software gets built." />
-  <link rel="stylesheet" href="styles.css?v=boston" />
-  <link rel="stylesheet" href="resume.css?v=boston" />
-  <script defer src="main.js?v=boston"></script>
+  <link rel="stylesheet" href="styles.css?v=nav" />
+  <link rel="stylesheet" href="resume.css?v=nav" />
+  <script defer src="skyline.js?v=nav"></script>
+  <script defer src="main.js?v=nav"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
 <body id="top">
@@ -15,20 +16,27 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="index.html" aria-label="Michael Baker, home">mb<span>.</span></a>
-      <nav aria-label="Primary">
-        <a href="index.html#experiments">Projects</a>
-        <a href="index.html#problems">Work</a>
+      <a class="brand" href="index.html" aria-label="mb. Michael Baker, home">mb<span>.</span></a>
+      <button id="menu" aria-expanded="false" aria-controls="primary" hidden>
+        Menu
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h14M3 14h14"/><path d="M4 4l12 12M4 16 16 4"/>
+        </svg>
+      </button>
+      <nav id="primary" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#work">Work</a>
         <a href="index.html#about">About</a>
-        <a href="index.html#working">Contact</a>
+        <a href="#top" aria-current="page">Resume</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div class="utilities">
-        <a class="resume" href="#top" aria-current="page">Resume <span aria-hidden="true">↗</span></a>
-        <button id="jump" aria-label="Search projects and pages" aria-haspopup="dialog" title="Jump to a project or page" hidden>
+        <button id="jump" aria-haspopup="dialog" title="Search site" hidden>
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
           </svg>
-          <kbd>⌘ K</kbd>
+          <span class="sr-only">Search site</span> <kbd>⌘ K</kbd>
         </button>
         <button id="night" aria-label="Night mode" aria-pressed="false" title="Switch to night" hidden>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -42,122 +50,115 @@
 
   <dialog aria-label="Quick navigation">
     <div class="search-row">
-      <input type="search" id="search" placeholder="Jump to a project or page…" aria-label="Find projects and pages" autofocus>
+      <input type="search" id="search" placeholder="Search pages, projects, and roles" aria-label="Search site" autocomplete="off" autofocus>
       <form method="dialog"><button aria-label="Close search">×</button></form>
     </div>
     <div id="results"></div>
-    <p id="empty" role="status" hidden>No matches. Try a project name or section.</p>
+    <div class="search-help" aria-hidden="true"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div>
+    <p id="matches" class="sr-only" role="status"></p>
   </dialog>
-  <main id="main" class="wrap">
-
-    <section class="resume-header">
-      <div>
-        <p class="eyebrow">Michael Baker · Resume</p>
-        <h1>Experience<span>.</span></h1>
-        <p class="section-lede">
-          Over ten years in fintech, I’ve worked across quality assurance, technical product management, and engineering delivery. I support multiple engineering teams within one LSEG division, building shared infrastructure that helps them maintain their applications at scale. When teams are at capacity, I handle migrations and security fixes so engineers can focus on delivering features with their product partners.
-        </p>
-      </div>
-      <div class="resume-contact">
-        <div class="resume-actions">
-          <a class="btn primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF</a>
-          <a class="btn" href="mailto:michaelbakerus@gmail.com">Get in touch</a>
+  <main id="main">
+    <section class="hero" aria-labelledby="resume-title">
+      <canvas id="boston" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="location mono">
+          <svg viewBox="0 0 16 18" width="16" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 1h6v2h2v2h2v6h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V5h2V3h2Zm1 5v4h4V6Z"/></svg>
+          Michael Baker / Boston, MA
         </div>
-        <div class="resume-links">
-          <a href="https://github.com/michael-baker-us" rel="noopener">GitHub</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://www.linkedin.com/in/-michael-baker/" rel="noopener">LinkedIn</a>
+        <h1 id="resume-title">Experience<span>.</span></h1>
+        <p>Ten years in fintech, from quality assurance to product management and engineering delivery.</p>
+        <div class="actions resume-actions">
+          <a class="btn primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="resume-body">
-      <div class="resume-org">
-        <p class="eyebrow">Employer</p>
-        <div>
-          <h2>London Stock Exchange Group (LSEG)</h2>
-          <p class="resume-org-meta">Boston, MA · I joined Acadia in 2016 and stayed through its acquisition by LSEG in 2022.</p>
-        </div>
+    <section class="wrap block split" id="experience" aria-labelledby="career-title">
+      <div class="employer">
+        <h2 id="career-title">Career path<span>.</span></h2>
+        <p><strong>London Stock Exchange Group</strong><br>Boston, MA · 2016 – Present</p>
+        <p>I joined Acadia in 2016 and continued with the team through its acquisition by LSEG in 2022.</p>
+        <details class="contents" open>
+          <summary>On this page</summary>
+          <nav aria-label="Resume sections">
+            <a href="#delivery">Engineering delivery</a>
+            <a href="#product">Product management</a>
+            <a href="#qa-manager">QA management</a>
+            <a href="#qa-analyst">QA analysis</a>
+            <a href="#technologies">Technologies</a>
+            <a href="#education">Education</a>
+          </nav>
+        </details>
       </div>
 
       <ol class="roles">
-        <li class="role">
-          <div class="role-when">2024 – Present</div>
-          <div>
-            <h3>Engineering Delivery Manager <span class="role-scope">Platform engineering &amp; application support</span></h3>
-            <ul class="role-points">
-              <li>Own the application our support teams use to investigate customer issues across the services our teams maintain. Develop additional tools to diagnose service failures.</li>
-              <li>Built and maintain a versioned GitLab CI library used across roughly 200 repositories across multiple technology stacks. Integrated Trivy and Semgrep scans, SonarQube quality gates, AI-assisted code reviews, and Artifactory release promotion.</li>
-              <li>Generate a software bill of materials (SBOM) during every Docker image build and collect the results in a central inventory. Use the inventory to assess exposure to newly published CVEs without rerunning every application pipeline.</li>
-              <li>Resolve vulnerabilities identified through dependency scans and static analysis. Expand unit test coverage across the application portfolio.</li>
-              <li>Modernize legacy applications by upgrading frameworks and dependencies to supported versions. Migrated Java services to Docker Hardened Images.</li>
-              <li>Develop component libraries and integrate LSEG’s shared UI components into our division’s applications. Create a common layer of layouts and workflows that teams can reuse across products.</li>
-              <li>Migrated repositories and artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. Tested the cutover in temporary repositories and staged the migration in batches to preserve existing deployment workflows.</li>
-              <li>Manage developer onboarding and technical documentation. Provide hypercare during migrations and resolve escalated build, environment, and deployment issues across teams.</li>
-              <li>Guide teams adopting GitHub Copilot and Claude Code through hands-on pairing, internal tooling, and documented review practices.</li>
-            </ul>
-          </div>
+        <li class="role" id="delivery">
+          <div class="mono">2024 – Present</div>
+          <h3>Engineering Delivery Manager</h3>
+          <p>I support multiple engineering teams within one LSEG division. I build shared infrastructure and take on migrations and security fixes when teams are at capacity so engineers can focus on feature development with their product partners.</p>
+          <h4>Support applications</h4>
+          <p>I own the application our support teams use to investigate customer issues across our services. I also build diagnostic tools to help them pinpoint service failures.</p>
+          <h4>Delivery infrastructure</h4>
+          <p>I built and maintain a GitLab CI library used by roughly 200 repositories. It includes Trivy and Semgrep scans, SonarQube quality gates, AI-assisted code reviews, and Artifactory release promotion.</p>
+          <p>I migrated repositories and artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. I tested the cutover in temporary repositories and moved repositories in batches to preserve their deployment workflows.</p>
+          <h4>Security and quality</h4>
+          <p>Every Docker image build generates a software bill of materials (SBOM). I use a central inventory of those records to assess exposure to new CVEs without rerunning every application pipeline. I fix vulnerabilities identified by dependency scans and static analysis and expand unit test coverage across applications.</p>
+          <h4>Application modernization</h4>
+          <p>I keep legacy applications current by upgrading frameworks and dependencies. I also migrated our Java services to Docker Hardened Images. I develop component libraries and integrate LSEG’s shared UI components into reusable layouts and workflows for our division’s applications.</p>
+          <h4>Developer support</h4>
+          <p>I manage onboarding and documentation, provide hypercare during migrations, and resolve escalated build, environment, and deployment issues. I help teams adopt GitHub Copilot and Claude Code through pairing, internal tooling, and documented review practices.</p>
         </li>
-
-        <li class="role">
-          <div class="role-when">2021 – 2024</div>
-          <div>
-            <h3>Technical Product Manager <span class="role-scope">Product delivery &amp; service operations</span></h3>
-            <ul class="role-points">
-              <li>Advanced to Technical Product Manager II. Managed the product roadmap and coordinated requirements across engineering, design, and business teams.</li>
-              <li>Grew an offshore team from external consultants into a full-time engineering team accounting for approximately 30% of development capacity.</li>
-              <li>Helped lead the integration of Acadia’s end-user computing, Jira, and other internal systems into LSEG’s infrastructure after the acquisition.</li>
-              <li>Built production alerts using Prometheus, Elasticsearch, and Kibana, and developed Merlin, a web application for investigating customer issues.</li>
-            </ul>
-          </div>
+        <li class="role" id="product">
+          <div class="mono">2021 – 2024</div>
+          <h3>Technical Product Manager</h3>
+          <p>I advanced to Technical Product Manager II, managing the product roadmap and coordinating requirements across engineering, design, and business teams.</p>
+          <p>I grew an offshore group of consultants into a full-time engineering team that accounted for approximately 30% of development capacity. After the acquisition, I helped move Acadia’s end-user computing, Jira, and other systems onto LSEG’s infrastructure.</p>
+          <p>I built production alerts with Prometheus, Elasticsearch, and Kibana and developed Merlin, a web application for investigating customer issues.</p>
         </li>
-
-        <li class="role">
-          <div class="role-when">2019 – 2021</div>
-          <div>
-            <h3>QA Manager</h3>
-            <ul class="role-points">
-              <li>Led the transition from manual regression testing to automated tests in the delivery pipeline.</li>
-            </ul>
-          </div>
+        <li class="role" id="qa-manager">
+          <div class="mono">2019 – 2021</div>
+          <h3>QA Manager</h3>
+          <p>I led the transition from manual regression testing to automated tests in the delivery pipeline.</p>
         </li>
-
-        <li class="role">
-          <div class="role-when">2016 – 2019</div>
-          <div>
-            <h3>QA Analyst → Senior QA Analyst</h3>
-            <ul class="role-points">
-              <li>Designed test strategies for critical releases, reproduced defects across services, and mentored junior analysts.</li>
-            </ul>
-          </div>
+        <li class="role" id="qa-analyst">
+          <div class="mono">2016 – 2019</div>
+          <h3>QA Analyst to Senior QA Analyst</h3>
+          <p>I designed test strategies for critical releases, reproduced defects across services, and mentored junior analysts.</p>
         </li>
       </ol>
-
-      <div class="resume-meta-block">
-        <h3 class="eyebrow">Technologies</h3>
-        <p>
-          Claude Code · GitHub Copilot · GitLab CI · GitHub Actions · Jenkins ·
-          Artifactory · SonarQube · Docker · Kubernetes · AWS · MongoDB · Terraform ·
-          Ansible · Trivy · Semgrep · Prometheus · Elasticsearch/Kibana ·
-          React · TypeScript · JavaScript · Python · Bash · SQL
-        </p>
-      </div>
-      <div class="resume-meta-block">
-        <h3 class="eyebrow">Education</h3>
-        <p>B.S. Economics, <em>summa cum laude</em> — Bridgewater State University, 2016</p>
-      </div>
-
-      <div class="resume-cta">
-        <h2>Get in touch<span>.</span></h2>
-        <div class="cta-actions">
-          <a class="btn primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF</a>
-          <a class="btn" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com</a>
-        </div>
-      </div>
     </section>
 
+    <section class="wrap block split" id="technologies">
+      <h2>Technologies<span>.</span></h2>
+      <dl>
+        <div><dt>Delivery &amp; security</dt><dd>GitLab CI, GitHub Actions, Jenkins, Artifactory, SonarQube, Trivy, Semgrep</dd></div>
+        <div><dt>Development</dt><dd>React, TypeScript, JavaScript, Python, Bash, SQL, Claude Code, GitHub Copilot</dd></div>
+        <div><dt>Infrastructure &amp; monitoring</dt><dd>Docker, Kubernetes, AWS, MongoDB, Terraform, Ansible, Prometheus, Elasticsearch, Kibana</dd></div>
+      </dl>
+    </section>
+    <section class="wrap block split" id="education">
+      <h2>Education<span>.</span></h2>
+      <div>
+        <h3>Bridgewater State University</h3>
+        <p>B.S. in Economics, <em>summa cum laude</em> · 2016</p>
+      </div>
+    </section>
   </main>
-
-  <footer class="footer wrap"><span>© <span id="year">2026</span> Michael Baker</span><span>Made in Massachusetts.</span><a href="index.html">Back to home ↗</a></footer>
+  <footer id="contact">
+      <span class="anchor" id="working" aria-hidden="true"></span>
+    <div class="wrap block">
+      <h2>Get in touch<span>.</span></h2>
+      <div class="links">
+        <a class="link" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com ↗</a>
+        <button id="copy" hidden>Copy email</button><span role="status"></span>
+      </div>
+      <div class="links bottom">
+        <a href="https://github.com/michael-baker-us">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/-michael-baker/">LinkedIn ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

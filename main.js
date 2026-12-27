@@ -1,6 +1,3 @@
-const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
-
 const theme = document.querySelector('#night');
 function setNight(enabled) {
   document.documentElement.classList.toggle('night',enabled);
@@ -27,23 +24,75 @@ if (document.querySelector('#clock')) {
   setInterval(tick, 10000);
 }
 
-const links = [...document.querySelectorAll('nav a[href^="#"]')];
+const primary = document.querySelector('#primary');
+const menu = document.querySelector('#menu');
+const utilities = document.querySelector('.utilities');
+const compact = matchMedia('(max-width: 820px)');
+const contents = document.querySelector('.contents');
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+}
+function arrangeHeader() {
+  setMenu(false);
+  // Keep keyboard order in sync with the visible controls.
+  if (compact.matches) menu.before(utilities);
+  else primary.after(utilities);
+  if (contents) contents.open = !compact.matches;
+}
+menu.hidden = false;
+arrangeHeader();
+compact.addEventListener('change', arrangeHeader);
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+function dismissMenu(event) {
+  if (!menu.contains(event.target) && !primary.contains(event.target)) setMenu(false);
+}
+document.addEventListener('focusin', dismissMenu);
+document.addEventListener('pointerdown', dismissMenu);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+primary.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+
+// Native fragment links handle scrolling, deep links and browser history.
+const localLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+const sections = localLinks.map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+}));
+const page = primary.querySelector('[href="#top"]');
+const contact = primary.querySelector('[href="#contact"]');
+
 function markSection() {
-  const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  // On tall screens, several final sections can share the last scroll position.
-  const destination = links.find(link => link.hash === location.hash &&
-    document.querySelector(link.hash).getBoundingClientRect().top >= 0);
-  const active = bottom ? (destination || links.at(-1)) : links.findLast(link =>
-    document.querySelector(link.hash).getBoundingClientRect().top <= document.querySelector('header').offsetHeight + 18
-  );
-  for (const link of links) {
-    if (link === active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+  const offset = primary.closest('header').offsetHeight + 20;
+  const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
+  const target = document.getElementById(location.hash.slice(1));
+  // Short sections near the footer can share the same scroll position.
+  const selected = atEnd && target && target.getBoundingClientRect().top >= 0
+    ? sections.find(({section}) => section !== document.body && section.contains(target))
+    : null;
+  const current = selected?.link || (atEnd ? contact : sections.findLast(({section}) =>
+    section.getBoundingClientRect().top <= offset
+  )?.link);
+  for (const link of localLinks) {
+    const active = link === current || (link === page && !primary.contains(current));
+    if (active && !link.hasAttribute('aria-current')) {
+      link.setAttribute('aria-current', link === page ? 'page' : 'location');
+    } else if (!active && link.hasAttribute('aria-current')) {
+      link.removeAttribute('aria-current');
+    }
   }
 }
-addEventListener('scroll',markSection,{ passive: true });
-addEventListener('resize',markSection);
-addEventListener('hashchange',markSection);
+addEventListener('scroll', markSection, {passive: true});
+addEventListener('resize', markSection);
+addEventListener('hashchange', markSection);
+addEventListener('pageshow', () => { setMenu(false); markSection(); });
+document.addEventListener('toggle', markSection, true);
 markSection();
 
 const copy = document.querySelector('#copy');
@@ -59,38 +108,74 @@ if (copy && navigator.clipboard?.writeText) {
   });
 }
 
-// Use the real links as the source of the quick navigation menu.
+// Both pages expose the same search destinations, even when opened from disk.
 const jump = document.querySelector('#jump');
 const dialog = document.querySelector('dialog');
 const search = document.querySelector('#search');
 const results = document.querySelector('#results');
-const empty = document.querySelector('#empty');
-const destinations = document.querySelectorAll('.card a, .list a, nav a, .resume, .bottom a, .resume-actions a, .resume-links a');
-const entries = Array.from(destinations, link => {
-  const name = link.getAttribute('aria-label') || (link.querySelector('b') || link).textContent;
-  const text = (name + ' ' + (link.closest('article') || link).textContent).toLowerCase();
-  return { name: name.replace(/[↗↑]/g,'').trim(), text, href: link.getAttribute('href') };
-});
+const matches = document.querySelector('#matches');
+const home = contents ? 'index.html' : '';
+const resume = contents ? '' : 'resume.html';
+const entries = [
+  ...Array.from(primary.querySelectorAll('a'), link =>
+    [link.textContent, link.getAttribute('href'), 'Site']),
+  ['Postie', home+'#postie', 'Project', 'API HTTP client YAML'],
+  ['Gridlock', home+'#gridlock', 'Project', 'traffic game godot'],
+  ['Download resume', 'Michael-Baker-Resume.pdf', 'PDF'],
+  ['Career path', resume+'#experience', 'Resume', 'LSEG Acadia jobs history'],
+  ['Engineering Delivery Manager', resume+'#delivery', 'Resume', 'support GitLab CI/CD security SBOM vulnerability migrations'],
+  ['Technical Product Manager', resume+'#product', 'Resume', 'TPM monitoring Merlin'],
+  ['QA Manager', resume+'#qa-manager', 'Resume', 'quality assurance testing automation'],
+  ['QA Analyst to Senior QA Analyst', resume+'#qa-analyst', 'Resume', 'quality assurance'],
+  ['Technologies', resume+'#technologies', 'Resume', 'skills tools stack'],
+  ['Education', resume+'#education', 'Resume', 'degree economics'],
+  ['Try Postie', 'https://michael-baker-us.github.io/postie/', 'Demo'],
+  ['Play Gridlock', 'https://michael-baker-us.github.io/gridlock/', 'Game'],
+  ['Motherload', 'https://michael-baker-us.github.io/motherload/', 'Game', 'mining'],
+  ['Git Galaxy', 'https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express', 'Project'],
+  ...Array.from(document.querySelectorAll('.bottom a[href^="https:"]'), link =>
+    [link.textContent.replace(' ↗',''), link.href, 'Profile'])
+];
 function filterLinks() {
-  const query = search.value.toLowerCase().trim();
+  const words = search.value.toLowerCase().trim().split(/\s+/);
   results.replaceChildren();
-  for (const entry of entries) {
-    if (!entry.text.includes(query)) continue;
+  for (const [name, href, category, keywords = ''] of entries) {
+    const text = [name, category, keywords].join(' ').toLowerCase();
+    if (!words.every(word => text.includes(word))) continue;
     const item = document.createElement('a');
-    item.href = entry.href;
-    item.textContent = entry.name;
+    item.href = href;
+    item.textContent = name;
+    if (category === 'PDF') item.download = href;
+    const label = document.createElement('small');
+    label.textContent = category;
+    item.append(label);
     results.append(item);
   }
-  empty.hidden = results.childElementCount > 0;
+  const count = results.childElementCount;
+  const empty = 'No matches. Try a project, role, or section.';
+  matches.textContent = count ? count + (count === 1 ? ' result' : ' results') : empty;
+  if (!count) {
+    const message = document.createElement('p');
+    message.textContent = empty;
+    results.append(message);
+  }
+  results.scrollTop = 0;
 }
 function openMenu() {
+  if (menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
   search.value = '';
   filterLinks();
   dialog.showModal();
 }
 if (dialog.showModal) {
   jump.hidden = false;
-  if (!navigator.platform.startsWith('Mac')) jump.querySelector('kbd').textContent = 'Ctrl K';
+  const mac = navigator.platform.startsWith('Mac');
+  const shortcut = mac ? '⌘ K' : 'Ctrl K';
+  jump.querySelector('kbd').textContent = shortcut;
+  jump.setAttribute('aria-keyshortcuts', mac ? 'Meta+K' : 'Control+K');
   jump.addEventListener('click',openMenu);
   document.addEventListener('keydown',event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -100,6 +185,12 @@ if (dialog.showModal) {
     }
   });
   search.addEventListener('input',filterLinks);
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
   results.addEventListener('click',event => {
     if (event.target.closest('a')) dialog.close();
   });
@@ -111,7 +202,7 @@ if (dialog.showModal) {
     }
     if (event.target === search && event.key === 'Enter') {
       event.preventDefault();
-      results.firstElementChild?.click();
+      results.querySelector('a')?.click();
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();

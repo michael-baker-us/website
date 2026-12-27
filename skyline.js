@@ -6,14 +6,18 @@ const mobile = matchMedia('(max-width: 760px)');
 
 // Only the foreground boat moves. Reuse the river pixels as it sails.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let moveBoat;
+let moveBoat = () => {};
 function drawBoston() {
   const narrow = mobile.matches;
+  // WebKit can run the first draw before the responsive CSS is applied.
+  // ResizeObserver will retry once the skyline has its final dimensions.
+  const padding = parseFloat(getComputedStyle(document.querySelector('.intro')).paddingBottom);
+  if (!canvas.clientWidth || !canvas.clientHeight || !padding) return;
   const night = document.documentElement.classList.contains('night');
   const color = (day, dusk) => night ? dusk : day;
   const width = narrow ? 246 : 480;
   const height = narrow
-    ? Math.round(183 * canvas.clientHeight / parseFloat(getComputedStyle(document.querySelector('.intro')).paddingBottom))
+    ? Math.round(183 * canvas.clientHeight / padding)
     : 190;
   canvas.width = width;
   canvas.height = height;
