@@ -78,7 +78,6 @@ new ResizeObserver(spaceFinalLinks).observe(document.body);
 addEventListener('resize', spaceFinalLinks);
 
 function markSection() {
-  document.documentElement.classList.toggle('at-top', scrollY < 1);
   const offset = primary.closest('header').offsetHeight + 20 +
     (contents && compact.matches ? contents.offsetHeight + 6 : 0);
   const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
@@ -111,12 +110,26 @@ function markSection() {
 addEventListener('scroll', markSection, {passive: true});
 addEventListener('resize', markSection);
 addEventListener('hashchange', markSection);
-// WebKit can defer fragment scrolling until after the first frame. Position a
-// fresh link before capture, leaving reloads and history restoration alone.
-if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
-  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-}
-addEventListener('pagereveal', markSection);
+// Use the final responsive layout for a fresh fragment, never a history restore.
+addEventListener('pagereveal', () => {
+  if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    spaceFinalLinks();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
+}, { once: true });
+// Keep navigation and the live sky out of the animation, even on a fast reversal.
+addEventListener('pagereveal', event => {
+  markSection();
+  if (!event.viewTransition || document.documentElement.classList.contains('paused')) return;
+
+  const content = scrollY < 1
+    ? document.querySelector('.intro')
+    : document.querySelector(':target')?.closest('main > .block, footer');
+  content?.animate([
+    { opacity: .88, transform: 'translateY(4px)' },
+    { opacity: 1, transform: 'none' }
+  ], { duration: 180, easing: 'ease-out' });
+});
 addEventListener('pageshow', () => {
   setMenu(false);
   markSection();

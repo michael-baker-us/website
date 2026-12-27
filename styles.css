@@ -44,13 +44,14 @@ header { position: sticky; top: 0; z-index: 4; background: var(--paper); border-
   border: 1px solid var(--line);
   font-weight: 600;
 }
-#primary .resume-link:hover, #primary .resume-link[aria-current] {
+#primary .resume-link:hover, #primary .resume-link[aria-current],
+.utilities button:is(#jump, #night):hover {
   background: var(--sky);
   border-color: transparent;
   color: var(--blue);
 }
 #primary .resume-link[aria-current]::after { display: none; }
-@media (min-width: 821px) { .utilities { margin-left: 16px; } }
+@media (min-width: 821px) { .utilities { margin-left: 12px; } }
 #primary a { position: relative; }
 #primary a[aria-current]::after {
   content: '';
@@ -67,7 +68,18 @@ main > section, footer, .anchor { scroll-margin-top: -11px; }
 
 nav a, .links a, .link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
 .utilities { gap: 12px; }
-#night:not([hidden]) { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; }
+:is(#night, #jump):not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+@media (min-width: 981px) {
+  #jump:not([hidden]) { width: auto; padding-inline: 12px; gap: 8px; border-radius: 9px; }
+}
 .moon, .night .sun { display: none; }
 .night .moon { display: block; }
 #appearance {
@@ -333,6 +345,7 @@ footer { background: var(--sky); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html.ready:not(.paused) { scroll-behavior: smooth; }
+  html.ready:active-view-transition { scroll-behavior: auto; }
   html:not(.paused) :is(.art, .btn) { transition: transform .3s ease; }
   html:not(.paused) .card:hover .art { transform: translateY(-7px); }
   html:not(.paused) .btn:hover { transform: translateY(-2px); }
@@ -419,7 +432,6 @@ footer { background: var(--sky); }
 }
 
 /* Quick navigation */
-#jump:not([hidden]) { display: flex; align-items: center; gap: 8px; justify-content: center; min-width: 44px; height: 44px; }
 kbd { font: 12px/1.6 ui-monospace, Menlo, monospace; padding-inline: 5px; border-radius: 5px; border: 1px solid var(--line); }
 html:has(dialog[open]) { overflow: hidden; }
 dialog { background: var(--paper); color: var(--ink); width: min(520px, 92%); padding: 0; border: 1px solid var(--line); border-radius: 18px; margin: 12dvh auto auto; box-shadow: 0 16px 90px #07182e44; }
@@ -444,40 +456,5 @@ input::placeholder { color: var(--muted); }
 @media (max-width: 980px) { kbd { display: none; } }
 @media (max-width: 760px) { .utilities { gap: 6px; } }
 
-/* Keep navigation fixed while the page slides underneath it. */
-@media (prefers-reduced-motion: no-preference) {
-  header { view-transition-name: site-header; }
-  ::view-transition-group(site-header) { z-index: 2; animation: none; }
-  ::view-transition-old(site-header), ::view-transition-new(site-header),
-  ::view-transition-old(skyline), ::view-transition-new(skyline) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-  :root.at-top .hero { view-transition-name: skyline; }
-  :root.at-top .intro { view-transition-name: introduction; }
-
-  /* When both pages are at the top, the skyline stays in place. */
-  ::view-transition-old(introduction) { animation: leave-intro 170ms ease-in both; }
-  ::view-transition-new(introduction) { animation: enter-intro 230ms 170ms ease-out both; }
-
-  /* A skyline present on just one page travels with that page. */
-  :root { --slide: -100vw; }
-  :root:has(#experience) { --slide: 100vw; }
-  ::view-transition-old(root),
-  ::view-transition-old(skyline):only-child,
-  ::view-transition-old(introduction):only-child {
-    animation: leave-page 400ms cubic-bezier(.45,0,.2,1) both;
-  }
-  ::view-transition-new(root),
-  ::view-transition-new(skyline):only-child,
-  ::view-transition-new(introduction):only-child {
-    animation: enter-page 400ms cubic-bezier(.45,0,.2,1) both;
-  }
-  :root.paused::view-transition-group(*),
-  :root.paused::view-transition-old(*),
-  :root.paused::view-transition-new(*) { animation: none; }
-}
-@keyframes leave-page { to { transform: translateX(calc(-1 * var(--slide))); } }
-@keyframes enter-page { from { transform: translateX(var(--slide)); } }
-@keyframes leave-intro { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes enter-intro { from { opacity: 0; transform: translateY(8px); } }
+/* The destination paints its own skyline. Never slide or mask a page snapshot. */
+:root { view-transition-name: none; }
