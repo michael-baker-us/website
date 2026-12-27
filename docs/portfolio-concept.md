@@ -18,8 +18,8 @@ work summary or resume. Lead with the shared library used by about 200 repositor
 | [Boston’s Charles River views](https://www.bostontourism.org/most-instagrammable-places-in-boston/) | A local silhouette with sailboats, the Prudential Tower and the Hancock Tower connects the professional introduction in Boston to Gridlock’s miniature cities. The pixel illustration is original and stylized. |
 
 The header search opens with Command-K or Control-K. Type a project, topic or section,
-then use the arrow keys and Enter. Escape closes it. “More projects” lists the same
-eight smaller projects for visitors who prefer browsing.
+then use the arrow keys and Enter. Escape closes it. “More projects” lists
+Motherload and Git Galaxy for visitors who prefer browsing.
 
 ## What to check before launch
 

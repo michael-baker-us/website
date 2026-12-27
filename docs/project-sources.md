@@ -11,18 +11,6 @@ are copied unchanged into `assets/projects/`. Each links to its full-size image.
 
 ## More projects
 
-The former features retain their original anchors in the smaller list. Their
-screenshot files remain available at the original URLs.
-
-| Project | Selection notes | Local evidence | Original screenshot source |
-| --- | --- | --- | --- |
-| Track Days (`~/repos/racing`) | Playable 3D racer with a track editor; shared construction path for shipped and custom circuits | `README.md`, `scripts/track/track_builder.gd`, `scripts/track/track_shape.gd` | `docs/screenshots/editor.webp` |
-| VibeCheck | Connects QA experience to AI-assisted development; verification freshness has a concrete implementation | `README.md`, `src/verification/verification-service.ts` | `docs/images/vibecheck-status.png` |
-| Quiver | Useful API tooling with shared execution across UI and CLI; paired with Bullseye for mock APIs | `README.md`, `packages/core/src/runner.ts`; Bullseye `README.md` | `docs/screenshots/ui-request.png` |
-| Motherload | Shows simulation, rendering, procedural content, and persistence without a game engine | `README.md`, `src/game/save.ts`, simulation and test modules in `src/game/` | `docs/screenshots/surface.webp` |
-
-CI Pipeline Visualizer, Software City, Git Galaxy, and git-branch-cleaner also
-appear in this list. Software City retains its documented pre-alpha qualification.
-
-Track Days uses Kenney art; Motherload is an independent tribute to XGen Studios'
-game. Their repository READMEs contain the full credits and licensing details.
+The smaller list includes Motherload and Git Galaxy. Motherload retains its
+original anchor and screenshot from `docs/screenshots/surface.webp`. It is an
+independent tribute to XGen Studios’ game. See its README for credits and licensing.

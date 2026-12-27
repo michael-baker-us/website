@@ -16,9 +16,6 @@ not verbatim wording preservation.
 | Private professional work versus public learning projects | Projects introduction |
 | Motherload physics, procedural graphics and sound, TypeScript/Canvas | Smaller project list |
 | Git Galaxy: commits/stars, folders/planets, files/satellites, 3D exploration | Smaller project list |
-| Quiver YAML collections, CI, OpenAPI import, k6 export | Smaller project list |
-| Bullseye mock server | Quiver companion description and source link |
-| git-branch-cleaner: branch classification, recovery tags, protected/remote safety | Smaller project list |
 | Root causes, defensible AI use, maintainability, documentation | All four How I work entries |
 | Professional contact, email/copy, GitHub, LinkedIn, resume | Contact and navigation |
 | Plain web stack, no tracking, AI assistance and human review | Site note below footer |
@@ -33,8 +30,7 @@ not verbatim wording preservation.
   lists. Not every original keyword is repeated (for example shader uniforms and
   monorepo architecture). Linked repositories retain the technical detail.
 - Old `shipped`/`building` badges are not copied as current status claims. Working
-  demo/source links and Software City's documented pre-alpha label remain.
-- Bullseye is grouped with Quiver rather than repeated as a separate featured project.
+  demo and source links remain for the selected projects.
 - The original future-project list is preserved below as historical context, not
   represented as current work without confirmation:
   deployment planner; config diff viewer; release notes generator; log explorer;
