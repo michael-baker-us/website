@@ -1,7 +1,7 @@
-.intro { min-height: 0; padding-block: clamp(40px, 4vw, 68px) clamp(130px, 10vw, 165px); }
-.intro p { max-width: min(44vw, 48ch); text-wrap: balance; }
-h1 { font-size: clamp(54px, 6vw, 90px); margin-block: 12px 16px; }
-.resume-actions { margin-top: 24px; flex-wrap: wrap; }
+@media (min-width: 761px) {
+  .intro p { max-width: min(44vw, 48ch); text-wrap: balance; }
+}
+.resume-actions { flex-wrap: wrap; }
 .resume-actions a { white-space: nowrap; }
 .employer { max-width: 35ch; }
 .employer strong { color: var(--ink); }
@@ -113,9 +113,6 @@ dl { margin: 0; }
 dl div + div { margin-top: 24px; }
 dd { margin: 4px 0 0; color: var(--muted); font-size: 17px; }
 @media (max-width: 760px) {
-  .intro { padding-block: 34px clamp(195px, 45vw, 290px); }
-  .intro p { max-width: 440px; }
-  h1 { font-size: clamp(44px, 12vw, 70px); }
   .employer { max-width: none; }
   .employer p { margin-bottom: 10px; }
   .role { padding-left: 30px; }
@@ -132,6 +129,7 @@ dd { margin: 4px 0 0; color: var(--muted); font-size: 17px; }
   header, footer, .actions, .contents, .links, .skip, canvas, .location svg { display: none; }
   .wrap { width: 100%; }
   .hero { background: none; }
+  .intro { min-height: 0; }
   .intro, .block, .qualification { padding-block: 12px; }
   .roles { padding-bottom: 0; }
   .intro p, .employer, .split p { max-width: none; width: auto; font-size: 11pt; }

@@ -33,7 +33,11 @@ function drawBoston() {
   // ResizeObserver will retry once the skyline has its final dimensions.
   const padding = parseFloat(getComputedStyle(document.querySelector('.intro')).paddingBottom);
   if (!canvas.clientWidth || !canvas.clientHeight || !padding) return;
-  const night = document.documentElement.classList.contains('night');
+  const { light: phase, season } = root.dataset;
+  const night = phase === 'night';
+  const palette = skies[phase];
+  const twilight = phase === 'sunrise' || phase === 'sunset';
+  const litWindows = night ? 4 : twilight ? 2 : 0;
   const color = (day, dusk) => night ? dusk : day;
   const width = narrow ? 246 : 480;
   const height = narrow
@@ -65,12 +69,12 @@ function drawBoston() {
 
   const white = color('#fffefa', '#95aee4');
   const dark = color('#294575', '#101c3c');
-  const light = '#ffdc82';
+  const light = palette.glow;
   const pixelRatio = canvas.clientHeight * width / (canvas.clientWidth * height);
   const sunX = 308;
-  const sunY = narrow ? 58 : 46;
-  disc(sunX, sunY, 20, color('#fff1bb','#ffffff13'),pixelRatio);
-  disc(sunX, sunY, 17, color('#ffcf64','#fff7d3'),pixelRatio);
+  const sunY = twilight ? 82 : phase === 'golden' ? 69 : narrow ? 58 : 46;
+  disc(sunX, sunY, 20, twilight ? '#ffca89' : color('#fff1bb','#ffffff13'),pixelRatio);
+  disc(sunX, sunY, 17, twilight ? '#fff2ac' : color('#ffcf64','#fff7d3'),pixelRatio);
   if (night) {
     disc(sunX+6, sunY-6, 3, '#f5e4b8');
     disc(sunX-7, sunY+7, 2, '#f5e4b8');
@@ -94,8 +98,7 @@ function drawBoston() {
   }
   const sky = snapshot();
   function cloud(x, y, size) {
-    const shade = color('#c1dfef', '#43497c');
-    const fill = color('#ffffff', '#565f92');
+    const { shade, cloud: fill } = palette;
     rect(x,y,size,2,shade);
     rect(x+5,y+2,size-13,1,shade);
     rect(x+2,y-2,size-5,2,fill);
@@ -110,7 +113,7 @@ function drawBoston() {
   function drawClouds(t) {
     seed = 88;
     const drift = 12 * Math.sin(t / 14);
-    cloud(273 + drift, sunY+14, 37);
+    cloud(273 + drift, twilight ? 60 : sunY+14, 37);
     cloud(402 + drift * 1.5, narrow ? 61 : 30, 55);
     cloud(445 + drift, 86, 43);
     cloud(245 + drift * .7, 96, 32);
@@ -146,13 +149,13 @@ function drawBoston() {
     const edge = Math.floor(w*.65);
     rect(x,y,w,waterline-y,side);
     rect(x,y,edge,waterline-y,face);
-    rect(x,y,w,1,trim);
+    rect(x,y,w,1,season === 'winter' ? white : trim);
     rect(x+2,y-2,Math.floor(w/3),2,side);
     if (w>15) rect(x+w-5,y-4,2,4,glass);
     for (let j=y+3; j<154; j+=step) {
       for (let i=2; i<w-1; i+=3) {
         const n=random(10);
-        rect(x+i,j,2,step-2,night && n<4 ? light : n===5 ? trim : glass);
+        rect(x+i,j,2,step-2,n<litWindows ? light : n===5 ? trim : glass);
       }
     }
   }
@@ -181,7 +184,7 @@ function drawBoston() {
     rect(i,60,2,73,steel);
     for(let j=61; j<133; j+=3) {
       const n=random(9);
-      rect(i,j,2,1,night && n<4 ? light : n<5 ? dark : color('#8aabbd','#45598a'));
+      rect(i,j,2,1,n<litWindows ? light : n<5 ? dark : color('#8aabbd','#45598a'));
     }
   }
 
@@ -227,17 +230,36 @@ function drawBoston() {
     building(x,y,15,random(2) ? 4 : 1,5);
     rect(x-1,y,16,2,dark);
   }
+  // Tint the architecture without painting over the transparent sky.
+  if (palette.tint) {
+    ctx.globalCompositeOperation = 'source-atop';
+    rect(0,0,480,160,palette.tint);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  const trees = night ? {
+    spring: ['#132442','#284465','#467294','#875b85','#efafd3'],
+    summer: ['#122340','#1e3855','#335177'],
+    autumn: ['#291f40','#7c414b','#e29b50','#923e49','#ce6e42'],
+    winter: ['#102343','#304978','#58719c','#647daa','#a0b6df']
+  }[season] : {
+    spring: ['#337a68','#83be6d','#cce395','#f292ab','#ffe1df'],
+    summer: ['#237074','#499b7b','#97c775'],
+    autumn: ['#723e44','#d25c34','#ffb743','#bd4237','#ff8742'],
+    winter: ['#284960','#51849a','#96c4df','#c9e8fb','#ffffff']
+  }[season];
   for(let x=0; x<485; x+=3) {
     const r = random(x<230 ? 3 : 6)+3;
-    disc(x,157-r/2,r,color('#237074','#122340'));
-    disc(x-1,155-r/2,r-2,color('#499b7b','#1e3855'));
-    rect(x-2,155-r,3,1,color('#97c775','#335177'));
+    const accent = trees.length > 3 && Math.sin(x*.3) > -.25;
+    disc(x,157-r/2,r,trees[0]);
+    disc(x-1,155-r/2,r-2,trees[accent ? 3 : 1]);
+    rect(x-2,155-r,3,1,trees[accent ? 4 : 2]);
+    if (season === 'winter') rect(x-2,153-r,r,2,trees[4]);
   }
   rect(0,158,480,2,dark);
   for(let x=0; x<480; x+=8) rect(x,158,4,1,night ? light : '#f5ce9f');
 
   // River with broken reflections sampled from the city above.
-  rect(0,160,480,30,color('#69bfdf','#1e427a'));
+  rect(0,160,480,30,palette.water);
   const shore = ctx.getImageData(0,height-60,width,30).data;
   for(let i=0; i<880; i++) {
     const x=random(width), y=random(30);
@@ -249,10 +271,20 @@ function drawBoston() {
     const x=random(480), y=random(29);
     rect(x,161+y,1+random(8),1,random(2) ? '#ffffff66' : '#0c55ab44');
   }
+  if (palette.tint) {
+    for (let i=0; i<110; i++) {
+      rect(sunX+random(82)-42,160+random(30),3+random(11),1,i%2 ? '#ff916eab' : '#ffdda885');
+    }
+  }
   for(let i=0; i<32; i++) rect(sunX+random(30)-16,160+random(30),2+random(7),1,light);
   sail(rect, night, 81, 171, 17);
   sail(rect, night, 393, 173, 22);
   const city = snapshot();
+  // Keep the moving details on the skyline side, clear of the introduction.
+  const snow = season === 'winter';
+  const particles = Array.from({length: snow ? 74 : season === 'summer' ? 0 : 16}, () => ({
+    x: 264+random(220), y: random(150), speed: 3+random(6)
+  }));
   const gulls = [[0,57],[8,50],[15,55]];
   render = () => {
     const t = still.matches ? 0 : time;
@@ -278,19 +310,36 @@ function drawBoston() {
       rect(363,23,3,4,'#ff654833');
       rect(364,24,1,2,'#ffcc79');
     }
+    for (const {x,y,speed} of particles) {
+      const flutter = Math.sin(t + x);
+      const px = x + flutter * (snow ? 3 : 9);
+      const py = snow ? (y+t*speed)%154 + 6 : (y+t*speed)%88 + 72;
+      if (snow) {
+        if (speed > 6) {
+          rect(px,py+1,2,1,'#799dd659');
+          rect(px,py-1,1,2,'#fff');
+        }
+        rect(px,py,speed > 6 ? 2 : 1,1,'#ffffffdc');
+      } else {
+        rect(px,py,2,1,trees[3]);
+        rect(px+Math.round(flutter),py+1,2,1,trees[4]);
+      }
+    }
     const progress = still.matches ? 0 : Math.max(0, Math.min(1, scrollY / canvas.clientHeight));
     const x = narrow ? 270+progress*88 : 218+progress*132;
     sail(rect, night, Math.round(x), Math.round(179+Math.sin(t*1.4)), narrow ? 19 : 28);
   };
   render();
   drawStudio(canvas, night);
+  drawCrane(still.matches || paused);
   drawHarbor(night, still.matches || paused);
 }
 
 motion.addEventListener('click', () => {
   paused = !paused;
   syncMotion();
-  drawHarbor(document.documentElement.classList.contains('night'), paused);
+  drawCrane(paused);
+  drawHarbor(root.classList.contains('night'), paused);
   try { localStorage.setItem('boston-paused', String(paused)); } catch {}
 });
 still.addEventListener('change', () => {
@@ -305,10 +354,12 @@ new IntersectionObserver(([entry]) => {
 syncMotion();
 drawBoston();
 new ResizeObserver(drawBoston).observe(canvas);
-addEventListener('scroll', () => {
+const footer = document.querySelector('footer');
+function updateScrollScenes() {
   if (still.matches || paused) return;
   if (visible) render();
-  if (scrollY + innerHeight >= harbor.parentElement.offsetTop) {
-    drawHarbor(document.documentElement.classList.contains('night'), false);
-  }
-}, { passive: true });
+  drawCrane(false);
+  if (scrollY + innerHeight >= footer.offsetTop) drawHarbor(root.classList.contains('night'), false);
+}
+addEventListener('scroll', updateScrollScenes, { passive: true });
+addEventListener('resize', updateScrollScenes);

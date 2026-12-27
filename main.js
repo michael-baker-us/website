@@ -1,29 +1,3 @@
-const theme = document.querySelector('#night');
-function setNight(enabled) {
-  document.documentElement.classList.toggle('night',enabled);
-  theme.setAttribute('aria-pressed',String(enabled));
-  theme.title = enabled ? 'Switch to day' : 'Switch to night';
-  window.drawBoston?.();
-}
-theme.hidden = false;
-try { setNight(localStorage.getItem('boston-night') === 'true'); } catch {}
-theme.addEventListener('click', () => {
-  const enabled = !document.documentElement.classList.contains('night');
-  setNight(enabled);
-  try { localStorage.setItem('boston-night', String(enabled)); } catch {}
-});
-
-const bostonTime = new Intl.DateTimeFormat('en-US', {
-  hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York'
-});
-function tick() {
-  document.querySelector('#clock').textContent = bostonTime.format(new Date());
-}
-if (document.querySelector('#clock')) {
-  tick();
-  setInterval(tick, 10000);
-}
-
 const primary = document.querySelector('#primary');
 const menu = document.querySelector('#menu');
 const utilities = document.querySelector('.utilities');

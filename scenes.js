@@ -32,7 +32,7 @@ function drawHarbor(night, stationary) {
     (innerHeight - harbor.parentElement.getBoundingClientRect().top) / harbor.parentElement.offsetHeight));
   const ink = night ? '#536594' : '#294575';
   const stone = night ? '#909dc2' : '#fff8e2';
-  const water = night ? '#21467b' : '#69bfdf';
+  const water = skies[root.dataset.light].water;
   const red = night ? '#b04553' : '#e8533b';
   context.clearRect(0, 0, 124, 48);
   rect(4,36,113,4,water);
@@ -92,8 +92,8 @@ function drawStudio(skyline, night) {
   rect(48,0,108,62,shadow);
   rect(44,0,108,60,walnut);
   const sky = context.createLinearGradient(0,0,0,56);
-  sky.addColorStop(0,night ? '#101e40' : '#94d7fc');
-  sky.addColorStop(1,night ? '#463e72' : '#fff4d7');
+  sky.addColorStop(0,skies[root.dataset.light].sky);
+  sky.addColorStop(1,skies[root.dataset.light].horizon);
   rect(47,0,102,56,sky);
   context.imageSmoothingEnabled = false;
   context.drawImage(skyline,skyline.width-234,skyline.height-170,234,150,47,0,102,56);
@@ -206,4 +206,131 @@ if (matchMedia('(hover: none)').matches) {
     }
   }, { threshold: .45 });
   document.querySelectorAll('.card').forEach(card => arrivals.observe(card));
+}
+
+const crane = document.querySelector('#crane');
+
+// The trolley travels along the jib. The hoist lowers each server into the rack.
+function drawCrane(stationary) {
+  if (!crane) return;
+  const { top, bottom, height } = crane.getBoundingClientRect();
+  if (!stationary && (bottom < 0 || top > innerHeight)) return;
+  const start = innerHeight - Math.min(height * .8, innerHeight * .35);
+  const progress = stationary ? 1 : Math.min(1, Math.max(0, (start - top) / Math.max(1, start - 110)));
+  const context = crane.getContext('2d');
+  const rect = pixels(context);
+  const { light, season } = root.dataset;
+  const night = light === 'night';
+  const colors = skies[light];
+  const ink = '#1a3051';
+  const steel = night ? '#8199c3' : '#345378';
+  const orange = night ? '#c86433' : '#ec792b';
+  const yellow = night ? '#ffb241' : '#ffcb4a';
+  const sky = context.createLinearGradient(0,0,0,72);
+  sky.addColorStop(0,colors.sky);
+  sky.addColorStop(1,colors.horizon);
+  rect(0,0,160,82,sky);
+  function cable(x,y,x2,y2,color) {
+    const length = Math.max(Math.abs(x2-x), Math.abs(y2-y));
+    for (let i=0; i<=length; i++) {
+      rect(x+(x2-x)*i/length,y+(y2-y)*i/length,1,1,color);
+    }
+  }
+  // Across the harbor, behind the construction site.
+  if (night) {
+    for (let i=0; i<32; i++) rect(i*73%160,i*39%52,1,1,'#bcd9ff');
+  } else {
+    for (const [x,y] of [[5,33],[105,9],[142,29]]) {
+      rect(x,y,24,2,colors.cloud);
+      rect(x+5,y-3,12,3,colors.cloud);
+      rect(x+7,y-5,6,2,colors.cloud);
+      rect(x+3,y+2,18,1,colors.shade);
+    }
+  }
+  for (let i=0; i<20; i++) {
+    const x = i*8, y = 42 + i*13%19;
+    rect(x,y,9,67-y,night ? '#273257' : '#86aed081');
+    rect(x+2,y-2,4,2,night ? '#273257' : '#86aed081');
+    for (let j=y+3; j<65; j+=4) {
+      rect(x+2,j,2,1,night ? '#ffd374' : '#6997b975');
+      rect(x+5,j,2,1,night ? '#131e45' : '#6997b975');
+    }
+  }
+  rect(0,66,160,8,colors.water);
+  for (let i=0; i<62; i++) rect(i*23%160,66+i%6,5,1,'#ffffff55');
+  rect(0,72,160,10,ink);
+  rect(0,72,160,2,steel);
+  for (let x=0; x<160; x+=8) rect(x,77,5,1,yellow);
+
+  // Tower, stays, counterweight and operator's cab.
+  for (const x of [31,41]) {
+    rect(x,16,3,56,orange);
+    rect(x,16,1,56,yellow);
+  }
+  for (let y=29; y<69; y+=10) {
+    cable(34,y,40,y+8,orange);
+    cable(40,y,34,y+8,yellow);
+    rect(32,y,10,1,orange);
+  }
+  rect(25,68,25,4,steel);
+  rect(25,68,25,1,night ? '#9bb5df' : '#526888');
+  cable(10,17,37,4,steel);
+  cable(37,4,87,17,steel);
+  cable(37,4,131,17,steel);
+  cable(31,17,37,4,orange);
+  cable(37,4,43,17,orange);
+  rect(36,3,3,3,'#ff5633');
+  rect(9,17,134,1,orange);
+  rect(9,22,134,2,orange);
+  rect(9,22,134,1,yellow);
+  for (let x=10; x<140; x+=10) {
+    cable(x,21,x+4,18,yellow);
+    cable(x+5,18,x+9,21,orange);
+  }
+  rect(10,23,13,8,steel);
+  rect(10,23,4,8,ink);
+  rect(41,23,11,10,orange);
+  rect(42,24,9,7,ink);
+  rect(46,25,4,5,'#7acde4');
+  rect(43,25,2,5,'#468abb');
+  rect(40,33,13,2,steel);
+  if (season === 'winter') rect(10,16,132,1,'#ffffff');
+
+  function server(x,y) {
+    rect(x-18,y,36,10,ink);
+    rect(x-17,y+1,30,7,'#4275ae');
+    rect(x-17,y,31,1,'#9bcffe');
+    rect(x-15,y+2,18,5,'#14284b');
+    for (let k=-14; k<2; k+=3) rect(x+k,y+3,1,3,'#4d6e99');
+    rect(x+5,y+4,2,2,'#6effb8');
+    rect(x+9,y+4,2,2,'#ffe36b');
+    rect(x+14,y+1,3,7,'#253f62');
+  }
+  // Each waypoint is scroll progress, trolley X and load Y.
+  const stops = [
+    [0, 71, 39], [.19, 114, 39], [.29, 114, 52],
+    [.35, 114, 38], [.43, 71, 38], [.51, 71, 62],
+    [.63, 71, 35], [.79, 114, 35], [.9, 114, 42], [1, 114, 36]
+  ];
+  const end = stops.findIndex(([at]) => at >= progress);
+  const [from, x0, y0] = stops[Math.max(0, end-1)];
+  const [to, x1, y1] = stops[end];
+  const fraction = to === from ? 0 : (progress-from)/(to-from);
+  const x = Math.round(x0 + (x1-x0)*fraction);
+  const y = Math.round(y0 + (y1-y0)*fraction);
+  server(114,62);
+  if (progress >= .29) server(114,52);
+  if (progress < .51) server(71,62);
+  if (progress >= .9) server(114,42);
+  const loaded = progress < .29 || (progress >= .51 && progress < .9);
+  if (loaded) server(x,y);
+  rect(x-4,21,9,4,ink);
+  rect(x-3,22,7,2,yellow);
+  rect(x,25,1,y-32,steel);
+  rect(x-1,y-8,3,3,night ? yellow : ink);
+  if (loaded) {
+    cable(x,y-6,x-12,y-1,steel);
+    cable(x,y-6,x+12,y-1,steel);
+  }
+  if (progress >= .9) rect(97,41,31,1,'#51daab');
 }

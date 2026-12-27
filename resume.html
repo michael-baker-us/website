@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Resume — Michael Baker</title>
   <meta name="description" content="Michael Baker — platform engineering, developer experience, and AI-assisted engineering. Ten years improving how software gets built." />
-  <link rel="stylesheet" href="styles.css?v=harbor" />
-  <link rel="stylesheet" href="resume.css?v=harbor" />
-  <script defer src="scenes.js"></script>
-  <script defer src="skyline.js?v=harbor"></script>
-  <script defer src="main.js?v=footer"></script>
+  <link rel="stylesheet" href="styles.css?v=skyline" />
+  <link rel="stylesheet" href="resume.css?v=skyline" />
+  <script defer src="boston.js"></script>
+  <script defer src="scenes.js?v=seasons"></script>
+  <script defer src="skyline.js?v=seasons"></script>
+  <script defer src="main.js?v=seasons"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
 <body id="top">
@@ -44,12 +45,34 @@
           </svg>
           <span class="sr-only">Search site</span> <kbd>⌘ K</kbd>
         </button>
-        <button id="night" aria-label="Night mode" aria-pressed="false" title="Switch to night" hidden>
+        <button id="night" aria-label="Lighting and season" title="Lighting and season" popovertarget="appearance" hidden>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
             <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
           </svg>
         </button>
+        <div id="appearance" popover aria-label="Boston scenery" role="group">
+          <label>Lighting
+            <select id="lighting">
+              <option value="">Auto</option>
+              <option value="sunrise">Sunrise</option>
+              <option value="day">Day</option>
+              <option value="golden">Golden hour</option>
+              <option value="sunset">Sunset</option>
+              <option value="night">Night</option>
+            </select>
+          </label>
+          <label>Season
+            <select id="season">
+              <option value="">Auto</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="autumn">Autumn</option>
+              <option value="winter">Winter</option>
+            </select>
+          </label>
+          <button id="follow">Follow Boston time and season</button>
+        </div>
       </div>
     </div>
   </header>
