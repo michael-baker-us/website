@@ -282,11 +282,6 @@ summary::after { content: '+'; margin-left: auto; color: var(--blue); font: 26px
 .split div > p:first-child { margin-top: 0; }
 .split p:last-child { margin-bottom: 0; }
 #work, #about { border-top: 1px solid var(--line); }
-#about {
-  min-height: 54svh;
-  align-content: center;
-  align-items: center;
-}
 #crane, #studio {
   display: block;
   width: min(100%, 420px);

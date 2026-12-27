@@ -61,7 +61,7 @@ function updateBoston() {
   root.dataset.light = light;
   root.dataset.season = currentSeason;
   root.classList.toggle('night', light === 'night');
-  document.querySelector('link[rel="icon"]').href = light === 'night' ? 'favicon-night.svg' : 'favicon.svg?v=river';
+  document.querySelector('link[rel="icon"]').href = light === 'night' ? 'favicon-night.svg?v=mb' : 'favicon.svg?v=mb';
   root.style.setProperty('--zenith', skies[light].sky);
   root.style.setProperty('--horizon', skies[light].horizon);
   window.drawBoston?.();
