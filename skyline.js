@@ -4,9 +4,29 @@ const canvas = document.querySelector('#boston');
 const ctx = canvas.getContext('2d');
 const mobile = matchMedia('(max-width: 760px)');
 
-// Only the foreground boat moves. Reuse the river pixels as it sails.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let moveBoat = () => {};
+const motion = document.querySelector('#motion');
+let paused = false;
+try { paused = localStorage.getItem('boston-paused') === 'true'; } catch {}
+let render = () => {};
+let visible = false;
+let timer;
+let time = 0;
+
+function syncMotion() {
+  clearInterval(timer);
+  motion.hidden = still.matches;
+  motion.title = paused ? 'Play animations' : 'Pause animations';
+  motion.setAttribute('aria-label', motion.title);
+  document.documentElement.classList.toggle('paused', paused);
+  if (visible && !document.hidden && !still.matches && !paused) {
+    timer = setInterval(() => {
+      time += .125;
+      render();
+    }, 125);
+  }
+}
+
 function drawBoston() {
   const narrow = mobile.matches;
   // WebKit can run the first draw before the responsive CSS is applied.
@@ -29,10 +49,7 @@ function drawBoston() {
     seed = seed * 16807 % 2147483647;
     return Math.floor(seed / 2147483647 * max);
   }
-  function rect(x, y, w, h, fill) {
-    ctx.fillStyle = fill;
-    ctx.fillRect(Math.round(x), Math.round(y), w, h);
-  }
+  const rect = pixels(ctx);
   function line(x, y, endX, endY, ink) {
     const length = Math.max(Math.abs(x-endX), Math.abs(y-endY));
     for (let i = 0; i <= length; i++) {
@@ -67,7 +84,15 @@ function drawBoston() {
       }
     }
   }
-  seed = 88;
+  // Cache the sky and city separately so gulls can pass behind the towers.
+  function snapshot() {
+    const layer = document.createElement('canvas');
+    layer.width = width;
+    layer.height = height;
+    layer.getContext('2d').drawImage(canvas, 0, 0);
+    return layer;
+  }
+  const sky = snapshot();
   function cloud(x, y, size) {
     const shade = color('#c1dfef', '#43497c');
     const fill = color('#ffffff', '#565f92');
@@ -82,19 +107,21 @@ function drawBoston() {
     rect(x+size+3,y,6,1,fill);
     rect(x-6,y+3,10,1,fill);
   }
-  cloud(273, sunY+14, 37);
-  cloud(402, narrow ? 61 : 30, 55);
-  cloud(445, 86, 43);
-  cloud(245, 96, 32);
-  if (!narrow) {
-    cloud(-30, 41, 49);
-    cloud(211, 23, 33);
-    cloud(-6, 146, 47);
+  function drawClouds(t) {
+    seed = 88;
+    const drift = 12 * Math.sin(t / 14);
+    cloud(273 + drift, sunY+14, 37);
+    cloud(402 + drift * 1.5, narrow ? 61 : 30, 55);
+    cloud(445 + drift, 86, 43);
+    cloud(245 + drift * .7, 96, 32);
+    if (!narrow) {
+      cloud(-30 + drift, 41, 49);
+      cloud(211 + drift, 23, 33);
+      cloud(-6 + drift, 146, 47);
+    }
   }
-  for (const [x,y] of [[341,57],[349,50],[356,55],[270,78],[278,74]]) {
-    line(x-2,y-1,x,y+1,dark);
-    line(x,y+1,x+2,y-1,dark);
-  }
+  seed = 88;
+  ctx.clearRect(0,0,480,190);
 
   // The distant shore and layers of apartment blocks.
   const waterline = 160;
@@ -223,34 +250,65 @@ function drawBoston() {
     rect(x,161+y,1+random(8),1,random(2) ? '#ffffff66' : '#0c55ab44');
   }
   for(let i=0; i<32; i++) rect(sunX+random(30)-16,160+random(30),2+random(7),1,light);
-  function sail(x,y,h) {
-    rect(x-9,y+3,22,1,white);
-    rect(x-8,y,18,2,dark);
-    rect(x-6,y+2,13,1,dark);
-    rect(x,y-h,1,h,dark);
-    for(let i=0; i<h-4; i++) {
-      const w=Math.floor(i*.4);
-      rect(x+1,y-h+2+i,w,1,color('#fffefa','#bdceee'));
-      rect(x-w,y-h+2+i,w,1,color('#ffd192','#899fd7'));
+  sail(rect, night, 81, 171, 17);
+  sail(rect, night, 393, 173, 22);
+  const city = snapshot();
+  const gulls = [[0,57],[8,50],[15,55]];
+  render = () => {
+    const t = still.matches ? 0 : time;
+    ctx.clearRect(0,0,480,190);
+    ctx.drawImage(sky,480-width,190-height);
+    drawClouds(t);
+    if (!night) {
+      for (const [offset, altitude] of gulls) {
+        const x = 254 + ((71 + offset + t*6) % 340);
+        const y = altitude + 3*Math.sin(t/2 + offset);
+        const wing = Math.round(Math.cos(t*4 + offset));
+        line(x-2,y-wing,x,y+1,dark);
+        line(x,y+1,x+2,y-wing,dark);
+      }
     }
-    rect(x+1,y-h,4,2,'#ff7049');
-  }
-  sail(81,171,17);
-
-  sail(393,173,22);
-  const river = ctx.getImageData(0, height-40, width, 40);
-  let lastX;
-  moveBoat = () => {
+    ctx.drawImage(city,480-width,190-height);
+    if (night) {
+      for (let i=0; i<12; i++) {
+        if (Math.sin(t*.36 + i*2) > .45) rect(352+3*(i%8),61+3*(i*7%15),2,1,light);
+      }
+    }
+    if (t % 4 < .75) {
+      rect(363,23,3,4,'#ff654833');
+      rect(364,24,1,2,'#ffcc79');
+    }
     const progress = still.matches ? 0 : Math.max(0, Math.min(1, scrollY / canvas.clientHeight));
-    const x = Math.round(narrow ? 270+progress*88 : 218+progress*132);
-    if (x === lastX) return;
-    lastX = x;
-    ctx.putImageData(river, 0, height-40);
-    sail(x,179,narrow ? 19 : 28);
+    const x = narrow ? 270+progress*88 : 218+progress*132;
+    sail(rect, night, Math.round(x), Math.round(179+Math.sin(t*1.4)), narrow ? 19 : 28);
   };
-  moveBoat();
+  render();
+  drawStudio(canvas, night);
+  drawHarbor(night, still.matches || paused);
 }
+
+motion.addEventListener('click', () => {
+  paused = !paused;
+  syncMotion();
+  drawHarbor(document.documentElement.classList.contains('night'), paused);
+  try { localStorage.setItem('boston-paused', String(paused)); } catch {}
+});
+still.addEventListener('change', () => {
+  syncMotion();
+  drawBoston();
+});
+document.addEventListener('visibilitychange', syncMotion);
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncMotion();
+}).observe(canvas);
+syncMotion();
 drawBoston();
 new ResizeObserver(drawBoston).observe(canvas);
-addEventListener('scroll', () => moveBoat(), { passive: true });
-still.addEventListener('change', () => moveBoat());
+addEventListener('scroll', () => {
+  if (still.matches || paused) return;
+  if (visible) render();
+  if (scrollY + innerHeight >= harbor.parentElement.offsetTop) {
+    drawHarbor(document.documentElement.classList.contains('night'), false);
+  }
+}, { passive: true });

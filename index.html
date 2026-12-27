@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael Baker — Engineering delivery &amp; software</title>
   <meta name="description" content="Michael Baker, engineering delivery manager in Boston. Explore Postie, a local HTTP client, and Gridlock, a traffic game with 100 destinations.">
-  <link rel="stylesheet" href="styles.css?v=footer">
+  <link rel="stylesheet" href="styles.css?v=harbor">
   <link rel="icon" href="favicon.svg">
-  <script defer src="skyline.js?v=flow"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="skyline.js?v=harbor"></script>
   <script defer src="main.js?v=footer"></script>
 </head>
 <body id="top">
@@ -62,6 +63,11 @@
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <canvas id="boston" aria-hidden="true"></canvas>
+      <button id="motion" hidden aria-label="Pause animations" title="Pause animations">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h4v12H3zm6 0h4v12H9z"/><path d="M3 1v14l11-7z"/>
+        </svg>
+      </button>
       <div class="wrap intro">
         <div class="location mono">
           <svg viewBox="0 0 16 18" width="16" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 1h6v2h2v2h2v6h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V5h2V3h2Zm1 5v4h4V6Z"/></svg>
@@ -88,6 +94,9 @@
             <div class="title">
               <img src="assets/projects/postie.svg" alt="" width="48" height="48">
               <div><h3>Postie</h3><p>Local HTTP client</p></div>
+              <span class="flight" aria-hidden="true">
+                <img src="assets/pixels/plane.svg" alt="">
+              </span>
               <a aria-label="Try the Postie demo" href="https://michael-baker-us.github.io/postie/">↗</a>
             </div>
             <div class="art"><img src="assets/projects/postie.png" alt="Postie showing a product request and its JSON response." width="2175" height="1115" loading="lazy"></div>
@@ -100,6 +109,10 @@
             <div class="title">
               <img src="assets/projects/gridlock.png" alt="" width="48" height="48">
               <div><h3>Gridlock</h3><p>Traffic strategy game</p></div>
+              <span class="junction" aria-hidden="true">
+                <img src="assets/pixels/taxi.svg" alt="">
+                <span class="signal"></span>
+              </span>
               <a aria-label="Play Gridlock" href="https://michael-baker-us.github.io/gridlock/">↗</a>
             </div>
             <div class="art">
@@ -143,7 +156,10 @@
       </div>
     </section>
     <section class="wrap block split" id="about">
-      <h2>About me<span>.</span></h2>
+      <div>
+        <h2>About me<span>.</span></h2>
+        <canvas id="studio" width="160" height="90" role="img" aria-label="Pixel art of a developer at a desk overlooking Boston, with code on one monitor and a traffic game on the other."></canvas>
+      </div>
       <div>
         <p>I started in QA at Acadia in 2016, moved into QA management and technical product management, and stayed through the company’s acquisition by LSEG in 2022. Today I combine engineering delivery with hands-on software development.</p>
         <p id="principles">I still like figuring out why things get stuck. Sometimes it’s a release waiting on a flaky build. Sometimes it’s a line of tiny cars waiting for a green light in Tokyo.</p>
@@ -166,6 +182,7 @@
           <span role="status"></span>
         </div>
       </div>
+      <canvas id="harbor" width="124" height="48" aria-hidden="true"></canvas>
       <div class="links bottom">
         <a href="https://github.com/michael-baker-us">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/-michael-baker/">LinkedIn ↗</a>

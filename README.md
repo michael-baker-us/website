@@ -5,7 +5,8 @@ Boston skyline portfolio featuring Postie and Gridlock. Plain HTML, CSS and Java
 - `index.html` and `styles.css` contain the homepage and shared styles.
 - `resume.html` and `resume.css` contain the resume and PDF download.
 - `main.js` handles theme, navigation, search, local time and email copying.
-- `skyline.js` renders the pixel illustration and scroll-driven sailboat.
+- `skyline.js` renders Boston and handles scrolling, animation and reduced motion.
+- `scenes.js` draws the sailboat, harbor and desk. Project and career icons live in `assets/pixels/`.
 - `concept/index.html` redirects the former preview URL to the homepage.
 
 See the [design notes](docs/portfolio-concept.md) and [project sources](docs/project-sources.md).
