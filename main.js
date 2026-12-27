@@ -88,6 +88,21 @@ const sections = localLinks.map(link => ({
 const page = primary.querySelector('[href="#top"]');
 const contact = primary.querySelector('[href="#contact"]');
 
+// Keep the last links a scroll apart even when they fit above a compact footer.
+const endSections = [...document.querySelectorAll('#about, #technologies, #education')].reverse();
+function spaceFinalLinks() {
+  const header = document.querySelector('header').offsetHeight;
+  const footerTop = document.querySelector('footer').getBoundingClientRect().top;
+  endSections.forEach((section, index) => {
+    const remaining = footerTop - section.getBoundingClientRect().top;
+    const margin = innerHeight - remaining - header - 12 + index * 120;
+    section.style.scrollMarginTop = margin > 0 ? 'max(var(--section-offset, 0px), ' + margin + 'px)' : '';
+  });
+}
+spaceFinalLinks();
+new ResizeObserver(spaceFinalLinks).observe(document.body);
+addEventListener('resize', spaceFinalLinks);
+
 function markSection() {
   const offset = primary.closest('header').offsetHeight + 20 +
     (contents && compact.matches ? contents.offsetHeight + 6 : 0);
@@ -97,9 +112,14 @@ function markSection() {
   const selected = atEnd && target && target.getBoundingClientRect().top >= 0
     ? sections.find(({section}) => section !== document.body && section.contains(target))
     : null;
-  const current = selected?.link || (atEnd ? contact : sections.findLast(({section}) =>
-    section.getBoundingClientRect().top <= offset
-  )?.link);
+  const current = selected?.link || (atEnd ? contact : sections.findLast(({section}) => {
+    const top = section.getBoundingClientRect().top;
+    // The last section can land lower to leave a separate stop for Contact.
+    if (section.style.scrollMarginTop) {
+      return top <= primary.closest('header').offsetHeight + 20 + parseFloat(getComputedStyle(section).scrollMarginTop);
+    }
+    return top <= offset;
+  })?.link);
   if (currentLabel) {
     const text = contents.contains(current) ? current.textContent : '';
     if (currentLabel.textContent !== text) currentLabel.textContent = text;
@@ -123,6 +143,7 @@ markSection();
 const copy = document.querySelector('#copy');
 if (copy && navigator.clipboard?.writeText) {
   copy.hidden = false;
+  let clearFeedback;
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(copy.previousElementSibling.href.slice(7));
@@ -130,6 +151,8 @@ if (copy && navigator.clipboard?.writeText) {
     } catch {
       copy.nextElementSibling.textContent = 'Select the address to copy it.';
     }
+    clearTimeout(clearFeedback);
+    clearFeedback = setTimeout(() => { copy.nextElementSibling.textContent = ''; }, 2500);
   });
 }
 
