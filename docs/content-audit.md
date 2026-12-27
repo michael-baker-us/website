@@ -1,10 +1,9 @@
 # Original content audit
 
-Compared the user-supplied original homepage text with the current homepage and
-committed resume. The design stays as approved; this records content coverage,
-not verbatim wording preservation.
+This historical audit covers the editorial homepage before the Boston redesign.
+See [the design notes](portfolio-concept.md) for the current site.
 
-| Original subject | Current home |
+| Original subject | Editorial homepage |
 | --- | --- |
 | Ten years across QA, product, delivery; technical and organizational perspective | Hero, professional-work introduction, Background |
 | CI reliability, root-cause investigation, observable failures | Build pipelines & quality |

@@ -1,8 +1,7 @@
 # Project selection
 
-The homepage introduces Postie and Gridlock in the opening note and gives each
-a full feature with a browser demo, source link and screenshots. The screenshots
-are copied unchanged into `assets/projects/`. Each links to its full-size image.
+Postie and Gridlock each have a demo, source link and screenshots on the homepage.
+The screenshot files are copied unchanged into `assets/projects/`.
 
 | Project | Local evidence | Screenshot source |
 | --- | --- | --- |

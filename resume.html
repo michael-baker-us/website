@@ -5,27 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Resume — Michael Baker</title>
   <meta name="description" content="Michael Baker — platform engineering, developer experience, and AI-assisted engineering. Ten years improving how software gets built." />
-  <link rel="stylesheet" href="styles.css" id="site-style" />
-  <script>
-    const preview = new URLSearchParams(location.search).get('from') === 'concept';
-    if (preview) {
-      document.documentElement.classList.add('preview');
-      document.getElementById('site-style').href = 'concept/style.css';
-    }
-  </script>
-  <link rel="stylesheet" href="resume.css" />
+  <link rel="stylesheet" href="styles.css?v=boston" />
+  <link rel="stylesheet" href="resume.css?v=boston" />
+  <script defer src="main.js?v=boston"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
 <body id="top">
 
-  <a class="skip-link skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
-    <div class="nav wrap bar">
-      <a class="nav-logo brand" href="index.html" aria-label="Michael Baker, home">mb<span>.</span></a>
-      <span class="nav-note">Michael Baker / Boston, MA</span>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html#problems">Work</a>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Michael Baker, home">mb<span>.</span></a>
+      <nav aria-label="Primary">
         <a href="index.html#experiments">Projects</a>
+        <a href="index.html#problems">Work</a>
         <a href="index.html#about">About</a>
         <a href="index.html#working">Contact</a>
       </nav>
@@ -166,18 +159,5 @@
   </main>
 
   <footer class="footer wrap"><span>© <span id="year">2026</span> Michael Baker</span><span>Made in Massachusetts.</span><a href="index.html">Back to home ↗</a></footer>
-
-  <script>
-    if (preview) {
-      const nav = document.querySelector('nav');
-      nav.prepend(nav.querySelector('a[href$="#experiments"]'));
-      for (const link of document.querySelectorAll('a[href^="index.html"]')) {
-        link.href = 'concept/index.html' + link.hash;
-      }
-    }
-    const script = document.createElement('script');
-    script.src = preview ? 'concept/site.js' : 'main.js';
-    document.body.append(script);
-  </script>
 </body>
 </html>

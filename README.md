@@ -1,18 +1,14 @@
 # michael.baker — personal site
 
-Personal portfolio with an editorial layout, warm paper palette, and project screenshots. Includes a homepage and resume.
+Boston skyline portfolio featuring Postie and Gridlock. Plain HTML, CSS and JavaScript with no build step.
 
-## Stack
+- `index.html` and `styles.css` contain the homepage and shared styles.
+- `resume.html` and `resume.css` contain the resume and PDF download.
+- `main.js` handles theme, navigation, search, local time and email copying.
+- `skyline.js` renders the pixel illustration and scroll-driven sailboat.
+- `concept/index.html` redirects the former preview URL to the homepage.
 
-Plain HTML + CSS + vanilla JS. No framework, no build step, no dependencies.
-
-- `index.html` — all content lives here
-- `styles.css` — shared layout, responsive styles, and palette variables in `:root`
-- `resume.html` — professional experience and PDF download
-- `main.js` — footer year, active-section navigation, a pausable typing tagline, and copy-email with accessible feedback; content and anchor navigation work without JavaScript
-- `favicon.svg` — site monogram
-
-Project images in `assets/projects/` are screenshots copied from the featured repositories; see [project sources](docs/project-sources.md) for provenance and selection notes. System fonts keep the site self-contained. Layouts adapt to mobile, keyboard focus is visible, and smooth scrolling respects reduced-motion preferences.
+See the [design notes](docs/portfolio-concept.md) and [project sources](docs/project-sources.md).
 
 ## Run locally
 

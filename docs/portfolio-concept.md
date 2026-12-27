@@ -1,15 +1,7 @@
-# Boston portfolio concept
+# Boston portfolio
 
-Open [the preview](../concept/index.html) or serve the repository root locally and visit
-`/concept/`. The existing homepage and resume remain in place. The preview reuses
-their local assets. It needs no build step, remote fonts or analytics.
-
-## What to keep and what to change
-
-The existing “On my desk” links make both projects discoverable, but the full features
-come after two introductions and the entire professional section. Move the two demos
-to the first stop after the introduction. Let a hiring manager jump straight to the
-work summary or resume. Lead with the shared library used by about 200 repositories.
+The [homepage](../index.html) features Postie and Gridlock immediately after
+the introduction. Visitors can jump straight to the work summary or resume.
 
 | Reference | What it suggests for Michael’s site |
 | --- | --- |
@@ -37,12 +29,7 @@ Motherload and Git Galaxy for visitors who prefer browsing.
   for mobile and desktop. Measure under throttling before launch and verify with
   real visits when data is available. Local layout checks cannot establish these scores.
 
-## Publishing considerations
-
-Both homepages share one resume. The preview links to `resume.html?from=concept`
-to keep its navigation and theme. Before replacing the homepage, update the
-relative asset paths and check saved section links. The existing deployment workflow
-publishes the whole repository on a push to main, including any committed preview.
+## Assets
 
 The project icons are copied from Postie’s `public/postie.svg` and Gridlock’s
 `assets/icon.png`. See [project sources](project-sources.md) for screenshot credits.
