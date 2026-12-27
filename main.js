@@ -178,8 +178,6 @@ const entries = [
   ['Education', resume+'#education', 'Resume', 'degree economics'],
   ['Try Postie', 'https://michael-baker-us.github.io/postie/', 'Demo'],
   ['Play Gridlock', 'https://michael-baker-us.github.io/gridlock/', 'Game'],
-  ['Motherload', 'https://michael-baker-us.github.io/motherload/', 'Game', 'mining'],
-  ['Git Galaxy', 'https://michael-baker-us.github.io/git-galaxy/?repo=expressjs/express', 'Project'],
   ...Array.from(document.querySelectorAll('.bottom a[href^="https:"]'), link =>
     [link.textContent.replace(' ↗',''), link.href, 'Profile'])
 ];
