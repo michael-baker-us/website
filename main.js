@@ -29,6 +29,7 @@ const menu = document.querySelector('#menu');
 const utilities = document.querySelector('.utilities');
 const compact = matchMedia('(max-width: 820px)');
 const contents = document.querySelector('.contents');
+const currentLabel = contents?.querySelector('.current-label');
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -40,11 +41,30 @@ function arrangeHeader() {
   else primary.after(utilities);
   if (contents) contents.open = !compact.matches;
 }
+if (contents) {
+  // On small screens the section list opens over the timeline.
+  contents.addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a')) contents.open = false;
+  });
+  contents.addEventListener('keydown', event => {
+    if (compact.matches && event.key === 'Escape') {
+      contents.open = false;
+      contents.querySelector('summary').focus();
+    }
+  });
+  contents.addEventListener('toggle', () => {
+    if (compact.matches && contents.open &&
+        contents.querySelector('nav').getBoundingClientRect().bottom > innerHeight) {
+      contents.scrollIntoView({block: 'start'});
+    }
+  });
+}
 menu.hidden = false;
 arrangeHeader();
 compact.addEventListener('change', arrangeHeader);
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 function dismissMenu(event) {
+  if (compact.matches && contents?.open && !contents.contains(event.target)) contents.open = false;
   if (!menu.contains(event.target) && !primary.contains(event.target)) setMenu(false);
 }
 document.addEventListener('focusin', dismissMenu);
@@ -69,7 +89,8 @@ const page = primary.querySelector('[href="#top"]');
 const contact = primary.querySelector('[href="#contact"]');
 
 function markSection() {
-  const offset = primary.closest('header').offsetHeight + 20;
+  const offset = primary.closest('header').offsetHeight + 20 +
+    (contents && compact.matches ? contents.offsetHeight + 6 : 0);
   const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
   const target = document.getElementById(location.hash.slice(1));
   // Short sections near the footer can share the same scroll position.
@@ -79,6 +100,10 @@ function markSection() {
   const current = selected?.link || (atEnd ? contact : sections.findLast(({section}) =>
     section.getBoundingClientRect().top <= offset
   )?.link);
+  if (currentLabel) {
+    const text = contents.contains(current) ? current.textContent : '';
+    if (currentLabel.textContent !== text) currentLabel.textContent = text;
+  }
   for (const link of localLinks) {
     const active = link === current || (link === page && !primary.contains(current));
     if (active && !link.hasAttribute('aria-current')) {

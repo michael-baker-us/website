@@ -6,9 +6,9 @@
   <title>Resume — Michael Baker</title>
   <meta name="description" content="Michael Baker — platform engineering, developer experience, and AI-assisted engineering. Ten years improving how software gets built." />
   <link rel="stylesheet" href="styles.css?v=flow" />
-  <link rel="stylesheet" href="resume.css?v=flow" />
+  <link rel="stylesheet" href="resume.css?v=career" />
   <script defer src="skyline.js?v=flow"></script>
-  <script defer src="main.js?v=flow"></script>
+  <script defer src="main.js?v=contents"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
 <body id="top">
@@ -79,13 +79,13 @@
       </div>
     </section>
 
-    <section class="wrap block split" id="experience" aria-labelledby="career-title">
+    <div class="wrap block split" id="experience">
       <div class="employer">
         <h2 id="career-title">Career path<span>.</span></h2>
         <p><strong>London Stock Exchange Group</strong><br>Boston, MA · 2016 – Present</p>
         <p>I joined Acadia in 2016 and continued with the team through its acquisition by LSEG in 2022.</p>
         <details class="contents" open>
-          <summary>On this page</summary>
+          <summary>On this page <span class="current-label"></span></summary>
           <nav aria-label="Resume sections">
             <a href="#delivery">Engineering delivery</a>
             <a href="#product">Product management</a>
@@ -97,58 +97,60 @@
         </details>
       </div>
 
-      <ol class="roles">
-        <li class="role" id="delivery">
-          <div class="mono">2024 – Present</div>
-          <h3>Engineering Delivery Manager</h3>
-          <p>I support multiple engineering teams within one LSEG division. I build shared infrastructure and take on migrations and security fixes when teams are at capacity so engineers can focus on feature development with their product partners.</p>
-          <h4>Support applications</h4>
-          <p>I own the application our support teams use to investigate customer issues across our services. I also build diagnostic tools to help them pinpoint service failures.</p>
-          <h4>Delivery infrastructure</h4>
-          <p>I built and maintain a GitLab CI library used by roughly 200 repositories. It includes Trivy and Semgrep scans, SonarQube quality gates, AI-assisted code reviews, and Artifactory release promotion.</p>
-          <p>I migrated repositories and artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. I tested the cutover in temporary repositories and moved repositories in batches to preserve their deployment workflows.</p>
-          <h4>Security and quality</h4>
-          <p>Every Docker image build generates a software bill of materials (SBOM). I use a central inventory of those records to assess exposure to new CVEs without rerunning every application pipeline. I fix vulnerabilities identified by dependency scans and static analysis and expand unit test coverage across applications.</p>
-          <h4>Application modernization</h4>
-          <p>I keep legacy applications current by upgrading frameworks and dependencies. I also migrated our Java services to Docker Hardened Images. I develop component libraries and integrate LSEG’s shared UI components into reusable layouts and workflows for our division’s applications.</p>
-          <h4>Developer support</h4>
-          <p>I manage onboarding and documentation, provide hypercare during migrations, and resolve escalated build, environment, and deployment issues. I help teams adopt GitHub Copilot and Claude Code through pairing, internal tooling, and documented review practices.</p>
-        </li>
-        <li class="role" id="product">
-          <div class="mono">2021 – 2024</div>
-          <h3>Technical Product Manager</h3>
-          <p>I advanced to Technical Product Manager II, managing the product roadmap and coordinating requirements across engineering, design, and business teams.</p>
-          <p>I grew an offshore group of consultants into a full-time engineering team that accounted for approximately 30% of development capacity. After the acquisition, I helped move Acadia’s end-user computing, Jira, and other systems onto LSEG’s infrastructure.</p>
-          <p>I built production alerts with Prometheus, Elasticsearch, and Kibana and developed Merlin, a web application for investigating customer issues.</p>
-        </li>
-        <li class="role" id="qa-manager">
-          <div class="mono">2019 – 2021</div>
-          <h3>QA Manager</h3>
-          <p>I led the transition from manual regression testing to automated tests in the delivery pipeline.</p>
-        </li>
-        <li class="role" id="qa-analyst">
-          <div class="mono">2016 – 2019</div>
-          <h3>QA Analyst to Senior QA Analyst</h3>
-          <p>I designed test strategies for critical releases, reproduced defects across services, and mentored junior analysts.</p>
-        </li>
-      </ol>
-    </section>
+      <div class="history">
+        <ol class="roles" aria-labelledby="career-title">
+          <li class="role" id="delivery">
+            <div class="mono">2024 – Present</div>
+            <h3>Engineering Delivery Manager</h3>
+            <p>I support multiple engineering teams within one LSEG division. I build shared infrastructure and take on migrations and security fixes when teams are at capacity so engineers can focus on feature development with their product partners.</p>
+            <h4>Support applications</h4>
+            <p>I own the application our support teams use to investigate customer issues across our services. I also build diagnostic tools to help them pinpoint service failures.</p>
+            <h4>Delivery infrastructure</h4>
+            <p>I built and maintain a GitLab CI library used by roughly 200 repositories. It includes Trivy and Semgrep scans, SonarQube quality gates, AI-assisted code reviews, and Artifactory release promotion.</p>
+            <p>I migrated repositories and artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. I tested the cutover in temporary repositories and moved repositories in batches to preserve their deployment workflows.</p>
+            <h4>Security and quality</h4>
+            <p>Every Docker image build generates a software bill of materials (SBOM). I use a central inventory of those records to assess exposure to new CVEs without rerunning every application pipeline. I fix vulnerabilities identified by dependency scans and static analysis and expand unit test coverage across applications.</p>
+            <h4>Application modernization</h4>
+            <p>I keep legacy applications current by upgrading frameworks and dependencies. I also migrated our Java services to Docker Hardened Images. I develop component libraries and integrate LSEG’s shared UI components into reusable layouts and workflows for our division’s applications.</p>
+            <h4>Developer support</h4>
+            <p>I manage onboarding and documentation, provide hypercare during migrations, and resolve escalated build, environment, and deployment issues. I help teams adopt GitHub Copilot and Claude Code through pairing, internal tooling, and documented review practices.</p>
+          </li>
+          <li class="role" id="product">
+            <div class="mono">2021 – 2024</div>
+            <h3>Technical Product Manager</h3>
+            <p>I advanced to Technical Product Manager II, managing the product roadmap and coordinating requirements across engineering, design, and business teams.</p>
+            <p>I grew an offshore group of consultants into a full-time engineering team that accounted for approximately 30% of development capacity. After the acquisition, I helped move Acadia’s end-user computing, Jira, and other systems onto LSEG’s infrastructure.</p>
+            <p>I built production alerts with Prometheus, Elasticsearch, and Kibana and developed Merlin, a web application for investigating customer issues.</p>
+          </li>
+          <li class="role" id="qa-manager">
+            <div class="mono">2019 – 2021</div>
+            <h3>QA Manager</h3>
+            <p>I led the transition from manual regression testing to automated tests in the delivery pipeline.</p>
+          </li>
+          <li class="role" id="qa-analyst">
+            <div class="mono">2016 – 2019</div>
+            <h3>QA Analyst to Senior QA Analyst</h3>
+            <p>I designed test strategies for critical releases, reproduced defects across services, and mentored junior analysts.</p>
+          </li>
+        </ol>
 
-    <section class="wrap block split" id="technologies">
-      <h2>Technologies<span>.</span></h2>
-      <dl>
-        <div><dt>Delivery &amp; security</dt><dd>GitLab CI, GitHub Actions, Jenkins, Artifactory, SonarQube, Trivy, Semgrep</dd></div>
-        <div><dt>Development</dt><dd>React, TypeScript, JavaScript, Python, Bash, SQL, Claude Code, GitHub Copilot</dd></div>
-        <div><dt>Infrastructure &amp; monitoring</dt><dd>Docker, Kubernetes, AWS, MongoDB, Terraform, Ansible, Prometheus, Elasticsearch, Kibana</dd></div>
-      </dl>
-    </section>
-    <section class="wrap block split" id="education">
-      <h2>Education<span>.</span></h2>
-      <div>
-        <h3>Bridgewater State University</h3>
-        <p>B.S. in Economics, <em>summa cum laude</em> · 2016</p>
+        <section class="qualification" id="technologies">
+          <h2>Technologies<span>.</span></h2>
+          <dl>
+            <div><dt>Delivery &amp; security</dt><dd>GitLab CI, GitHub Actions, Jenkins, Artifactory, SonarQube, Trivy, Semgrep</dd></div>
+            <div><dt>Development</dt><dd>React, TypeScript, JavaScript, Python, Bash, SQL, Claude Code, GitHub Copilot</dd></div>
+            <div><dt>Infrastructure &amp; monitoring</dt><dd>Docker, Kubernetes, AWS, MongoDB, Terraform, Ansible, Prometheus, Elasticsearch, Kibana</dd></div>
+          </dl>
+        </section>
+        <section class="qualification" id="education">
+          <h2>Education<span>.</span></h2>
+          <div>
+            <h3>Bridgewater State University</h3>
+            <p>B.S. in Economics, <em>summa cum laude</em> · 2016</p>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
   <footer id="contact">
       <span class="anchor" id="working" aria-hidden="true"></span>
