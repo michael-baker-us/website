@@ -11,7 +11,7 @@
   <script defer src="boston.js?v=river"></script>
   <script defer src="scenes.js?v=river"></script>
   <script defer src="skyline.js?v=transitions"></script>
-  <script defer blocking="render" src="main.js?v=steady"></script>
+  <script defer blocking="render" src="main.js?v=slash"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -38,11 +38,11 @@
         </a>
       </nav>
       <div class="utilities">
-        <button id="jump" aria-haspopup="dialog" title="Search site" hidden>
+        <button id="jump" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K" title="Search site (/)" hidden>
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
           </svg>
-          <span class="sr-only">Search site</span> <kbd>⌘ K</kbd>
+          <span class="sr-only">Search site</span> <kbd aria-hidden="true">/</kbd>
         </button>
         <button id="night" aria-label="Lighting and season" title="Lighting and season" popovertarget="appearance" hidden>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

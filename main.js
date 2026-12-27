@@ -219,17 +219,17 @@ function openMenu() {
 }
 if (dialog.showModal) {
   jump.hidden = false;
-  const mac = navigator.platform.startsWith('Mac');
-  const shortcut = mac ? '⌘ K' : 'Ctrl K';
-  jump.querySelector('kbd').textContent = shortcut;
-  jump.setAttribute('aria-keyshortcuts', mac ? 'Meta+K' : 'Control+K');
   jump.addEventListener('click',openMenu);
-  document.addEventListener('keydown',event => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      if (dialog.open) dialog.close();
-      else openMenu();
-    }
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat) return;
+    const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
+    const toggle = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    if (!slash && !toggle) return;
+    if (slash && (dialog.open || event.target.isContentEditable ||
+        event.target.closest('input, textarea, select, [role="textbox"]'))) return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    else openMenu();
   });
   search.addEventListener('input',filterLinks);
   dialog.addEventListener('click', event => {
