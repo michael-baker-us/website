@@ -5,60 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Resume — Michael Baker</title>
   <meta name="description" content="Michael Baker — platform engineering, developer experience, and AI-assisted engineering. Ten years improving how software gets built." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css" id="site-style" />
+  <script>
+    const preview = new URLSearchParams(location.search).get('from') === 'concept';
+    if (preview) {
+      document.documentElement.classList.add('preview');
+      document.getElementById('site-style').href = 'concept/style.css';
+    }
+  </script>
+  <link rel="stylesheet" href="resume.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
-<body>
+<body id="top">
 
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav">
-    <a class="nav-logo" href="index.html" aria-label="Michael Baker, home">mb<span>.</span></a>
-    <span class="nav-note">Michael Baker / Boston, MA</span>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html#problems">Work</a>
-      <a href="index.html#experiments">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#working">Contact</a>
-      <a href="resume.html" aria-current="page">Resume ↗</a>
-    </nav>
+  <a class="skip-link skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nav wrap bar">
+      <a class="nav-logo brand" href="index.html" aria-label="Michael Baker, home">mb<span>.</span></a>
+      <span class="nav-note">Michael Baker / Boston, MA</span>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#problems">Work</a>
+        <a href="index.html#experiments">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#working">Contact</a>
+      </nav>
+      <div class="utilities">
+        <a class="resume" href="#top" aria-current="page">Resume <span aria-hidden="true">↗</span></a>
+        <button id="jump" aria-label="Search projects and pages" aria-haspopup="dialog" title="Jump to a project or page" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button id="night" aria-label="Night mode" aria-pressed="false" title="Switch to night" hidden>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main id="main">
+  <dialog aria-label="Quick navigation">
+    <div class="search-row">
+      <input type="search" id="search" placeholder="Jump to a project or page…" aria-label="Find projects and pages" autofocus>
+      <form method="dialog"><button aria-label="Close search">×</button></form>
+    </div>
+    <div id="results"></div>
+    <p id="empty" role="status" hidden>No matches. Try a project name or section.</p>
+  </dialog>
+  <main id="main" class="wrap">
 
-    <section class="section resume-header">
-      <p class="eyebrow">Resume</p>
-      <h1>Experience.</h1>
-      <p class="section-lede">
-        Ten years in fintech, from QA to engineering delivery. My work spans
-        developer tooling, CI/CD, infrastructure migrations, and the coordination
-        needed to ship changes across teams.
-      </p>
-      <div class="hero-actions resume-actions">
-        <a class="btn btn-primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF</a>
-        <a class="btn btn-ghost" href="mailto:michaelbakerus@gmail.com">Get in touch</a>
+    <section class="resume-header">
+      <div>
+        <p class="eyebrow">Michael Baker · Resume</p>
+        <h1>Experience<span>.</span></h1>
+        <p class="section-lede">
+          Ten years in fintech, from QA to engineering delivery. My work spans
+          developer tooling, CI/CD, infrastructure migrations, and the coordination
+          needed to ship changes across teams.
+        </p>
       </div>
-      <div class="cta-links resume-links mono">
-        <a href="https://github.com/michael-baker-us" rel="noopener">github</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://www.linkedin.com/in/-michael-baker/" rel="noopener">linkedin</a>
-        <span aria-hidden="true">·</span>
-        <span>boston, ma</span>
+      <div class="resume-contact">
+        <div class="resume-actions">
+          <a class="btn primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF</a>
+          <a class="btn" href="mailto:michaelbakerus@gmail.com">Get in touch</a>
+        </div>
+        <div class="resume-links">
+          <a href="https://github.com/michael-baker-us" rel="noopener">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/-michael-baker/" rel="noopener">LinkedIn</a>
+        </div>
       </div>
     </section>
 
-    <section class="section resume-body">
-      <p class="eyebrow">Experience</p>
-
+    <section class="resume-body">
       <div class="resume-org">
-        <h2>London Stock Exchange Group (LSEG)</h2>
-        <p class="resume-org-meta">Boston, MA · joined Acadia Inc. in 2016, through its 2022 acquisition by LSEG</p>
+        <p class="eyebrow">Employer</p>
+        <div>
+          <h2>London Stock Exchange Group (LSEG)</h2>
+          <p class="resume-org-meta">Boston, MA · I joined Acadia in 2016 and stayed through its acquisition by LSEG in 2022.</p>
+        </div>
       </div>
 
       <ol class="roles">
         <li class="role">
-          <div class="role-when mono">2024 —<br />present</div>
+          <div class="role-when">2024 – Present</div>
           <div>
-            <h3>Engineering Delivery Manager <span class="role-scope">— platform &amp; developer experience</span></h3>
+            <h3>Engineering Delivery Manager <span class="role-scope">Platform &amp; developer experience</span></h3>
             <ul class="role-points">
               <li>Built the GitLab CI component library that ~200 repositories run on — Java/Maven microservices, React apps, .NET services, Python projects. Org-wide pipeline changes ship as a version bump, not 200 hand edits.</li>
               <li>Landed org-wide capabilities through that platform: Trivy and Semgrep security scanning, SonarQube quality gates, Artifactory release promotion — and AI-assisted merge-request reviews in every team's default pipeline.</li>
@@ -72,9 +107,9 @@
         </li>
 
         <li class="role">
-          <div class="role-when mono">2021 —<br />2024</div>
+          <div class="role-when">2021 – 2024</div>
           <div>
-            <h3>Technical Product Manager <span class="role-scope">— TPM, then TPM II</span></h3>
+            <h3>Technical Product Manager <span class="role-scope">TPM, then TPM II</span></h3>
             <ul class="role-points">
               <li>Scaled an offshore team from external consultants to full-time engineers producing ~30% of all development — the hard part wasn't hiring, it was building workflows where a distributed team ships at the same quality bar.</li>
               <li>Helped lead the post-acquisition move onto LSEG's corporate infrastructure — end-user computing, Jira, and the rest of the systems a company runs on — off Acadia's on-prem estate, without stalling delivery.</li>
@@ -85,7 +120,7 @@
         </li>
 
         <li class="role">
-          <div class="role-when mono">2019 —<br />2021</div>
+          <div class="role-when">2019 – 2021</div>
           <div>
             <h3>QA Manager</h3>
             <ul class="role-points">
@@ -95,7 +130,7 @@
         </li>
 
         <li class="role">
-          <div class="role-when mono">2016 —<br />2019</div>
+          <div class="role-when">2016 – 2019</div>
           <div>
             <h3>QA Analyst → Senior QA Analyst</h3>
             <ul class="role-points">
@@ -105,36 +140,44 @@
         </li>
       </ol>
 
-      <div class="resume-meta-grid">
-        <div class="resume-meta-block">
-          <h3 class="mono">Tools I reach for</h3>
-          <p>
-            Claude Code · GitHub Copilot · GitLab CI · GitHub Actions · Jenkins ·
-            Artifactory · SonarQube · Docker · Kubernetes · AWS · MongoDB · Terraform ·
-            Ansible · Trivy · Semgrep · Prometheus · Elasticsearch/Kibana ·
-            TypeScript · Python · Bash · SQL
-          </p>
-        </div>
-        <div class="resume-meta-block">
-          <h3 class="mono">Education</h3>
-          <p>B.S. Economics, <em>summa cum laude</em> — Bridgewater State University, 2016</p>
-        </div>
+      <div class="resume-meta-block">
+        <h3 class="eyebrow">Tools I reach for</h3>
+        <p>
+          Claude Code · GitHub Copilot · GitLab CI · GitHub Actions · Jenkins ·
+          Artifactory · SonarQube · Docker · Kubernetes · AWS · MongoDB · Terraform ·
+          Ansible · Trivy · Semgrep · Prometheus · Elasticsearch/Kibana ·
+          TypeScript · Python · Bash · SQL
+        </p>
+      </div>
+      <div class="resume-meta-block">
+        <h3 class="eyebrow">Education</h3>
+        <p>B.S. Economics, <em>summa cum laude</em> — Bridgewater State University, 2016</p>
       </div>
 
-      <div class="cta-panel resume-cta">
-        <h2 class="cta-title">Let’s talk.</h2>
-        <p class="cta-sub">Get in touch, or keep a copy of my resume.</p>
+      <div class="resume-cta">
+        <h2>Get in touch<span>.</span></h2>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF</a>
-          <a class="btn btn-ghost" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com</a>
+          <a class="btn primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF</a>
+          <a class="btn" href="mailto:michaelbakerus@gmail.com">michaelbakerus@gmail.com</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="footer"><span>© <span id="year">2026</span> Michael Baker</span><span>Made in Massachusetts.</span><a href="index.html">Back to home ↗</a></footer>
+  <footer class="footer wrap"><span>© <span id="year">2026</span> Michael Baker</span><span>Made in Massachusetts.</span><a href="index.html">Back to home ↗</a></footer>
 
-  <script src="main.js"></script>
+  <script>
+    if (preview) {
+      const nav = document.querySelector('nav');
+      nav.prepend(nav.querySelector('a[href$="#experiments"]'));
+      for (const link of document.querySelectorAll('a[href^="index.html"]')) {
+        link.href = 'concept/index.html' + link.hash;
+      }
+    }
+    const script = document.createElement('script');
+    script.src = preview ? 'concept/site.js' : 'main.js';
+    document.body.append(script);
+  </script>
 </body>
 </html>

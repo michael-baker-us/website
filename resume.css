@@ -1,0 +1,112 @@
+/* Both portfolio designs use the same resume grid. */
+:root { --rail: clamp(160px, 18vw, 256px); }
+.preview { --accent: var(--blue); --mono: ui-monospace, Menlo, Consolas, monospace; }
+.preview .nav-note { display: none; }
+.preview .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0;
+  background: transparent;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+header { position: sticky; top: 0; background: var(--paper); z-index: 4; }
+.nav { position: static; }
+.resume { color: var(--accent); font-weight: 600; }
+:root:not(.preview) .resume {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 13px;
+}
+:root:not(.preview) .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding-inline: 18px;
+}
+:root:not(.preview) .primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+:root:not(.preview) .btn:hover { border-color: var(--ink); color: var(--paper); background: var(--ink); }
+
+.resume-header, .resume-cta, .resume-actions, .cta-actions, .resume-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.resume-header, .resume-cta {
+  justify-content: space-between;
+  gap: 26px;
+  padding-block: clamp(36px, 5vw, 70px);
+  border-bottom: 1px solid var(--ink);
+}
+.resume-header > div:first-child { flex: 1 1 420px; }
+.eyebrow {
+  font: 500 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin: 0;
+}
+h1 { font-size: clamp(48px, 6vw, 82px); margin: 14px 0 18px; }
+h1 span, h2 span { color: var(--accent); }
+.section-lede { max-width: 60ch; margin: 0; color: var(--muted); text-wrap: pretty; }
+.resume-links { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.resume-links a { text-decoration: underline; text-underline-offset: 4px; padding-block: 6px; }
+
+.resume-org, .role, .resume-meta-block {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 34px;
+  border-bottom: 1px solid var(--line);
+}
+.resume-org h2 { font-size: clamp(27px, 2.7vw, 38px); line-height: 1.15; text-wrap: balance; }
+.resume-org-meta { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.roles { padding: 0; margin: 0; list-style: none; }
+.role-when { font: 500 13px/1.5 var(--mono); color: var(--accent); }
+.role h3 { font-size: clamp(21px, 2vw, 26px); line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+.role-scope { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 5px; }
+.role-points, .resume-meta-block p { max-width: 82ch; font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+.role-points { margin: 20px 0 0; padding-left: 18px; list-style: disc; }
+.role-points li { padding-left: 4px; }
+.role-points li + li { margin-top: 14px; }
+.role-points li::marker { color: var(--accent); }
+.resume-cta { border-bottom: 0; }
+@media (max-width: 820px) {
+  .resume-header { flex-direction: column; align-items: start; }
+  .resume-header > div:first-child { flex: auto; }
+}
+@media (max-width: 680px) {
+  .resume-org, .role, .resume-meta-block { grid-template-columns: minmax(0,1fr); gap: 9px; padding-block: 26px; }
+  .resume-header, .resume-cta { gap: 20px; }
+  .resume-links { margin-top: 6px; }
+  .role-points { margin-top: 14px; }
+  .footer > span:nth-child(2) { display: none; }
+}
+@media (max-width: 620px) {
+  :root:not(.preview) .resume { font-size: 11px; }
+  :root:not(.preview) .btn { padding-inline: 12px; }
+}
+@media (max-width: 365px) {
+  :root:not(.preview) .nav, :root:not(.preview) .nav-links { gap: 7px; }
+  :root:not(.preview) .resume span { display: none; }
+  :root:not(.preview) .brand { font-size: 30px; }
+  .resume-actions { gap: 8px; }
+}
+@media print {
+  :root, :root.night { --muted: #333; --ink: black; --paper: white; --accent: black; --rail: 130px; }
+  header, .footer, .resume-contact, .resume-cta, .skip { display: none; }
+  main.wrap { width: 100%; }
+  .resume-header, .role, .resume-org, .resume-meta-block { padding-block: 14px; }
+  .role-points, .resume-meta-block p { font-size: 11pt; }
+  .role h3, .resume-org { break-after: avoid; }
+  .role-points li, .resume-meta-block { break-inside: avoid; }
+}

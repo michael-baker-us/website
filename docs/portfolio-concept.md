@@ -39,9 +39,9 @@ Motherload and Git Galaxy for visitors who prefer browsing.
 
 ## Publishing considerations
 
-The preview links to the current resume with its existing design and home links.
-Before replacing the homepage, align the resume navigation and styling, update the
-relative asset paths, and check saved section links. The existing deployment workflow
+Both homepages share one resume. The preview links to `resume.html?from=concept`
+to keep its navigation and theme. Before replacing the homepage, update the
+relative asset paths and check saved section links. The existing deployment workflow
 publishes the whole repository on a push to main, including any committed preview.
 
 The project icons are copied from Postie’s `public/postie.svg` and Gridlock’s

@@ -3,7 +3,7 @@ function setNight(enabled) {
   document.documentElement.classList.toggle('night',enabled);
   theme.setAttribute('aria-pressed',String(enabled));
   theme.title = enabled ? 'Switch to day' : 'Switch to night';
-  drawBoston();
+  window.drawBoston?.();
 }
 theme.hidden = false;
 try { setNight(localStorage.getItem('boston-night') === 'true'); } catch {}
@@ -19,10 +19,12 @@ const bostonTime = new Intl.DateTimeFormat('en-US', {
 function tick() {
   document.querySelector('#clock').textContent = bostonTime.format(new Date());
 }
-tick();
-setInterval(tick, 10000);
+if (document.querySelector('#clock')) {
+  tick();
+  setInterval(tick, 10000);
+}
 
-const links = [...document.querySelectorAll('nav a')];
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
 function markSection() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   // On tall screens, several final sections can share the last scroll position.
@@ -42,7 +44,7 @@ addEventListener('hashchange',markSection);
 markSection();
 
 const copy = document.querySelector('#copy');
-if (navigator.clipboard?.writeText) {
+if (copy && navigator.clipboard?.writeText) {
   copy.hidden = false;
   copy.addEventListener('click', async () => {
     try {
@@ -60,7 +62,7 @@ const dialog = document.querySelector('dialog');
 const search = document.querySelector('#search');
 const results = document.querySelector('#results');
 const empty = document.querySelector('#empty');
-const destinations = document.querySelectorAll('.card a, .list a, nav a, .resume, .bottom a');
+const destinations = document.querySelectorAll('.card a, .list a, nav a, .resume, .bottom a, .resume-actions a, .resume-links a');
 const entries = Array.from(destinations, link => {
   const name = link.getAttribute('aria-label') || (link.querySelector('b') || link).textContent;
   const text = (name + ' ' + (link.closest('article') || link).textContent).toLowerCase();
