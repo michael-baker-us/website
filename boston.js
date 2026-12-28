@@ -17,8 +17,9 @@ function bostonLight(now) {
   const elevation = Math.asin(sin(latitude)*sin(declination)
     + cos(latitude)*cos(declination)*cos(hourAngle)) / radians;
   if (elevation < -5) return 'night';
-  if (elevation < 3) return minutes < 720 ? 'sunrise' : 'sunset';
-  return elevation < 10 ? 'golden' : 'day';
+  const setting = minutes >= 720; // After solar noon
+  if (elevation < 3) return setting ? 'sunset' : 'sunrise';
+  return setting && elevation < 10 ? 'golden' : 'day';
 }
 
 const bostonMonth = new Intl.DateTimeFormat('en-US', { month: 'numeric', timeZone: 'America/New_York' });
