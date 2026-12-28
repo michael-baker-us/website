@@ -61,13 +61,20 @@ function drawBoston() {
   const twilight = phase === 'sunrise' || phase === 'sunset';
   const litWindows = night ? 4 : twilight ? 2 : 0;
   const color = (day, dusk) => night ? dusk : day;
-  const width = narrow ? 246 : 480;
-  const height = narrow
-    ? Math.round(183 * canvas.clientHeight / padding)
-    : 190;
+  // Fit the landmarks with square pixels. Extra space reveals more shoreline
+  // on wide screens or more sky above the towers on taller screens.
+  const scale = narrow
+    ? Math.min(canvas.clientWidth / 246, padding / 183)
+    : Math.min(canvas.clientWidth / 480, canvas.clientHeight / 190);
+  const width = Math.round(canvas.clientWidth / scale);
+  const height = Math.round(canvas.clientHeight / scale);
+  // Center the original 480-pixel scene, or its rightmost 246 pixels on mobile.
+  const left = (narrow ? 357 : 240) - Math.floor(width / 2);
+  const right = left + width;
+  const top = 190 - height;
   canvas.width = width;
   canvas.height = height;
-  ctx.translate(width - 480, height - 190);
+  ctx.translate(-left, -top);
 
   // Repeatable details keep the same buildings in both lighting conditions.
   let seed = 129;
@@ -82,9 +89,9 @@ function drawBoston() {
       rect(x + i*(endX-x)/length, y + i*(endY-y)/length, 1, 1, ink);
     }
   }
-  function disc(x, y, r, ink, ratio = 1) {
+  function disc(x, y, r, ink) {
     for (let i = -r; i <= r; i++) {
-      const span = Math.round(ratio * Math.sqrt(r*r - i*i));
+      const span = Math.round(Math.sqrt(r*r - i*i));
       rect(x-span, y+i, span*2+1, 1, ink);
     }
   }
@@ -92,23 +99,25 @@ function drawBoston() {
   const white = color('#fffefa', '#95aee4');
   const dark = color('#294575', '#101c3c');
   const light = palette.glow;
-  const pixelRatio = canvas.clientHeight * width / (canvas.clientWidth * height);
   const sunX = 308;
-  const sunY = twilight ? 82 : phase === 'golden' ? 69 : narrow ? 58 : 46;
-  disc(sunX, sunY, 20, twilight ? '#ffca89' : color('#fff1bb','#ffffff13'),pixelRatio);
-  disc(sunX, sunY, 17, twilight ? '#fff2ac' : color('#ffcf64','#fff7d3'),pixelRatio);
+  const sunY = twilight ? 82 : phase === 'golden' ? 69 : narrow ? 58 : 46 + Math.round(top/2);
+  disc(sunX, sunY, 20, twilight ? '#ffca89' : color('#fff1bb','#ffffff13'));
+  disc(sunX, sunY, 17, twilight ? '#fff2ac' : color('#ffcf64','#fff7d3'));
   if (night) {
     disc(sunX+6, sunY-6, 3, '#f5e4b8');
     disc(sunX-7, sunY+7, 2, '#f5e4b8');
-    for(let i = 0; i < 85; i++) {
-      const x = random(206)+270, y = random(105);
-      if (Math.hypot(sunX-x, sunY-y) < 24 || (narrow && y < 34)) continue;
+    const skyTop = narrow ? 34 : top;
+    const starCount = (right - 270) * (105 - skyTop) / 260;
+    for(let i = 0; i < starCount; i++) {
+      const x = random(right - 270)+270, y = skyTop + random(105 - skyTop);
+      if (Math.hypot(sunX-x, sunY-y) < 24) continue;
       rect(x,y,1,1,white);
       if (i%9 === 0) {
         rect(x-1,y,3,1,white);
         rect(x,y-1,1,3,white);
       }
     }
+    for (let x = -4; x > left; x -= 3) rect(x,random(110),1,1,white);
   }
   // Cache the sky and city separately so gulls can pass behind the towers.
   function snapshot() {
@@ -136,21 +145,23 @@ function drawBoston() {
     seed = 88;
     const drift = 12 * Math.sin(t / 14);
     cloud(273 + drift, twilight ? 60 : sunY+14, 37);
-    cloud(402 + drift * 1.5, narrow ? 61 : 30, 55);
+    cloud(402 + drift * 1.5, narrow ? 61 : 30 + top/2, 55);
     cloud(445 + drift, 86, 43);
     cloud(245 + drift * .7, 96, 32);
     if (!narrow) {
-      cloud(-30 + drift, 41, 49);
-      cloud(211 + drift, 23, 33);
+      cloud(-30 + drift, 30 + top, 49);
+      cloud(211 + drift, 23 + top, 33);
       cloud(-6 + drift, 146, 47);
     }
+    for (let x = 530; x < right + 24; x += 108) cloud(x + drift, 43 + random(42), 35 + random(28));
+    for (let x = -116; x > left - 80; x -= 115) cloud(x + drift, 25 + random(64), 39 + random(24));
   }
   seed = 88;
-  ctx.clearRect(0,0,480,190);
+  ctx.clearRect(left,top,width,height);
 
   // The distant shore and layers of apartment blocks.
   const waterline = 160;
-  for (let x = 0; x < 480;) {
+  for (let x = left; x < right;) {
     const h = 4 + random(x < 237 ? 9 : 24);
     const w = 6+random(10);
     rect(x,waterline-h,w,h,color('#adcddf','#333e6b'));
@@ -181,7 +192,10 @@ function drawBoston() {
       }
     }
   }
-  for (let x=237; x<480; x+=11) building(x,106+random(30),14+random(10),0);
+  // Restart the seed for each layer so extra buildings don't change the landmarks.
+  seed = 129;
+  for (let x=237; x<right; x+=11) building(x,106+random(30),14+random(10),0);
+  seed = 237;
   building(271,97,19,2);
   building(288,86,30,3,3);
   building(323,89,18,0);
@@ -238,7 +252,18 @@ function drawBoston() {
   building(441,104,24,1);
   building(460,96,23,2);
 
+  // Lower buildings flank the central towers and leave the intro in open sky.
+  seed = 482;
+  for (let x = 482; x < right; x += 18) {
+    building(x, 85 + random(40), 19 + random(8), random(5));
+  }
+  seed = 22;
+  for (let x = -22; x > left - 24; x -= 16) {
+    building(x, 107 + random(32), 17 + random(6), random(5));
+  }
+
   // Steeple and the row of brick houses by the Esplanade.
+  seed = 332;
   building(332,105,13,2);
   rect(331,103,15,3,dark);
   for(let i=0; i<7; i++) rect(332+i,100-i*4,13-i*2,4,color('#387573','#243153'));
@@ -247,7 +272,7 @@ function drawBoston() {
   disc(338,112,3,light);
   rect(338,110,1,3,dark);
   rect(338,112,2,1,dark);
-  for(let x=223; x<480; x+=14) {
+  for(let x=223; x<right; x+=14) {
     const y = (x<265 ? 142 : 132)+random(8);
     building(x,y,15,random(2) ? 4 : 1,5);
     rect(x-1,y,16,2,dark);
@@ -255,7 +280,7 @@ function drawBoston() {
   // Tint the architecture without painting over the transparent sky.
   if (palette.tint) {
     ctx.globalCompositeOperation = 'source-atop';
-    rect(0,0,480,160,palette.tint);
+    rect(left,0,width,160,palette.tint);
     ctx.globalCompositeOperation = 'source-over';
   }
   const trees = night ? {
@@ -269,7 +294,7 @@ function drawBoston() {
     autumn: ['#723e44','#d25c34','#ffb743','#bd4237','#ff8742'],
     winter: ['#284960','#51849a','#96c4df','#c9e8fb','#ffffff']
   }[season];
-  for(let x=0; x<485; x+=3) {
+  for(let x=left; x<right+5; x+=3) {
     const r = random(x<230 ? 3 : 6)+3;
     const accent = trees.length > 3 && Math.sin(x*.3) > -.25;
     disc(x,157-r/2,r,trees[0]);
@@ -277,20 +302,20 @@ function drawBoston() {
     rect(x-2,155-r,3,1,trees[accent ? 4 : 2]);
     if (season === 'winter') rect(x-2,153-r,r,2,trees[4]);
   }
-  rect(0,158,480,2,dark);
-  for(let x=0; x<480; x+=8) rect(x,158,4,1,night ? light : '#f5ce9f');
+  rect(left,158,width,2,dark);
+  for(let x=left; x<right; x+=8) rect(x,158,4,1,night ? light : '#f5ce9f');
 
   // River with broken reflections sampled from the city above.
-  rect(0,160,480,30,palette.water);
+  rect(left,160,width,30,palette.water);
   const shore = ctx.getImageData(0,height-60,width,30).data;
-  for(let i=0; i<880; i++) {
+  for(let i=0; i<width*880/480; i++) {
     const x=random(width), y=random(30);
     const index=((29-y)*width+x)*4;
     const [r,g,b]=shore.subarray(index,index+3);
-    rect(x+480-width,160+y,random(9)+1,1,'rgba('+r+','+g+','+b+','+(.54-y/72)+')');
+    rect(x+left,160+y,random(9)+1,1,'rgba('+r+','+g+','+b+','+(.54-y/72)+')');
   }
-  for(let i=0; i<240; i++) {
-    const x=random(480), y=random(29);
+  for(let i=0; i<width/2; i++) {
+    const x=left+random(width), y=random(29);
     rect(x,161+y,1+random(8),1,random(2) ? '#ffffff66' : '#0c55ab44');
   }
   if (palette.tint) {
@@ -302,11 +327,16 @@ function drawBoston() {
   sail(rect, night, 81, 171, 17);
   sail(rect, night, 393, 173, 22);
   const city = snapshot();
-  // Keep the moving details on the skyline side, clear of the introduction.
+  // Keep falling snow, petals and leaves clear of the introduction.
   const snow = season === 'winter';
-  const particles = Array.from({length: snow ? 74 : season === 'summer' ? 0 : 16}, () => ({
-    x: 264+random(220), y: random(150), speed: 3+random(6)
-  }));
+  const particles = [];
+  if (season !== 'summer') {
+    for (const [start, end] of [[left, 0], [264, right]]) {
+      for (let x = start; x < end; x += snow ? 3 : 14) {
+        particles.push({x: x + random(5), y: random(150), speed: 3+random(6)});
+      }
+    }
+  }
   const gulls = [[0,57],[8,50],[15,55]];
   const boatHeight = narrow ? 19 : 28;
   sailButton.hidden = false;
@@ -315,8 +345,8 @@ function drawBoston() {
   sailButton.style.top = ((height - 10 - boatHeight/2) / height * 100) + '%';
   render = () => {
     const t = still.matches ? 0 : time;
-    ctx.clearRect(0,0,480,190);
-    ctx.drawImage(sky,480-width,190-height);
+    ctx.clearRect(left,top,width,height);
+    ctx.drawImage(sky,left,top);
     // An occasional meteor passes behind the clouds and the city.
     const meteor = (t+23) % 31;
     if (night && meteor < 1.5) {
@@ -331,14 +361,14 @@ function drawBoston() {
     drawClouds(t);
     if (!night) {
       for (const [offset, altitude] of gulls) {
-        const x = 254 + ((71 + offset + t*6) % 340);
+        const x = 268 + ((57 + offset + t*6) % (right - 268 + 114));
         const y = altitude + 3*Math.sin(t/2 + offset);
         const wing = Math.round(Math.cos(t*4 + offset));
         line(x-2,y-wing,x,y+1,dark);
         line(x,y+1,x+2,y-wing,dark);
       }
     }
-    ctx.drawImage(city,480-width,190-height);
+    ctx.drawImage(city,left,top);
     if (night) {
       for (let i=0; i<12; i++) {
         if (Math.sin(t*.36 + i*2) > .45) rect(352+3*(i%8),61+3*(i*7%15),2,1,light);
@@ -364,10 +394,10 @@ function drawBoston() {
       }
     }
     if (season === 'summer' && (night || phase === 'sunset' || phase === 'golden')) {
-      for (let i=0; i<26; i++) {
+      for (let i=0; i<width/18; i++) {
         const glow = Math.sin(t*(1+i%4*.23)+i*3.7);
         if (glow <= 0) continue;
-        const x = i*73%480 + Math.sin(t+i)*2;
+        const x = left + i*18 + Math.sin(t+i)*2;
         const y = 152 - i%6 + Math.cos(t*.7+i)*2;
         ctx.globalAlpha = glow;
         rect(x-1,y-1,3,3,'#ffe15259');
@@ -378,7 +408,7 @@ function drawBoston() {
     const progress = still.matches ? 0 : Math.max(0, Math.min(1, scrollY / canvas.clientHeight));
     const x = narrow ? 270+progress*88 : 218+progress*132;
     sail(rect, night, Math.round(x), Math.round(179+Math.sin(t*1.4)), boatHeight, true);
-    sailButton.style.left = ((x + width - 480) / width * 100) + '%';
+    sailButton.style.left = ((x - left) / width * 100) + '%';
 
     const age = t - burstStart;
     if (age < 1.5 && !still.matches && !paused) {
@@ -404,7 +434,7 @@ function drawBoston() {
     }
   };
   render();
-  drawStudio(canvas, night);
+  drawStudio(canvas, night, 246 - left);
   drawCrane(still.matches || paused);
   drawHarbor(night, still.matches || paused);
 }

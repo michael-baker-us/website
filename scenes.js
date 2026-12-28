@@ -93,7 +93,7 @@ function drawHarbor(night, stationary) {
 }
 
 let drawSteam = () => {};
-function drawStudio(skyline, night) {
+function drawStudio(skyline, night, skylineX) {
   if (!studio) return;
   const context = studio.getContext('2d');
   const rect = pixels(context);
@@ -114,7 +114,7 @@ function drawStudio(skyline, night) {
   sky.addColorStop(1,skies[root.dataset.light].horizon);
   rect(47,0,102,56,sky);
   context.imageSmoothingEnabled = false;
-  context.drawImage(skyline,skyline.width-234,skyline.height-170,234,150,47,0,102,56);
+  context.drawImage(skyline,skylineX,skyline.height-170,234,150,47,0,102,56);
   for (const x of [47,88,133,148]) {
     rect(x,0,2,56,walnut);
     rect(x,0,1,56,oak);
