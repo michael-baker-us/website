@@ -63,7 +63,7 @@ const page = primary.querySelector('[href="#top"]');
 const contact = primary.querySelector('[href="#contact"]');
 
 // Keep the last links a scroll apart even when they fit above a compact footer.
-const endSections = [...document.querySelectorAll('#about, #technologies, #education')].reverse();
+const endSections = [...document.querySelectorAll('#about, .history .role, .history .qualification')].reverse();
 function spaceFinalLinks() {
   const header = document.querySelector('header').offsetHeight;
   const footerTop = document.querySelector('footer').getBoundingClientRect().top;
@@ -170,12 +170,14 @@ const entries = [
   ['Gridlock', home+'#gridlock', 'Project', 'traffic game godot'],
   ['Download resume', 'Michael-Baker-Resume.pdf', 'PDF'],
   ['Career path', resume+'#experience', 'Resume', 'LSEG Acadia jobs history'],
-  ['Engineering Delivery Manager', resume+'#delivery', 'Resume', 'support GitLab CI/CD security SBOM vulnerability migrations'],
-  ['Technical Product Manager', resume+'#product', 'Resume', 'TPM monitoring Merlin'],
-  ['QA Manager', resume+'#qa-manager', 'Resume', 'quality assurance testing automation'],
-  ['QA Analyst to Senior QA Analyst', resume+'#qa-analyst', 'Resume', 'quality assurance'],
-  ['Technologies', resume+'#technologies', 'Resume', 'skills tools stack'],
-  ['Education', resume+'#education', 'Resume', 'degree economics'],
+  ['Engineering Delivery Manager', resume+'#delivery', 'Resume', 'Acadia applications risk workflow agreements data GitLab CI/CD shared UI library LSEG Workspace components layouts workflows app shells Post Trade Solutions React TypeScript unit test coverage core infrastructure Identity Server custom identity provider IdP authentication Event Bus messaging microservices Client Admin configuration organizations users permissions Merlin production support B3 Monitor JVM MongoDB logging security SBOM vulnerability migrations'],
+  ['AI-assisted development', resume+'#ai-development', 'Resume', 'acadia-context GitHub Copilot extension LSEG Model Context Protocol MCP server Jira repositories services dependencies deployments agent skills'],
+  ['Cadence UI library', resume+'#cadence', 'Resume', 'Acadia shared layouts workflows LSEG Workspace components React TypeScript'],
+  ['Technical Product Manager', resume+'#product', 'Resume', 'Technical Product Manager II TPM offshore engineering teams development capacity Post Trade Solutions PTS roadmap monitoring Merlin Jira Acadia LSEG acquisition'],
+  ['QA Manager', resume+'#qa-manager', 'Resume', 'quality assurance technical leadership system integrations testing automation AcadiaSoft Quaternion acquisition risk suite IM Risk Generator IMRG Pricer initial margin releases'],
+  ['Intern to Senior QA Analyst', resume+'#qa-analyst', 'Resume', 'quality assurance AcadiaSoft TriOptima Postman API testing test automation release management core infrastructure custom identity provider IdP workflow agreements risk data'],
+  ['Technical skills', resume+'#technologies', 'Resume', 'technologies tools stack GitLab CI/CD GitHub Actions Jenkins JFrog Artifactory SonarQube Trivy Semgrep AWS Docker Kubernetes Terraform Ansible Prometheus Elasticsearch Kibana Python Bash SQL TypeScript JavaScript React MongoDB Postman AI GitHub Copilot Claude Code OpenAI Codex'],
+  ['Education', resume+'#education', 'Resume', 'degree economics Bridgewater State University'],
   ['Try Postie', 'https://michael-baker-us.github.io/postie/', 'Demo'],
   ['Play Gridlock', 'https://michael-baker-us.github.io/gridlock/', 'Game'],
   ...Array.from(document.querySelectorAll('.bottom a[href^="https:"]'), link =>

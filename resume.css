@@ -79,7 +79,7 @@
 .role h4 + p { margin-top: 4px; }
 #experience { padding-bottom: 0; }
 .history { min-width: 0; }
-.role, .qualification { scroll-margin-top: var(--section-offset, 0px); }
+.role, .role h4[id], .qualification { scroll-margin-top: var(--section-offset, 0px); }
 .roles { padding-bottom: 44px; }
 .qualification { padding-block: clamp(32px, 4vw, 60px); border-top: 1px solid var(--line); }
 .qualification h2 { font-size: clamp(28px, 2.6vw, 38px); margin-bottom: 24px; }
