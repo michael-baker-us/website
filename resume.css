@@ -76,7 +76,18 @@
 .role h4, dt { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
 .role h4 { margin-top: 22px; }
 .role p { margin: 10px 0 0; }
-.role h4 + p { margin-top: 4px; }
+.role ul {
+  margin: 10px 0 0;
+  padding-left: 1.15em;
+  list-style: disc;
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 65ch;
+}
+.role li + li { margin-top: 8px; }
+.role li::marker { color: var(--blue); font-size: .85em; }
+.role h4 + :is(p, ul) { margin-top: 4px; }
+.role :is(p, li) { text-wrap: pretty; }
 #experience { padding-bottom: 0; }
 .history { min-width: 0; }
 .role, .role h4[id], .qualification { scroll-margin-top: var(--section-offset, 0px); }
@@ -118,7 +129,7 @@ dd { margin: 4px 0 0; color: var(--muted); font-size: 17px; }
   .role { padding-left: 30px; }
   .milestone { width: 24px; height: 24px; left: -5px; top: -3px; }
   .role:not(:last-child) { padding-bottom: 36px; }
-  dd { font-size: 16px; }
+  dd, .role ul { font-size: 16px; }
 }
 @media (max-width: 365px) {
   .resume-actions a { padding-inline: 9px; }
@@ -132,12 +143,12 @@ dd { margin: 4px 0 0; color: var(--muted); font-size: 17px; }
   .intro { min-height: 0; }
   .intro, .block, .qualification { padding-block: 12px; }
   .roles { padding-bottom: 0; }
-  .intro p, .employer, .split p { max-width: none; width: auto; font-size: 11pt; }
+  .intro p, .employer, .split p, .role ul { max-width: none; width: auto; font-size: 11pt; }
   .split { display: block; }
   h1, h2, .role h3 { font-size: 18pt; margin: 6px 0; }
   .role { padding: 0; margin-top: 16px; }
   .role:not(:last-child) { padding-bottom: 0; }
   .milestone, .role:not(:last-child)::before { display: none; }
   h2, h3, h4, .mono { break-after: avoid; }
-  p, dl div { break-inside: avoid; }
+  p, .role li, dl div { break-inside: avoid; }
 }

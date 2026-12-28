@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Resume — Michael Baker</title>
-  <meta name="description" content="Michael Baker, Engineering Delivery Manager at LSEG. I built the GitLab CI/CD library used across all Acadia applications, from risk to workflow, agreements, and data." />
+  <meta name="description" content="Michael Baker’s résumé. Ten years in QA, product management, and engineering delivery at Acadia and London Stock Exchange Group." />
   <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
   <link rel="stylesheet" href="styles.css?v=footer" />
-  <link rel="stylesheet" href="resume.css?v=ai-development" />
+  <link rel="stylesheet" href="resume.css?v=experience" />
   <script defer src="boston.js?v=lighting"></script>
   <script defer src="scenes.js?v=panorama"></script>
   <script defer src="skyline.js?v=panorama"></script>
-  <script defer blocking="render" src="main.js?v=cadence"></script>
+  <script defer blocking="render" src="main.js?v=merlin"></script>
   <link rel="icon" href="favicon.svg?v=mb" type="image/svg+xml" />
 </head>
 <body id="top">
@@ -109,7 +109,7 @@
           Michael Baker / Boston, MA
         </div>
         <h1 id="resume-title">Experience<span>.</span></h1>
-        <p>Five promotions in ten years, from intern at Acadia to Engineering Delivery Manager at LSEG.</p>
+        <p>Five promotions in ten years, from QA intern at Acadia to Engineering Delivery Manager at LSEG.</p>
         <div class="actions resume-actions">
           <a class="btn primary" href="Michael-Baker-Resume.pdf" download="Michael-Baker-Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
           <a class="btn" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
@@ -141,50 +141,67 @@
             <img class="milestone" src="assets/pixels/rocket.svg" alt="">
             <div class="mono">Dec 2024 – Present</div>
             <h3>Engineering Delivery Manager</h3>
-            <p>I built and maintain the GitLab CI/CD library used by <strong>every Acadia application</strong>, including the risk, workflow, agreements, and data suites. Teams reuse the same security checks, AI-assisted code reviews, and release workflows across Java, React, .NET, and Python projects.</p>
+            <p>I built and maintain the GitLab CI/CD library used by <strong>every Acadia application</strong> across risk, workflow, agreements, and data. Java, React, .NET, and Python teams share security checks, AI-assisted code reviews, and release workflows.</p>
             <h4 id="ai-development">AI-assisted development</h4>
-            <p>For years, I tested software and managed how it was built. I still manage delivery, and AI helps me take on development work myself. I can trace a problem through the code, write and test the fix, and see it through release.</p>
-            <p>If AI suggests a change to a shared API, I start with what the user needs, a habit from product management. QA taught me to test edge cases, like what happens when a field is missing from a response. Managing releases taught me to trace which other services rely on that field.</p>
-            <p>I built <strong>acadia-context</strong> to share what I know about Acadia’s systems with other engineers through GitHub Copilot. The extension uses LSEG’s existing Model Context Protocol (MCP) server to help engineers find related repositories and Jira tickets, see which services call each other, and check how a service is deployed.</p>
-            <p>I use AI daily at work and on my own projects. As I learn what works, I refine my project instructions and reusable agent skills.</p>
+            <p>I built <strong>acadia-context</strong>, a GitHub Copilot extension that uses LSEG’s existing Model Context Protocol (MCP) server. It helps engineers trace service calls, find related repositories and Jira tickets, and check deployment steps.</p>
+            <p>I still manage delivery. With GitHub Copilot, Claude Code, and OpenAI Codex, I now diagnose bugs and write, test, and ship fixes myself. My QA and product experience guides my reviews.</p>
+            <p>I use AI daily at work and on personal projects, refining project instructions and reusable agent skills.</p>
             <h4 id="cadence">Cadence UI library</h4>
-            <p>Acadia’s applications used different component libraries, so similar tasks could look and work differently across apps. I built Cadence on top of the LSEG Workspace components used across divisions. It lets teams reuse and maintain <strong>entire page layouts and workflows</strong> in one place.</p>
-            <p>I’m migrating all Acadia applications to the library and adapting them to the new app shells planned for LSEG Post Trade Solutions. With each migration, I’m upgrading React and TypeScript to the latest versions and adding unit tests with the goal of full coverage.</p>
-            <h4>Core services and production support</h4>
-            <p>I manage Identity Server, our custom identity provider, and Event Bus, which carries messages between microservices. I also manage Client Admin, where teams configure organizations, users, and permissions for each client.</p>
-            <p>I manage <strong>Merlin</strong>, which support teams use to investigate customer issues across our applications.</p>
-            <p>Our MongoDB-backed microservices use a shared library called B3 for security, logging, and service management. Merlin’s B3 Monitor lets support staff check service health, JVM metrics, and operations for every microservice that uses the library.</p>
-            <h4>Cloud migration</h4>
-            <p>I moved our code and build artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. I tested the migration in temporary repositories, then moved projects in batches so teams could keep releasing software with their existing tools.</p>
-            <h4>Security and maintenance</h4>
-            <p>Each Docker image has a software bill of materials (SBOM) that lists its packages. I search those lists to find services affected by new vulnerabilities without rerunning every pipeline. I also fix issues flagged by security scans directly in teams’ code.</p>
-            <p>I switched our Java services to Docker Hardened Images so we could stop patching Linux packages the services never used.</p>
+            <p>I built Cadence on LSEG Workspace components shared across divisions. Teams reuse <strong>entire page layouts and workflows</strong> to keep Acadia apps consistent.</p>
+            <p>I’m migrating every Acadia app from legacy UI libraries to Cadence and the new app shells planned for LSEG Post Trade Solutions (PTS). Each migration includes the latest React and TypeScript versions and more unit tests, with full coverage as the goal.</p>
+            <h4>Core services I manage</h4>
+            <ul>
+              <li><strong>Identity Server</strong> is our custom identity provider.</li>
+              <li><strong>Event Bus</strong> carries messages between microservices.</li>
+              <li><strong>Client Admin</strong> lets teams configure organizations, users, and permissions for each client.</li>
+            </ul>
+            <h4 id="merlin">Merlin and production support</h4>
+            <p>I manage Merlin, our internal tool for investigating customer issues across applications.</p>
+            <ul>
+              <li><strong>B3 Monitor</strong> shows health, JVM metrics, and operations for all services using B3, our shared library for security, logging, and management in MongoDB-backed microservices. Access is time-limited and requires approval plus standard permission checks.</li>
+              <li><strong>DB Explorer</strong> gives staff approved access to specific databases when APIs don’t provide enough information to diagnose a problem.</li>
+            </ul>
+            <h4>Cloud migration and security</h4>
+            <ul>
+              <li>Moved code and build artifacts from on-premises GitLab and Nexus to cloud GitLab and JFrog Artifactory. Tested in temporary repositories, then migrated in batches without disrupting releases.</li>
+              <li>Switched Java services to Docker Hardened Images to stop patching unused Linux packages.</li>
+            </ul>
+            <p>I check each Docker image’s software bill of materials (SBOM) for vulnerable packages without rerunning every pipeline. I fix issues flagged by security scans directly in teams’ code.</p>
             <h4>Developer support</h4>
-            <p>I help engineers get set up and troubleshoot failed builds and deployments. I also pair with developers using GitHub Copilot and Claude Code and document how we review AI-generated changes.</p>
+            <p>I help new engineers get set up and work with developers to fix failed builds and deployments. I also document how we review AI-generated code.</p>
           </li>
           <li class="role" id="product">
             <img class="milestone" src="assets/pixels/board.svg" alt="">
             <div class="mono">Sep 2021 – Nov 2024</div>
             <h3>Technical Product Manager</h3>
-            <p>I helped turn a group of offshore consultants into a full-time engineering team that accounted for <strong>about 30% of Acadia’s development capacity</strong>. I coordinated work between the local and offshore teams and helped them adopt the same release standards.</p>
-            <p>As I moved into my Engineering Delivery Manager role, members of our offshore team helped other groups in LSEG Post Trade Solutions (PTS) start and grow their own development teams. They became the core engineers supporting those projects.</p>
-            <p>I owned the product roadmap and worked with engineering, design, and business teams to decide what to build next. I earned a promotion to Technical Product Manager II.</p>
-            <p>I led the development of Merlin to help support staff investigate customer issues. I also introduced email alerts using Prometheus, Elasticsearch, and Kibana so the team could spot failures before customers reported them.</p>
-            <p>When LSEG acquired Acadia in March 2023, I helped lead the migration of Jira and other internal systems to LSEG.</p>
+            <p>I helped turn offshore consultants into a full-time team providing <strong>about 30% of Acadia’s development capacity</strong>. I coordinated work and aligned release standards across local and offshore teams.</p>
+            <p>As I moved into engineering delivery, offshore team members helped launch and grow new teams elsewhere in LSEG Post Trade Solutions. They became the core engineers on those projects.</p>
+            <ul>
+              <li>Owned the roadmap and set priorities with engineering, design, and business teams. Promoted to Technical Product Manager II.</li>
+              <li>Led development of Merlin and introduced email alerts using Prometheus, Elasticsearch, and Kibana to catch failures before customers reported them.</li>
+              <li>Helped lead the Jira and internal systems migration after LSEG acquired Acadia in March 2023.</li>
+            </ul>
           </li>
           <li class="role" id="qa-manager">
             <img class="milestone" src="assets/pixels/check.svg" alt="">
             <div class="mono">Jan 2019 – Sep 2021</div>
             <h3>QA Manager</h3>
-            <p>I led <strong>integrations, testing, and releases across the risk suite</strong> through AcadiaSoft’s acquisition of Quaternion in February 2021. I worked with engineering and product teams on test plans and led the move from manual regression testing to automated checks in the build pipeline.</p>
-            <p>I led QA for the launch of <strong>IM Risk Generator (IMRG / Pricer)</strong>, which helps firms calculate initial margin on derivatives trades. I managed fixes and feature releases until the application stabilized. When I moved into product management, I handed ongoing releases and maintenance to the team.</p>
+            <p>I led <strong>integrations, testing, and releases across the risk suite</strong> through AcadiaSoft’s February 2021 acquisition of Quaternion.</p>
+            <ul>
+              <li>Led launch testing for <strong>IM Risk Generator (IMRG / Pricer)</strong>, which helps firms calculate initial margin on derivatives trades.</li>
+              <li>Managed IMRG fixes and feature releases until the app stabilized. Handed off releases and maintenance when I moved into product management.</li>
+              <li>Planned tests with engineering and product teams and replaced manual regression testing with automated checks in the build pipeline.</li>
+            </ul>
           </li>
           <li class="role" id="qa-analyst">
             <img class="milestone" src="assets/pixels/lens.svg" alt="">
             <div class="mono">Jun 2016 – Jan 2019</div>
             <h3>Intern to Senior QA Analyst</h3>
-            <p>I joined AcadiaSoft as an intern during the rollout of a margin service with TriOptima. While the team focused on the release, I learned the platform on my own. AcadiaSoft hired me full time, and I went on to lead QA teams and mentor junior analysts.</p>
-            <p>I set up Postman for API testing and introduced <strong>automated tests and release tools that teams still use today</strong>. I tested the full platform, from core infrastructure and our custom identity provider to the workflow, agreements, risk, and data suites.</p>
+            <p>I taught myself AcadiaSoft’s platform while the team rolled out a margin service with TriOptima. After my internship, I joined full time and went on to lead QA teams and mentor junior analysts.</p>
+            <ul>
+              <li>Set up Postman for API testing and introduced <strong>automated tests and release tools still in use today</strong>.</li>
+              <li>Tested core infrastructure, our custom identity provider, and the workflow, agreements, risk, and data suites.</li>
+            </ul>
           </li>
         </ol>
 
