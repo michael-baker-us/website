@@ -1,6 +1,6 @@
 # michael.baker — personal site
 
-Boston skyline portfolio featuring Postie and Gridlock. Plain HTML, CSS and JavaScript with no build step.
+Boston skyline portfolio featuring Postie, Wildline and Gridlock. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html` and `styles.css` contain the homepage and shared styles.
 - `resume.html` and `resume.css` contain the resume and PDF download.
