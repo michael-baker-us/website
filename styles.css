@@ -317,6 +317,13 @@ summary::after { content: '+'; margin-left: auto; color: var(--blue); font: 26px
   border-radius: 14px;
   image-rendering: pixelated;
 }
+/* The screen starts at (88, 34) on the 160 × 90 canvas. Background position
+   is relative to the space remaining after subtracting the screen size. */
+#studio {
+  background: #132540 url("assets/pixels/wildline.svg") no-repeat;
+  background-size: calc(100% * 42 / 160) calc(100% * 25 / 90);
+  background-position: calc(100% * 88 / (160 - 42)) calc(100% * 34 / (90 - 25));
+}
 @media (scripting: none) { #crane, #studio, #harbor { display: none; } }
 footer { background: var(--sky); }
 #harbor {

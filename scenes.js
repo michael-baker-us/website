@@ -152,8 +152,8 @@ function drawStudio(skyline, night, skylineX) {
     rect(x+14,68,18,2,rim);
     rect(x,32,46,30,ink);
     rect(x+1,31,44,1,rim);
-    rect(x+2,34,42,25,x===27 ? '#213453' : '#479c87');
   }
+  rect(29,34,42,25,'#213453');
   rect(29,34,42,3,rim);
   for (let i=0; i<3; i++) rect(30+2*i,35,1,1,books[i+1]);
   rect(32,38,1,21,rim);
@@ -163,17 +163,8 @@ function drawStudio(skyline, night, skylineX) {
     rect(x,39+i*2,w,1,syntax[i%4]);
     rect(x+w+1,39+i*2,4,1,syntax[(i+1)%4]);
   });
-  for (const x of [98,116]) rect(x,34,6,25,'#39465e');
-  for (const y of [40,51]) rect(88,y,42,6,'#39465e');
-  for (let i=0; i<10; i++) rect(89+i*4,43,2,1,'#ffe7b8');
-  for (const [x,y] of [[91,36],[108,47],[124,37],[112,36],[122,48]]) {
-    rect(x,y,4,3,'#236e68');
-    rect(x,y-1,3,2,'#91cc7d');
-  }
-  rect(93,41,4,2,'#ffe057');
-  rect(106,44,4,2,'#fe7962');
-  rect(119,36,2,3,'#fff3dd');
-  rect(113,52,4,2,'#50c8ff');
+  // Reveal Wildline at display resolution through the right monitor.
+  context.clearRect(88,34,42,25);
   rect(60,71,41,5,ink);
   for (let i=0; i<13; i++) rect(61+3*i,72,2,2,rim);
   plant(145,62);

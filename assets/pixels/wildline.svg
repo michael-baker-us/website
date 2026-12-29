@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 100" width="168" height="100">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#835699"/>
+      <stop offset=".5" stop-color="#f58272"/>
+      <stop offset="1" stop-color="#ffda93"/>
+    </linearGradient>
+    <g id="fir">
+      <path fill="#15294c" d="M0 0l-8 19 5-2-10 15 7-2-11 17 10-3-13 17 17-4v8h6v-9l15 3-11-15 8 3-11-18 7 2-9-15 5 2z"/>
+      <path fill="#75a2de" d="M0 2l-8 17 8-5-3 10-10 8 8-2-12 17 15-10-3 9-15 15 17-7z"/>
+      <path fill="#fff4ed" d="M0 2l-3 12-5 5zm-2 17-11 13 8-4zm-4 11-11 17 8-6z"/>
+    </g>
+  </defs>
+  <!-- Last light on the ridges -->
+  <path fill="url(#dusk)" d="M0 0h168v56H0z"/>
+  <path fill="#ffbb8e" opacity=".7" d="M0 15h37l14 3H0zm65 10h54l15 2H78zm67-13h36v4h-25z"/>
+  <circle cx="86" cy="20" r="17" fill="#ffce7a" opacity=".42"/>
+  <circle cx="86" cy="20" r="11" fill="#fff7c4"/>
+  <path fill="#8c76b9" d="M0 42l35-12 29 9 11-4 18 12 21-10 6 3 28-19 20 13v34H0z"/>
+  <path fill="#475999" d="M0 40l29-12 9 5 18-17 17 21 8-2 24 22 33-34 14 10 16-10v51H0z"/>
+  <path fill="#a8baf1" d="M0 40l29-12-6 16 33-28-5 22-18 20 3-15L0 60zm61-6 12 3 8-2-7 14zm44 23 33-34-5 18-30 26zm47-24 16-10-16 24z"/>
+  <path fill="#ffe1da" d="M28 41l28-25 17 21-17-12-13 14 3-8zm86 7 24-25 14 10-13-4-11 13 2-8z"/>
+  <path fill="#304679" d="M0 38l29 10 10-3 35 15 39 1 55-27v46H0z"/>
+  <!-- Blue shadows on the snow -->
+  <path fill="#b5cbf5" d="M0 52l50 9 44 3 74-15v51H0z"/>
+  <path fill="#fff4f1" d="M0 60l77 6 91-13-52 14 52 4-62 9 37 1-72 19H0V85l45-10-45-6z"/>
+  <path fill="#889edf" d="M168 79l-62 12 62-5zM0 67l63 2-38 6z"/>
+  <use href="#fir" transform="translate(47 37) scale(.42)"/>
+  <use href="#fir" transform="translate(23 5) scale(.98)"/>
+  <use href="#fir" transform="translate(129 39) scale(.32)"/>
+  <use href="#fir" transform="translate(153 19) scale(.66)"/>
+  <!-- Parallel tracks and the skier's shadow -->
+  <path fill="none" stroke="#96aee6" stroke-width="3" d="M21 102q34-7 47-22m-24 24q31-10 41-25"/>
+  <path fill="#819ada" d="M52 90l40-13 23 1-53 15z"/>
+  <g stroke="#192747" stroke-linecap="round" fill="none">
+    <path stroke-width="2" d="M66 55L36 74m73-11 7 17"/>
+    <path stroke-width="4" d="M43 93l34-20M58 97l33-24"/>
+    <path stroke-width="9" d="M82 67l-20 15m29-14L78 84"/>
+  </g>
+  <path fill="#ff6041" d="M48 88l9-4 2 4-9 5zm14 4 10-6 2 5-10 6z"/>
+  <path fill="#182743" d="M91 43q0-12 12-10 9 2 6 12l-6 6-11-3z"/>
+  <path fill="#6283ba" d="M92 39q6-10 15-2l-10 1-5 5z"/>
+  <path fill="#ef4527" d="M64 51l22-7 16 1 12 15-7 6-7-9-9 16-21-7 9-13-13 5z"/>
+  <path fill="#ff9063" d="M64 51l22-7 16 1-15 4-21 5z"/>
+  <path fill="#a72339" d="M70 66l11-5 17 2-7 10z"/>
+  <path fill="#fff2d9" d="M73 61l22 6-2 3-22-6z"/>
+  <path fill="#203454" d="M86 49l12 2-4 13-14-4zm-24 3 5-1 2 7-6 2zm44 11 7-5 2 6-5 4z"/>
+  <path fill="#48577c" d="M87 50l10 2-2 4-10-2z"/>
+  <path fill="#fff" d="M40 90L12 78l18 3-5-6 27 11zm-16-2h5v4h-5zm-10-17h4v4h-4zm25 6h4v4h-4z"/>
+</svg>
