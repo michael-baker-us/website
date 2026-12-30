@@ -28,6 +28,7 @@ const bostonTime = new Intl.DateTimeFormat('en-US', {
 });
 const clock = document.querySelector('#clock');
 const nightToggle = document.querySelector('#night');
+const themedImages = document.querySelectorAll('img[data-night-src]');
 const lighting = document.querySelector('#lighting');
 const season = document.querySelector('#season');
 let chosenLight = '';
@@ -77,6 +78,9 @@ function updateBoston() {
   root.dataset.light = light;
   root.dataset.season = currentSeason;
   root.classList.toggle('night', light === 'night');
+  for (const image of themedImages) {
+    image.srcset = light === 'night' ? image.dataset.nightSrc : '';
+  }
   if (nightToggle) {
     nightToggle.setAttribute('aria-pressed', light === 'night');
     nightToggle.title = light === 'night' ? 'Switch to light mode' : 'Switch to dark mode';

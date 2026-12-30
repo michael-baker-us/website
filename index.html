@@ -8,7 +8,7 @@
   <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
   <link rel="stylesheet" href="styles.css?v=snowshift">
   <link rel="icon" href="favicon.svg?v=mb">
-  <script defer src="boston.js?v=lighting"></script>
+  <script defer src="boston.js?v=postie"></script>
   <script defer src="scenes.js?v=studio"></script>
   <script defer src="skyline.js?v=panorama"></script>
   <script defer blocking="render" src="main.js?v=snowshift"></script>
@@ -131,7 +131,10 @@
               </span>
               <a aria-label="Try the Postie demo" href="https://michael-baker-us.github.io/postie/">↗</a>
             </div>
-            <div class="art"><img src="assets/projects/postie.png" alt="Postie showing a product request and its JSON response." width="2175" height="1115" loading="lazy"></div>
+            <div class="art">
+              <img src="assets/projects/postie.png" data-night-src="assets/projects/postie-dark.png"
+                   alt="Postie showing a product request and its JSON response." width="2175" height="1115" loading="lazy">
+            </div>
           </div>
           <p>Send requests, save values from responses, and run API tests in CI. Every request lives in its own YAML file so you can review changes in Git. No account required.</p>
           <div class="links"><a class="link" href="https://michael-baker-us.github.io/postie/">Try the demo ↗</a><a href="https://github.com/michael-baker-us/postie">Source code ↗</a></div>
