@@ -167,7 +167,7 @@ const entries = [
   ...Array.from(primary.querySelectorAll('a'), link =>
     [link.textContent.trim(), link.getAttribute('href'), 'Site']),
   ['Postie', home+'#postie', 'Project', 'API HTTP client YAML'],
-  ['Wildline', home+'#wildline', 'Project', 'Three.js tech demo WebGPU rendering simulation art styles downhill skiing snowboard snowmobile mountains'],
+  ['Snowshift', home+'#snowshift', 'Project', 'Three.js Blender tech demo WebGPU rendering simulation art styles downhill skiing snowboard snowmobile mountains'],
   ['Gridlock', home+'#gridlock', 'Project', 'traffic game godot'],
   ['Download resume', 'Michael-Baker-Resume.pdf', 'PDF'],
   ['Career path', resume+'#experience', 'Resume', 'LSEG Acadia jobs history'],
@@ -181,7 +181,7 @@ const entries = [
   ['Technical skills', resume+'#technologies', 'Resume', 'technologies tools stack GitLab CI/CD GitHub Actions Jenkins JFrog Artifactory SonarQube Trivy Semgrep AWS Docker Kubernetes Terraform Ansible Prometheus Elasticsearch Kibana Python Bash SQL TypeScript JavaScript React MongoDB Postman AI GitHub Copilot Claude Code OpenAI Codex'],
   ['Education', resume+'#education', 'Resume', 'degree economics Bridgewater State University'],
   ['Try Postie', 'https://michael-baker-us.github.io/postie/', 'Demo'],
-  ['Try Wildline', 'https://michael-baker-us.github.io/wildline/', 'Demo'],
+  ['Try Snowshift', 'https://michael-baker-us.github.io/snowshift/', 'Demo'],
   ['Play Gridlock', 'https://michael-baker-us.github.io/gridlock/', 'Game'],
   ...Array.from(document.querySelectorAll('.bottom a[href^="https:"]'), link =>
     [link.textContent.replace(' ↗',''), link.href, 'Profile'])

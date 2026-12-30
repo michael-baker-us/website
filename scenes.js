@@ -163,7 +163,7 @@ function drawStudio(skyline, night, skylineX) {
     rect(x,39+i*2,w,1,syntax[i%4]);
     rect(x+w+1,39+i*2,4,1,syntax[(i+1)%4]);
   });
-  // Reveal Wildline at display resolution through the right monitor.
+  // Reveal Snowshift at display resolution through the right monitor.
   context.clearRect(88,34,42,25);
   rect(60,71,41,5,ink);
   for (let i=0; i<13; i++) rect(61+3*i,72,2,2,rim);

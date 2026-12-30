@@ -158,8 +158,8 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
 .projects article { display: flex; flex-direction: column; }
 .projects .links { margin-top: auto; }
 .card { container-type: inline-size; position: relative; border-radius: 20px; overflow: hidden; background: linear-gradient(130deg, #ffe7d6, #ffba8c); color: #22180e; }
-#wildline .card { background: linear-gradient(125deg, #e3f5ff, #9bbef9); color: #10294b; }
-#wildline .title > img { padding: 6px; background: #102634; }
+#snowshift .card { background: linear-gradient(125deg, #e3f5ff, #9bbef9); color: #10294b; }
+#snowshift .title > img { padding: 6px; background: #102634; }
 #gridlock .card { background: linear-gradient(125deg, #d5f4ec, #85d2c9); color: #0a302f; }
 .title { gap: 16px; padding: 30px 32px; }
 .title > img { border-radius: 25%; }
@@ -241,6 +241,7 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
 }
 @container (max-width: 325px) {
   .title { display: grid; grid-template-columns: 40px auto 1fr 44px; gap: 0 8px; }
+  .title h3 { font-size: 23px; }
   .title div { display: contents; }
   .title > img, .title a { grid-row: 1 / 3; }
   .title a { grid-column: 4; }
@@ -320,7 +321,7 @@ summary::after { content: '+'; margin-left: auto; color: var(--blue); font: 26px
 /* The screen starts at (88, 34) on the 160 × 90 canvas. Background position
    is relative to the space remaining after subtracting the screen size. */
 #studio {
-  background: #132540 url("assets/pixels/wildline.svg") no-repeat;
+  background: #132540 url("assets/pixels/snowshift.svg") no-repeat;
   background-size: calc(100% * 42 / 160) calc(100% * 25 / 90);
   background-position: calc(100% * 88 / (160 - 42)) calc(100% * 34 / (90 - 25));
 }
