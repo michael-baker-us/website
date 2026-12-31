@@ -1,3 +1,6 @@
 # Personal documents — never publish with the site
 *.pages
 resume/
+
+# macOS Finder metadata
+.DS_Store
