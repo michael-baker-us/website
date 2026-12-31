@@ -170,7 +170,7 @@ const entries = [
   ['Lightkeeper', home+'#lightkeeper', 'Project', 'macOS menu bar app CLI local development Git changes ports processes server schedules'],
   ['Snowshift', home+'#snowshift', 'Project', 'Three.js Blender tech demo WebGPU rendering simulation art styles downhill skiing snowboard snowmobile mountains'],
   ['Gridlock', home+'#gridlock', 'Project', 'traffic game godot'],
-  ['Pocket Lab', home+'#pocket-lab', 'Project', 'pocket-lab Willowbrook practice grounds Phaser pixel art game prototype combat movement'],
+  ['Pixel Lab', home+'#pixel-lab', 'Project', 'pixel-lab Phaser TypeScript pixel art 2D game sandbox mechanics combat movement riding gliding fishing sailing horse horseback gallop paddock horseshoe lake island'],
   ['Download resume', 'Michael-Baker-Resume.pdf', 'PDF'],
   ['Career path', resume+'#experience', 'Resume', 'LSEG Acadia jobs history'],
   ['Engineering Delivery Manager', resume+'#delivery', 'Resume', 'Acadia applications risk workflow agreements data GitLab CI/CD shared UI library LSEG Workspace components layouts workflows app shells Post Trade Solutions React TypeScript unit test coverage core infrastructure Identity Server custom identity provider IdP authentication Event Bus messaging microservices Client Admin configuration organizations users permissions security SBOM vulnerability migrations'],
@@ -186,7 +186,7 @@ const entries = [
   ['Lightkeeper quick start', 'https://github.com/michael-baker-us/lightkeeper#quick-start', 'Guide'],
   ['Try Snowshift', 'https://michael-baker-us.github.io/snowshift/', 'Demo'],
   ['Play Gridlock', 'https://michael-baker-us.github.io/gridlock/', 'Game'],
-  ['Watch Pocket Lab', 'assets/projects/pocket-lab-practice.gif', 'Demo', 'Willowbrook practice run'],
+  ['Play Pixel Lab', 'https://michael-baker-us.github.io/pixel-lab/', 'Game'],
   ...Array.from(document.querySelectorAll('.bottom a[href^="https:"]'), link =>
     [link.textContent.replace(' ↗',''), link.href, 'Profile'])
 ];

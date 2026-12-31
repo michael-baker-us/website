@@ -162,7 +162,7 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
 #snowshift .card { background: linear-gradient(125deg, #e3f5ff, #9bbef9); color: #10294b; }
 #snowshift .title > img { padding: 6px; background: #102634; }
 #gridlock .card { background: linear-gradient(125deg, #d5f4ec, #85d2c9); color: #0a302f; }
-#pocket-lab .card { background: linear-gradient(125deg, #fff4c4, #ffd272); color: #372516; }
+#pixel-lab .card { background: linear-gradient(125deg, #fff4c4, #ffd272); color: #372516; }
 .title { gap: 16px; padding: 30px 32px; }
 .title > img { border-radius: 25%; }
 .title h3 { font-size: 32px; }
@@ -188,7 +188,24 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
   bottom: 5px;
 }
 .flight img { bottom: 10px; max-width: 60%; }
-.wisp img { left: 50%; translate: -50%; max-width: 100%; }
+.ride { display: grid; align-content: center; }
+.ride::before, .ride::after {
+  content: '';
+  grid-area: 1 / 1;
+}
+.ride::before {
+  align-self: end;
+  margin-bottom: 1px;
+  height: 2px;
+  background: linear-gradient(90deg, #9c5a2680 30%, transparent 30% 50%, #9c5a2680 50% 65%, transparent 65%) 0 0 / 32px 100%;
+}
+.ride::after {
+  justify-self: center;
+  width: min(52px, 100%);
+  aspect-ratio: 52 / 44;
+  image-rendering: pixelated;
+  background: url("assets/pixels/gallop.png") 0 0 / 800% 100% no-repeat;
+}
 .beam { transform-origin: center; }
 .skier { transform: translate(22px, 17px) rotate(31deg); }
 .powder { opacity: 0; }
@@ -246,7 +263,7 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
 @container (min-width: 270px) and (max-width: 325px) {
   .title { padding-inline: 12px; gap: 6px; }
   .title h3 { font-size: 22px; }
-  .title p { font-size: 12px; }
+  #pixel-lab .title p { font-size: 12px; }
   .junction img { max-width: 60%; }
   .signal { left: min(36px, calc(100% - 8px)); transform: scale(.65); }
 }
@@ -258,10 +275,9 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
   .title p { font-size: 13px; }
   .sprite { width: 100%; height: 44px; }
 }
-@keyframes float {
-  25%, 75% { transform: translateY(-7px); }
-  50% { transform: translateY(0); }
-}
+/* The eight frames of Pixel Lab’s gallop run in the title only. */
+@keyframes gallop { to { background-position-x: 100%; } }
+@keyframes track { to { background-position-x: -32px; } }
 @keyframes launch {
   45% { left: 100%; bottom: 25px; animation-timing-function: step-end; }
   46% { left: -40px; bottom: 0; }
@@ -303,7 +319,8 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .flight img { animation: launch 1.4s ease-in-out; }
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .flight::before { animation: trail 1.4s; }
-  html:not(.paused) .card:is(:hover, :focus-within, .arrived) .wisp img { animation: float 1.6s ease-in-out; }
+  html:not(.paused) .card:is(:hover, :focus-within, .arrived) .ride::after { animation: gallop .4s steps(8, jump-none) 5; }
+  html:not(.paused) .card:is(:hover, :focus-within, .arrived) .ride::before { animation: track .25s linear 8; }
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .beam { animation: sweep 2s ease-in-out; }
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .skier { animation: ski 2s linear; }
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .powder { animation: spray 2s linear; }
@@ -399,7 +416,7 @@ footer { background: var(--sky); }
   & .art { aspect-ratio: 3.2; }
   & > p { font-size: 15px; line-height: 1.4; }
 }
-#snowshift .art img, #pocket-lab .art img { object-fit: cover; height: 100%; }
+#snowshift .art img, #pixel-lab .art img { object-fit: cover; height: 100%; }
 @media (min-width: 761px) {
   #projects { padding-block: clamp(16px, 10vh - 56px, 40px); }
   #projects .heading { margin-bottom: clamp(14px, 2vh, 22px); }

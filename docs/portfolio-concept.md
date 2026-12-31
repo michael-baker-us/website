@@ -1,6 +1,6 @@
 # Boston portfolio
 
-The [homepage](../index.html) features Postie, Lightkeeper, Snowshift, Gridlock and Pocket Lab immediately after
+The [homepage](../index.html) features Postie, Lightkeeper, Snowshift, Gridlock and Pixel Lab immediately after
 the introduction. Visitors can jump straight to the work summary or resume.
 
 | Reference | What it suggests for Michael’s site |
@@ -33,5 +33,5 @@ then use the arrow keys and Enter. Escape closes it.
 The project icons are copied from Postie’s `public/postie.svg`,
 Lightkeeper’s `docs/images/lightkeeper.png`, Snowshift’s
 `public/snowshift.svg` and Gridlock’s
-`assets/icon.png`. Pocket Lab’s shield and wisp are drawn for the site based on
-Willowbrook’s pixel art. See [project sources](project-sources.md) for screenshot credits.
+`assets/icon.png`. Pixel Lab’s header pairs a custom shield icon with eight
+gallop frames drawn by the game’s `src/art/areas/riding.ts`. See [project sources](project-sources.md) for asset credits.
