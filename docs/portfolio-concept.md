@@ -1,6 +1,6 @@
 # Boston portfolio
 
-The [homepage](../index.html) features Postie, Snowshift and Gridlock immediately after
+The [homepage](../index.html) features Postie, Lightkeeper, Snowshift and Gridlock immediately after
 the introduction. Visitors can jump straight to the work summary or resume.
 
 | Reference | What it suggests for Michael’s site |
@@ -30,6 +30,7 @@ then use the arrow keys and Enter. Escape closes it.
 
 ## Assets
 
-The project icons are copied from Postie’s `public/postie.svg`, Snowshift’s
+The project icons are copied from Postie’s `public/postie.svg`,
+Lightkeeper’s `docs/images/lightkeeper.png`, Snowshift’s
 `public/snowshift.svg` and Gridlock’s
 `assets/icon.png`. See [project sources](project-sources.md) for screenshot credits.
