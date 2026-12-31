@@ -1,6 +1,6 @@
 # michael.baker — personal site
 
-Boston skyline portfolio featuring Postie, Lightkeeper, Snowshift and Gridlock. Plain HTML, CSS and JavaScript with no build step.
+Boston skyline portfolio featuring Postie, Lightkeeper, Snowshift, Gridlock and Pocket Lab. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html` and `styles.css` contain the homepage and shared styles.
 - `resume.html` and `resume.css` contain the resume and PDF download.
