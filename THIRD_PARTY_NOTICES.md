@@ -21,13 +21,12 @@ The following files are in `assets/projects/` unless otherwise indicated.
 | [Lightkeeper](https://github.com/michael-baker-us/lightkeeper/blob/main/LICENSE) | `lightkeeper-icon.png`, `lightkeeper.png`, `lightkeeper-dark.png`. MIT, Copyright (c) 2026 Michael Baker. [Apple SF Symbols](https://developer.apple.com/sf-symbols/) appear in the macOS interface as rendered pixels only. |
 | [Snowshift](https://github.com/michael-baker-us/snowshift) | `snowshift.svg`, `snowshift.jpg`. The [renderer](https://github.com/michael-baker-us/snowshift/blob/4dff48a89a7506940baad242713f2469e55d708d/docs/rendering.md) uses [CC0 Poly Haven assets](https://polyhaven.com/license) including Boulder 01 by Rico Cilliers, Bark Brown 02 by Rob Tuytel and Wood Table 001 by Dimitrios Savva and Rico Cilliers. |
 | [Gridlock](https://github.com/michael-baker-us/gridlock) | `gridlock.png`, `gridlock-cars.webp`, `gridlock-cars-night.webp`, `gridlock-gate.webp`, `gridlock-gate-night.webp`, `gridlock-world.webp`. [World Tour](https://github.com/michael-baker-us/gridlock/blob/d880b1824002cd1402820b4260e41f592ef9b56a/docs/SOL_WORLD_TOUR_PLAN.md) uses public domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) data. The game uses Nunito, Copyright 2014 The Nunito Project Authors, SIL OFL 1.1. Only rendered images are included. |
-| [Pixel Lab](https://github.com/michael-baker-us/pixel-lab) | `pixel-lab-sailing.png` and `assets/pixels/gallop.png` are game renders. `pixel-lab.svg` is the portfolio’s shield illustration. |
+| [Pixel Lab](https://github.com/michael-baker-us/pixel-lab/blob/main/LICENSE) | `pixel-lab-bridge.png`, `pixel-lab-bridge-night.png` and `assets/pixels/gallop.png` are game renders. `pixel-lab.svg` is the portfolio’s shield illustration. |
 | [Motherload capture record](https://github.com/michael-baker-us/website/blob/d00f496c8cafe80ba857fef9aab8926a60e7fa1f/docs/project-sources.md) | `motherload.webp` is a historical screenshot, retained in source only. Its upstream license could not be verified. |
 
-The Postie and Lightkeeper MIT terms and copyright match the full text in
-[LICENSE](LICENSE). No separate license was found in the reviewed Snowshift,
-Gridlock or Pixel Lab repositories. Confirm rights with the owner before
-redistributing those projects’ artwork or the Motherload image independently.
+The five featured projects use the same MIT terms and copyright as
+[LICENSE](LICENSE). Confirm rights with the owner before redistributing
+the Motherload image independently.
 The website license makes no grant over third-party marks or platform artwork.
 
 ## Fonts
