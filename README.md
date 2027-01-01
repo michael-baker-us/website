@@ -1,40 +1,26 @@
-# michael.baker — personal site
+# <img src="favicon.svg" width="32" alt=""> Michael Baker
 
-Boston skyline portfolio featuring Postie, Lightkeeper, Snowshift, Gridlock and Pixel Lab. Plain HTML, CSS and JavaScript with no build step.
+**My portfolio runs on Boston time.** The pixel-art skyline follows the sun and changes with the seasons. Click the sun or moon to try a different time of day.
 
-- `index.html` and `styles.css` contain the homepage and shared styles.
-- `resume.html` and `resume.css` contain the resume and PDF download.
-- `main.js` handles navigation, search and email copying.
-- `boston.js` uses Boston’s estimated solar elevation for lighting and local calendar months for seasons. The sun or moon button previews other combinations and restores automatic mode.
-- `skyline.js` renders Boston and handles scrolling, animation and reduced motion.
-- `scenes.js` draws the sailboat, harbor, desk and scroll-driven crane. Project and career icons live in `assets/pixels/`.
-- `404.html` is the custom GitHub Pages error page. Its base path follows the project URL at `/website/`.
-- `concept/index.html` redirects the former preview URL to the homepage.
+**[Visit the site](https://michael-baker-us.github.io/website/)** · [Projects](https://michael-baker-us.github.io/website/#projects) · [Resume](https://michael-baker-us.github.io/website/resume.html) · [Quick start](#quick-start)
 
-See the [design notes](docs/portfolio-concept.md) and [project sources](docs/project-sources.md).
+<a href="https://michael-baker-us.github.io/website/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/boston-night.png">
+    <img src="docs/boston-golden-hour.png" width="760" alt="Michael Baker’s portfolio with sailboats on the Charles River beneath a pixel-art Boston skyline.">
+  </picture>
+</a>
 
-## Run locally
+## Quick start
 
-Open `index.html` directly or run `python3 -m http.server` and visit `http://localhost:8000/` to test page transitions. Preview the custom error page at `/404.html`.
+The site uses plain HTML, CSS and JavaScript. There’s no build step. With Python 3 installed, run this from the repo root.
 
-## Deploy
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-Deploys to GitHub Pages automatically via `.github/workflows/deploy.yml`
-on every push to `main`.
+Open [127.0.0.1:8000](http://127.0.0.1:8000/). Press **Ctrl+C** in the terminal to stop the server.
 
-First-time setup on a fresh GitHub repo:
+Pushes to `main` [deploy to GitHub Pages](.github/workflows/deploy.yml).
 
-1. Create the repo on GitHub (empty, no README/license/gitignore).
-2. Add it as a remote and push:
-   ```sh
-   git remote add origin git@github.com:<you>/<repo>.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source** →
-   select **GitHub Actions**. (One-time setting — the workflow handles
-   every deploy after that.)
-4. The Actions tab will show the `Deploy to GitHub Pages` run; once green,
-   the site is live at `https://<you>.github.io/<repo>/`.
-
-To use a custom domain instead, add a `CNAME` file at the repo root
-containing the domain, and point its DNS at GitHub Pages.
+[Design notes](docs/portfolio-concept.md) · [Project sources](docs/project-sources.md)
