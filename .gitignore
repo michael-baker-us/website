@@ -4,3 +4,22 @@ resume/
 
 # macOS Finder metadata
 .DS_Store
+._*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json
+.github/modernize/.runtime/
+
+# Local checks and Pages staging
+__pycache__/
+.venv/
+_site/
+/website.tar.gz

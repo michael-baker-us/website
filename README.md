@@ -1,6 +1,6 @@
 # <img src="favicon.svg" width="32" alt=""> Michael Baker
 
-**My portfolio runs on Boston time.** The pixel-art skyline follows the sun and changes with the seasons. Click the sun or moon to try a different time of day.
+**My portfolio runs on Boston time.** The pixel-art skyline follows the sun and changes with the seasons. Press `/` to find a project or a past role.
 
 **[Visit the site](https://michael-baker-us.github.io/website/)** · [Projects](https://michael-baker-us.github.io/website/#projects) · [Resume](https://michael-baker-us.github.io/website/resume.html) · [Quick start](#quick-start)
 
@@ -13,7 +13,7 @@
 
 ## Quick start
 
-The site uses plain HTML, CSS and JavaScript. There’s no build step. With Python 3 installed, run this from the repo root.
+Plain HTML, CSS and JavaScript. No build step. With Python 3 installed, run this from the repo root.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -21,6 +21,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [127.0.0.1:8000](http://127.0.0.1:8000/). Press **Ctrl+C** in the terminal to stop the server.
 
-Pushes to `main` [deploy to GitHub Pages](.github/workflows/deploy.yml).
+For a preview that serves only public files, use the [Pages staging guide](docs/development.md#pages-and-releases).
 
-[Design notes](docs/portfolio-concept.md) · [Project sources](docs/project-sources.md)
+[Development](docs/development.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
