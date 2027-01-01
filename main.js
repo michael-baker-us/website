@@ -62,8 +62,8 @@ const sections = localLinks.map(link => ({
 const page = primary.querySelector('[href="#top"]');
 const contact = primary.querySelector('[href="#contact"]');
 
-// Keep the last links a scroll apart even when they fit above a compact footer.
-const endSections = [...document.querySelectorAll('#about, .history .role, .history .qualification')].reverse();
+// Space the stops back from the footer so About never lands before Work on tall screens.
+const endSections = [...document.querySelectorAll('#projects, #work, #about, .history .role, .history .qualification')].reverse();
 function spaceFinalLinks() {
   const header = document.querySelector('header').offsetHeight;
   const footerTop = document.querySelector('footer').getBoundingClientRect().top;
@@ -78,21 +78,22 @@ new ResizeObserver(spaceFinalLinks).observe(document.body);
 addEventListener('resize', spaceFinalLinks);
 
 function markSection() {
-  const offset = primary.closest('header').offsetHeight + 20 +
+  const header = primary.closest('header').offsetHeight;
+  const offset = header + 20 +
     (contents && compact.matches ? contents.offsetHeight + 6 : 0);
   const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
   const target = document.getElementById(location.hash.slice(1));
-  // Short sections near the footer can share the same scroll position.
-  const selected = atEnd && target && target.getBoundingClientRect().top >= 0
+  // Only retain the fragment at the bottom if it can't reach its own scroll stop.
+  const selected = atEnd && target &&
+    target.getBoundingClientRect().top >= header + 11 + parseFloat(getComputedStyle(target).scrollMarginTop)
     ? sections.find(({section}) => section !== document.body && section.contains(target))
     : null;
   const current = selected?.link || (atEnd ? contact : sections.findLast(({section}) => {
-    const top = section.getBoundingClientRect().top;
-    // The last section can land lower to leave a separate stop for Contact.
-    if (section.style.scrollMarginTop) {
-      return top <= primary.closest('header').offsetHeight + 20 + parseFloat(getComputedStyle(section).scrollMarginTop);
-    }
-    return top <= offset;
+    const threshold = section.style.scrollMarginTop
+      ? header + 20 + parseFloat(getComputedStyle(section).scrollMarginTop)
+      : offset;
+    // WebKit can restore a history entry one sticky header above its anchor.
+    return section.getBoundingClientRect().top <= threshold + (section === target ? header : 0);
   })?.link);
   if (currentLabel) {
     const text = contents.contains(current) ? current.textContent : '';
@@ -169,7 +170,7 @@ const entries = [
   ['Postie', home+'#postie', 'Project', 'API HTTP client YAML'],
   ['Lightkeeper', home+'#lightkeeper', 'Project', 'macOS menu bar app CLI local development Git changes ports processes server schedules'],
   ['Snowshift', home+'#snowshift', 'Project', 'Three.js Blender tech demo WebGPU rendering simulation art styles downhill skiing snowboard snowmobile mountains'],
-  ['Gridlock', home+'#gridlock', 'Project', 'traffic game godot'],
+  ['Gridlock', home+'#gridlock', 'Project', 'traffic strategy game Godot World Tour map rush hour Golden Gate Bridge San Francisco Market Corner'],
   ['Pixel Lab', home+'#pixel-lab', 'Project', 'pixel-lab Phaser TypeScript pixel art 2D game sandbox mechanics combat movement riding gliding fishing sailing horse horseback gallop paddock horseshoe lake island'],
   ['Download resume', 'Michael-Baker-Resume.pdf', 'PDF'],
   ['Career path', resume+'#experience', 'Resume', 'LSEG Acadia jobs history'],

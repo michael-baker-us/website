@@ -327,11 +327,26 @@ h2 { font-size: clamp(36px, 3.4vw, 56px); }
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .junction img { animation: drive 1.8s ease-in-out; }
   html:not(.paused) .card:is(:hover, :focus-within, .arrived) .signal::after { animation: lights 1.8s step-end; }
 }
-.art { width: 100%; display: flex; height: auto; aspect-ratio: 2.38; min-height: 0; overflow: hidden; justify-content: center; gap: 3%; align-items: flex-start; }
-.art img { width: 89%; height: auto; border-radius: 9px; box-shadow: 0 10px 30px #291b1033; }
-#gridlock .art img { width: 27%; border: 4px solid #102236; border-radius: 16px; }
-#gridlock .art img:first-child { transform: translateY(9%) rotate(-8deg); }
-#gridlock .art img:last-child { transform: translateY(9%) rotate(8deg); }
+/* Clip at the card edge so the preview shadows can fade into the gradient. */
+.art { display: flex; justify-content: center; width: 100%; aspect-ratio: 2.38; min-height: 0; }
+.art > * {
+  width: 89%;
+  height: auto;
+  border-radius: 9px 9px 0 0;
+  box-shadow: 0 5px 16px #291b1026;
+}
+.art img { object-fit: cover; }
+.highlight .art img { object-position: top; }
+/* Match the photo crop while keeping the four dividers at screen width. */
+.snow-styles { position: relative; overflow: hidden; }
+.snow-styles > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pixel-lab .art img { object-position: center 47%; image-rendering: pixelated; }
+/* Keep the map visible between the streets, extending the ocean on taller cards. */
+.world-tour { position: relative; isolation: isolate; overflow: hidden; background: #20aee1; }
+.world-tour img { position: absolute; top: 0; width: 25%; height: 100%; }
+.world-tour img:first-child { left: 0; z-index: 1; clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%); }
+.world-tour img:nth-child(2) { left: 21%; width: 58%; object-fit: contain; }
+.world-tour img:last-child { right: 0; clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%); }
 article > p, .split p { color: var(--muted); margin: 20px 0 9px; max-width: 65ch; }
 .links { gap: 24px; flex-wrap: wrap; }
 summary { cursor: pointer; display: flex; align-items: center; gap: 14px; padding-block: 20px; font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
@@ -404,7 +419,9 @@ footer { background: var(--sky); }
   html.ready:not(.paused) { scroll-behavior: smooth; }
   html.ready:active-view-transition { scroll-behavior: auto; }
   html:not(.paused) :is(.art, .btn) { transition: transform .3s ease; }
+  html:not(.paused) .art > * { transition: border-radius .3s ease; }
   html:not(.paused) .card:hover .art { transform: translateY(-7px); }
+  html:not(.paused) .card:hover .art > * { border-radius: 9px; }
   html:not(.paused) .btn:hover { transform: translateY(-2px); }
 }
 /* Give the two highlighted projects larger previews and titles. */
@@ -416,7 +433,6 @@ footer { background: var(--sky); }
   & .art { aspect-ratio: 3.2; }
   & > p { font-size: 15px; line-height: 1.4; }
 }
-#snowshift .art img, #pixel-lab .art img { object-fit: cover; height: 100%; }
 @media (min-width: 761px) {
   #projects { padding-block: clamp(16px, 10vh - 56px, 40px); }
   #projects .heading { margin-bottom: clamp(14px, 2vh, 22px); }

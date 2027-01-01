@@ -31,7 +31,7 @@ then use the arrow keys and Enter. Escape closes it.
 ## Assets
 
 The project icons are copied from Postie’s `public/postie.svg`,
-Lightkeeper’s `docs/images/lightkeeper.png`, Snowshift’s
+Lightkeeper’s `build/Lightkeeper.iconset/icon_128x128@2x.png`, Snowshift’s
 `public/snowshift.svg` and Gridlock’s
-`assets/icon.png`. Pixel Lab’s header pairs a custom shield icon with eight
+`build/web/game.apple-touch-icon.png`. Pixel Lab’s header pairs a custom shield icon with eight
 gallop frames drawn by the game’s `src/art/areas/riding.ts`. See [project sources](project-sources.md) for asset credits.

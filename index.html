@@ -6,12 +6,12 @@
   <title>Michael Baker — Engineering Delivery Manager at LSEG</title>
   <meta name="description" content="Michael Baker builds software delivery tools at LSEG in Boston. Explore his work in platform engineering, his résumé, and his personal projects.">
   <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
-  <link rel="stylesheet" href="styles.css?v=gallop">
+  <link rel="stylesheet" href="styles.css?v=snowshift-dividers">
   <link rel="icon" href="favicon.svg?v=mb">
   <script defer src="boston.js?v=postie"></script>
   <script defer src="scenes.js?v=studio"></script>
   <script defer src="skyline.js?v=panorama"></script>
-  <script defer blocking="render" src="main.js?v=gallop"></script>
+  <script defer blocking="render" src="main.js?v=sections"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -132,8 +132,8 @@
               <a aria-label="Try the Postie demo" href="https://michael-baker-us.github.io/postie/">↗</a>
             </div>
             <div class="art">
-              <img src="assets/projects/postie.png" data-night-src="assets/projects/postie-dark.png"
-                   alt="Postie showing a product request and its JSON response." width="2175" height="1115" loading="lazy">
+              <img src="assets/projects/postie.png?v=demo" data-night-src="assets/projects/postie-dark.png?v=demo"
+                   alt="Postie showing a product request and its JSON response." width="1820" height="875" loading="lazy">
             </div>
           </div>
           <p>Send requests, reuse response values, and run API tests in CI. Review each request’s YAML file in Git. No account required.</p>
@@ -142,7 +142,7 @@
         <article id="lightkeeper" class="highlight">
           <div class="card">
             <div class="title">
-              <img src="assets/projects/lightkeeper-icon.png" alt="" width="48" height="48">
+              <img src="assets/projects/lightkeeper-icon.png?v=256" alt="" width="48" height="48">
               <div><h3>Lightkeeper</h3><p>macOS developer tool</p></div>
               <span class="sprite" aria-hidden="true">
                 <svg viewBox="0 0 56 24" width="100%" height="100%">
@@ -153,8 +153,8 @@
               <a aria-label="Get started with Lightkeeper" href="https://github.com/michael-baker-us/lightkeeper#quick-start">↗</a>
             </div>
             <div class="art">
-              <img src="assets/projects/lightkeeper.png" data-night-src="assets/projects/lightkeeper-dark.png"
-                   alt="Lightkeeper grouping projects by Git status and showing Snowshift’s changed files and running server." width="1824" height="1024" loading="lazy">
+              <img src="assets/projects/lightkeeper.png?v=30d33177" data-night-src="assets/projects/lightkeeper-dark.png?v=cc2bc8fd"
+                   alt="Lightkeeper’s Projects, Ports and Files tabs, with Projects selected and grouped by Git status." width="912" height="534" loading="lazy">
             </div>
           </div>
           <p>Review Git changes, see what’s using a port, and schedule a server to stop from the menu bar or command line.</p>
@@ -174,7 +174,15 @@
               </span>
               <a aria-label="Try the Snowshift demo" href="https://michael-baker-us.github.io/snowshift/">↗</a>
             </div>
-            <div class="art"><img src="assets/projects/snowshift.jpg?v=mountains" alt="A skier in red on four mountains rendered in Snowshift’s Original, Painterly, Pixel Art, Miniature and Poly styles." width="2000" height="800" loading="lazy"></div>
+            <div class="art">
+              <div class="snow-styles">
+                <img src="assets/projects/snowshift.jpg?v=mountains" alt="A skier in red on four mountains rendered in Snowshift’s Original, Painterly, Pixel Art, Miniature and Poly styles." width="2000" height="800" loading="lazy">
+                <svg aria-hidden="true" viewBox="0 0 2000 800" preserveAspectRatio="xMidYMid slice">
+                  <path d="M430 0 370 800 M830 0 770 800 M1230 0 1170 800 M1630 0 1570 800"
+                        stroke="white" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+            </div>
           </div>
           <p>Ski, snowboard, or ride a snowmobile. Switch between five art styles mid-turn.</p>
           <div class="links"><a class="link" href="https://michael-baker-us.github.io/snowshift/">Try demo ↗</a><a href="https://github.com/michael-baker-us/snowshift">Source code ↗</a></div>
@@ -182,7 +190,7 @@
         <article id="gridlock">
           <div class="card">
             <div class="title">
-              <img src="assets/projects/gridlock.png?v=1de26f96" alt="" width="48" height="48">
+              <img src="assets/projects/gridlock.png?v=a795fae1" alt="" width="48" height="48">
               <div><h3>Gridlock</h3><p>Traffic strategy game</p></div>
               <span class="sprite junction" aria-hidden="true">
                 <img src="assets/pixels/taxi.svg" alt="">
@@ -191,12 +199,14 @@
               <a aria-label="Play Gridlock" href="https://michael-baker-us.github.io/gridlock/">↗</a>
             </div>
             <div class="art">
-              <img src="assets/projects/gridlock-barcelona.png" alt="Barcelona in Gridlock." width="390" height="844" loading="lazy">
-              <img src="assets/projects/gridlock-tokyo.png" alt="Tokyo at night." width="390" height="844" loading="lazy">
-              <img src="assets/projects/gridlock-fuji.png" alt="The crossing near Mount Fuji." width="390" height="844" loading="lazy">
+              <div class="world-tour" role="img" aria-label="Gridlock’s World Tour map between the Golden Gate Bridge and a queue of cars at Market Corner.">
+                <img src="assets/projects/gridlock-gate.webp?v=2" data-night-src="assets/projects/gridlock-gate-night.webp?v=2" alt="" width="688" height="688" loading="lazy">
+                <img src="assets/projects/gridlock-world.webp?v=3" alt="" width="1518" height="726" loading="lazy">
+                <img src="assets/projects/gridlock-cars.webp?v=2" data-night-src="assets/projects/gridlock-cars-night.webp?v=2" alt="" width="780" height="780" loading="lazy">
+              </div>
             </div>
           </div>
-          <p>One swipe changes every light in town. Keep traffic moving across 100 destinations.</p>
+          <p>One swipe switches every light. Beat rush hour at 100 World Tour stops.</p>
           <div class="links"><a class="link" href="https://michael-baker-us.github.io/gridlock/">Play game ↗</a><a href="https://github.com/michael-baker-us/gridlock">Source code ↗</a></div>
         </article>
         <article id="pixel-lab">
@@ -209,7 +219,7 @@
               <a aria-label="Play Pixel Lab" href="https://michael-baker-us.github.io/pixel-lab/">↗</a>
             </div>
             <div class="art">
-              <img src="assets/projects/pixel-lab-sailing.png" alt="A sailor steers past a palm tree island toward a gold buoy in Pixel Lab." width="1440" height="900" loading="lazy">
+              <img src="assets/projects/pixel-lab-sailing.png?v=3" alt="A sailor steers past a palm tree island toward a gold buoy in Pixel Lab." width="2880" height="1800" loading="lazy">
             </div>
           </div>
           <p>Gallop around the track, race a sailboat, or open the Lab to tune your moves.</p>
